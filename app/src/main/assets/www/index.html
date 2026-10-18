@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>果冻蛇</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #fff6e4; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; touch-action: none; }
+  #stage { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; }
+  #wrap { position: relative; }
+  canvas { display: block; border-radius: 14px; box-shadow: 0 10px 28px rgba(150, 110, 60, .16); }
+  .screen { position: absolute; top: 0; right: 0; bottom: 0; left: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: rgba(74, 58, 38, .30); border-radius: 14px; z-index: 10; }
+  .screen > * + * { margin-top: 9px; }
+  .hidden { display: none !important; }
+  h1 { color: #5f8f4e; font-size: 42px; letter-spacing: 6px; text-shadow: 0 4px 0 #e0cba2; }
+  .sub { color: #7a6248; font-size: 15px; }
+  .ico { width: 22px; height: 22px; display: block; pointer-events: none; }
+  .btn { border: none; cursor: pointer; font-family: inherit; color: #fffdf4; background: linear-gradient(180deg, #86c96f, #5aa64f); font-size: 22px; font-weight: bold; padding: 10px 40px; border-radius: 999px; box-shadow: 0 5px 0 #3f7a3a; display: inline-flex; align-items: center; justify-content: center; }
+  .btn .ico { margin-right: 9px; }
+  .btn .ico:last-child { margin-right: 0; margin-left: 9px; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #3f7a3a; }
+  .btn.small { font-size: 16px; padding: 8px 22px; }
+  .btn.ghost { background: linear-gradient(180deg, #7cae6a, #649656); color: #fffdf4; box-shadow: 0 5px 0 #4d7442; }
+  .btn .ico { width: 24px; height: 24px; }
+  .btn.small .ico { width: 19px; height: 19px; }
+  .lvlgrid { display: flex; flex-wrap: wrap; justify-content: center; width: 448px; }
+  .lvl { width: 56px; height: 56px; margin: 4px; border-radius: 14px; border: none; font-family: inherit; font-size: 22px; font-weight: bold; color: #6b5136; background: #fffaf0; box-shadow: 0 4px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .lvl .ico { width: 26px; height: 26px; }
+  .lvl.locked { background: #b3a087; color: #f7eddd; box-shadow: 0 4px 0 #8c7a61; }
+  .lvl.done { background: #5f8f52; color: #eaffdd; box-shadow: 0 4px 0 #3f6b38; }
+  .lvl:active { transform: translateY(2px); }
+  #hud { position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; padding: 0 12px; z-index: 5; pointer-events: none; }
+  #hud > * + * { margin-left: 10px; }
+  #hud .pill { pointer-events: none; background: rgba(255, 250, 240, .93); color: #6b5136; font-size: 15px; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 0 rgba(150, 110, 60, .16), inset 0 0 0 1.5px #ead7b6; }
+  #hud .pill { white-space: nowrap; }
+  #hud .pill .ico { width: 18px; height: 18px; }
+  #hud .pill.warn { color: #9a6a1d; }
+  #hud .pill.coins { color: #a8761f; }
+  #hud #hudGravity { background: #6a9a5b; color: #fffdf4; box-shadow: 0 3px 0 #4d7442; }
+  #hud .pill.danger { color: #fff5e8; background: rgba(181, 72, 61, .94); box-shadow: inset 0 0 0 1.5px rgba(255, 220, 180, .38), 0 3px 0 rgba(120, 45, 38, .28); }
+  #hud .pill.danger.hot { color: #fff; background: rgba(151, 45, 38, .98); animation: fusePulse .5s ease-in-out infinite; }
+  #hud .fuse-bar { display: block; width: 54px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); overflow: hidden; }
+  #hud .fuse-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ffd37a, #ff6b57); }
+  @keyframes fusePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  #hud .sp { flex: 1; }
+  .icobtn { pointer-events: auto; width: 40px; height: 40px; border-radius: 13px; border: none; background: rgba(95, 143, 82, .94); color: #fffdf4; font-size: 19px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(63, 100, 52, .45), inset 0 0 0 1px rgba(255,255,255,.22); }
+  .icobtn:active { transform: translateY(2px); }
+  .icobtn .ico { width: 24px; height: 24px; }
+  #pad1 { position: absolute; left: 16px; bottom: 2px; z-index: 5; display: flex; flex-wrap: wrap; width: 114px; }
+  #pad2 { position: absolute; right: 16px; bottom: 2px; z-index: 5; display: flex; flex-wrap: wrap; width: 114px; }
+  #pad1 > div, #pad2 > div { width: 34px; height: 34px; margin: 2px; }
+  #pad1 .dbtn, #pad2 .dbtn { width: 34px; height: 34px; margin: 2px; flex: none; }
+  .dbtn { border: none; border-radius: 10px; background: rgba(95, 143, 82, .9); color: #fffdf4; font-size: 21px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 0 rgba(63, 100, 52, .42), inset 0 0 0 1px rgba(255,255,255,.2); }
+  .dbtn .ico { width: 19px; height: 19px; }
+  #pad2 .dbtn { background: rgba(138, 90, 134, .9); box-shadow: 0 4px 0 rgba(90, 50, 88, .42), inset 0 0 0 1px rgba(255,255,255,.2); }
+  .dbtn:active { background: rgba(134, 201, 111, .95); }
+  #pad2 .dbtn:active { background: rgba(190, 130, 186, .95); }
+  #toast { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); background: rgba(255, 250, 240, .97); color: #7a5a2f; font-size: 16px; padding: 7px 18px; border-radius: 999px; z-index: 8; opacity: 0; transition: opacity .25s; pointer-events: none; box-shadow: 0 3px 0 rgba(150, 110, 60, .18), inset 0 0 0 1.5px #ead7b6; }
+  .coins { color: #a8761f; font-size: 19px; display: inline-flex; align-items: center; }
+  .coins .ico { margin-right: 7px; }
+  .coins .ico { width: 22px; height: 22px; }
+  .overlay-card { display: flex; flex-direction: column; align-items: center; background: #fffaf0; padding: 28px 48px; border-radius: 24px; box-shadow: 0 12px 40px rgba(120, 90, 50, .22), inset 0 0 0 2px #ead7b6; }
+  .overlay-card > * + * { margin-top: 14px; }
+  .overlay-card .bigico { width: 58px; height: 58px; filter: drop-shadow(0 6px 14px rgba(150, 110, 60, .2)); }
+  #pauseScreen .bigico { width: 64px; height: 64px; padding: 12px; background: #5f8f52; border-radius: 50%; filter: none; box-shadow: 0 5px 0 #4d7442; }
+  .row { display: flex; }
+  .row > * + * { margin-left: 12px; }
+  #editorUI { background: linear-gradient(180deg, #fffaec, #f7e5ca); }
+  #editorUI > * + * { margin-top: 6px; }
+  #editorUI::before { content: ""; position: absolute; width: 54px; height: 54px; right: 3%; top: 3%; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fff9cf, #ffe17d 58%, #ffc94f); box-shadow: 0 0 0 8px rgba(255,224,122,.14), 0 0 34px rgba(255,210,90,.28); opacity: .55; }
+  #edInner { position: relative; z-index: 1; }
+  #edCv { border-radius: 10px; box-shadow: 0 7px 0 rgba(150, 110, 60, .16), 0 0 0 4px #d8b98b; }
+  #edInner { display: flex; flex-direction: column; align-items: center; transform-origin: center center; }
+  #edInner > * + * { margin-top: 6px; }
+  #edTools { display: flex; flex-wrap: wrap; justify-content: center; max-width: 700px; }
+  .brush { border: 2px solid transparent; border-radius: 10px; background: #fffaf0; color: #6b5136; font-family: inherit; font-size: 14px; padding: 6px 10px; margin: 3px; cursor: pointer; display: inline-flex; align-items: center; box-shadow: inset 0 0 0 1.5px #ead7b6; }
+  .brush .ico { margin-right: 6px; }
+  .brush .ico { width: 18px; height: 18px; }
+  .brush.sel { border-color: #5f8f52; color: #3f6b38; background: #eef7df; }
+  #edOps { display: flex; flex-wrap: wrap; justify-content: center; }
+  #edOps > * { margin: 4px; }
+  #ioModal { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(70, 50, 30, .42); }
+  #ioModal textarea { width: 540px; height: 160px; background: #fffdf4; color: #6b5136; border: 1px solid #d8c3a0; border-radius: 10px; font-family: monospace; font-size: 11px; padding: 8px; }
+  .brand { display: flex; align-items: center; margin-bottom: 2px; padding: 6px 12px; border-radius: 32px; background: rgba(255, 250, 240, .58); box-shadow: 0 8px 24px rgba(150, 110, 60, .1); }
+  .brand .emblem { margin-right: 12px; }
+  .brand .emblem { width: 78px; height: 78px; filter: drop-shadow(0 8px 20px rgba(120, 90, 50, .22)); }
+  .brand .wordmark { width: 236px; height: 89px; }
+  #homeScreen { background: linear-gradient(180deg, #fffaec 0%, #ffeed3 52%, #f6e0c2 100%); overflow: hidden; }
+  #homeScreen > :not(.home-garden) { position: relative; z-index: 2; }
+  #homeScreen::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none; background: radial-gradient(60% 45% at 50% 0%, rgba(255,255,255,.8), transparent 70%); }
+  .home-garden { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+  .hg-sun { position: absolute; width: 86px; height: 86px; right: 6%; top: 5%; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fff9cf, #ffe17d 58%, #ffc94f); box-shadow: 0 0 0 12px rgba(255,224,122,.16), 0 0 56px rgba(255,210,90,.38); }
+  .hg-cloud { position: absolute; background: #fffdf6; border-radius: 999px; opacity: .9; }
+  .hg-cloud::before, .hg-cloud::after { content: ""; position: absolute; background: #fffdf6; border-radius: 50%; }
+  .hg-cloud::before { width: 52%; height: 130%; left: 10%; top: -62%; }
+  .hg-cloud::after { width: 42%; height: 108%; right: 10%; top: -42%; }
+  .hc1 { width: 140px; height: 38px; left: 7%; top: 8%; }
+  .hc2 { width: 110px; height: 30px; right: 18%; top: 16%; opacity: .7; }
+  .hg-hill { position: absolute; bottom: -13%; width: 80%; height: 34%; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, #d3eba9, #a8d489); }
+  .hh1 { left: -18%; }
+  .hh2 { right: -22%; bottom: -17%; height: 28%; background: linear-gradient(180deg, #c3e49b, #91c97a); opacity: .9; }
+  .hg-flower { position: absolute; width: 48px; height: 48px; }
+  .hg-flower::before { content: ""; position: absolute; left: 14px; top: 14px; width: 20px; height: 20px; border-radius: 50%; background: #fffdf4; box-shadow: 0 -21px 0 0 #fffdf4, 20px -6px 0 0 #fffdf4, 12px 17px 0 0 #fffdf4, -12px 17px 0 0 #fffdf4, -20px -6px 0 0 #fffdf4; }
+  .hg-flower::after { content: ""; position: absolute; left: 21px; top: 21px; width: 14px; height: 14px; border-radius: 50%; background: #ffcf5c; }
+  .hf1 { left: 4%; bottom: 10%; }
+  .hf2 { left: 11%; bottom: 5%; transform: scale(.75); }
+  .hf3 { right: 5%; bottom: 9%; }
+  .hf4 { right: 12%; bottom: 4%; transform: scale(.7); }
+  .hg-butterfly { position: absolute; width: 34px; height: 27px; }
+  .hg-butterfly::before, .hg-butterfly::after { content: ""; position: absolute; width: 19px; height: 24px; top: 0; border-radius: 50% 50% 42% 42%; background: linear-gradient(135deg, #ffd6e8, #ff9fc4); }
+  .hg-butterfly::before { left: 0; transform: rotate(-18deg); }
+  .hg-butterfly::after { right: 0; transform: rotate(18deg); }
+  .hb1 { right: 9%; top: 38%; }
+  .hb2 { left: 7%; top: 52%; transform: scale(.8); }
+  .help-card { align-items: stretch; max-width: 590px; padding: 24px 34px; }
+  .help-card > * + * { margin-top: 11px; }
+  .help-card h1 { text-align: center; font-size: 30px; margin-bottom: 2px; }
+  .help-row { display: flex; align-items: center; color: #6b5136; font-size: 14px; line-height: 1.35; }
+  .help-row .ico { width: 26px; height: 26px; flex: none; margin-right: 11px; }
+  .help-row b { color: #4f8a3f; }
+  @media (max-width: 760px) {
+    #hud { padding: 0 8px; }
+    #hud > * + * { margin-left: 6px; }
+    #hud .pill { font-size: 12px; padding: 4px 8px; gap: 4px; }
+    #hud .pill .ico { width: 15px; height: 15px; }
+    #hud .fuse-bar { width: 34px; }
+    #hudLevel { max-width: 118px; overflow: hidden; text-overflow: ellipsis; }
+    .icobtn { width: 34px; height: 34px; border-radius: 10px; }
+    .icobtn .ico { width: 20px; height: 20px; }
+    #toast { font-size: 13px; padding: 6px 14px; }
+  }
+</style>
+</head>
+<body>
+<div id="bootError" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff3d6;color:#8a2b1d;font:12px/1.5 monospace;padding:8px 12px;white-space:pre-wrap;max-height:40%;overflow:auto;border-top:2px solid #c9584d">页面脚本启动失败：<span id="bootErrorMsg"></span></div>
+<script>
+(function () {
+  function show(msg) {
+    var el = document.getElementById("bootError"), m = document.getElementById("bootErrorMsg");
+    if (!el || !m) return;
+    m.textContent = String(msg || "未知错误");
+    el.style.display = "block";
+  }
+  window.addEventListener("error", function (e) {
+    if (e && e.message) show(e.message + (e.lineno ? " (行 " + e.lineno + ")" : ""));
+  });
+  window.addEventListener("unhandledrejection", function (e) {
+    show("Promise: " + (e && e.reason ? e.reason : "unknown"));
+  });
+})();
+</script>
+<div id="stage"><div id="wrap">
+  <canvas id="cv" width="1024" height="576"></canvas>
+
+  <div id="gameUI" class="hidden">
+    <div id="hud">
+      <div class="pill" id="hudLevel">第 1 关</div>
+      <div class="pill" id="hudApple"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt="">× <span id="hudAppleNum">0</span></div>
+      <div class="pill" id="hudKey" style="display:none"><img class="ico" src="assets/svg/ui/ic-key.svg" alt="">钥匙</div>
+      <div class="pill warn" id="hudDouble" style="display:none"><img class="ico" src="assets/svg/items/dual.svg" alt="">双人</div>
+      <div class="pill warn" id="hudGravity" style="display:none"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt="">重力</div>
+      <div class="pill danger" id="hudFuse" style="display:none"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span id="hudFuseNum">5.0s</span><span class="fuse-bar"><i id="hudFuseBar"></i></span></div>
+      <div class="sp"></div>
+      <div class="pill coins" id="hudCoins"><img class="ico" src="assets/svg/ui/ic-coin.svg" alt=""><span id="hudCoinsNum">0</span></div>
+      <button class="icobtn" id="btnPause" title="暂停"><img class="ico" src="assets/svg/ui/ic-pause.svg" alt="暂停"></button>
+      <button class="icobtn" id="btnMute" title="声音"><img class="ico" id="btnMuteIco" src="assets/svg/ui/ic-sound-on.svg" alt="声音"></button>
+      <button class="icobtn" id="btnRetry" title="重玩"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="重玩"></button>
+      <button class="icobtn" id="btnHome" title="主页"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="主页"></button>
+    </div>
+    <div id="pad1">
+      <div></div><button class="dbtn" data-s="0" data-dir="up"><img class="ico" src="assets/svg/ui/ic-arrow-up.svg" alt="上"></button><div></div>
+      <button class="dbtn" data-s="0" data-dir="left"><img class="ico" src="assets/svg/ui/ic-arrow-left.svg" alt="左"></button><button class="dbtn" data-s="0" data-dir="down"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt="下"></button><button class="dbtn" data-s="0" data-dir="right"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="右"></button>
+    </div>
+    <div id="pad2" class="hidden">
+      <div></div><button class="dbtn" data-s="1" data-dir="up"><img class="ico" src="assets/svg/ui/ic-arrow-up.svg" alt="上"></button><div></div>
+      <button class="dbtn" data-s="1" data-dir="left"><img class="ico" src="assets/svg/ui/ic-arrow-left.svg" alt="左"></button><button class="dbtn" data-s="1" data-dir="down"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt="下"></button><button class="dbtn" data-s="1" data-dir="right"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="右"></button>
+    </div>
+    <div id="toast"></div>
+  </div>
+
+  <div id="homeScreen" class="screen">
+    <div class="home-garden" aria-hidden="true">
+      <i class="hg-sun"></i>
+      <i class="hg-cloud hc1"></i><i class="hg-cloud hc2"></i>
+      <i class="hg-hill hh1"></i><i class="hg-hill hh2"></i>
+      <i class="hg-flower hf1"></i><i class="hg-flower hf2"></i><i class="hg-flower hf3"></i><i class="hg-flower hf4"></i>
+      <i class="hg-butterfly hb1"></i><i class="hg-butterfly hb2"></i>
+    </div>
+    <div class="brand">
+      <img class="emblem" src="assets/svg/brand/emblem.svg" alt="">
+      <img class="wordmark" src="assets/svg/brand/wordmark.svg" alt="果冻蛇">
+    </div>
+    <div class="sub">点一下走一格 · 吃光苹果开门 · 炸弹 · 双人双头 · 重力关会往下掉</div>
+    <div class="row">
+      <button class="btn" id="btnPlay"><img class="ico" src="assets/svg/ui/ic-play.svg" alt="">开始游戏<img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="" style="opacity:.85"></button>
+      <button class="btn ghost" id="btnEditor"><img class="ico" src="assets/svg/ui/ic-grid.svg" alt="">关卡编辑器</button>
+      <button class="btn ghost hidden" id="btnMyLevel"><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="">我的关卡</button>
+      <button class="btn ghost" id="btnHelp"><img class="ico" src="assets/svg/ui/ic-info.svg" alt="">玩法</button>
+    </div>
+    <div class="lvlgrid" id="lvlGrid"></div>
+    <div class="coins" id="homeCoins"><img class="ico" src="assets/svg/ui/ic-coin.svg" alt=""><span id="homeCoinsNum">0</span></div>
+  </div>
+
+  <div id="editorUI" class="screen hidden">
+    <div id="edInner">
+    <h1 style="font-size:30px"><img class="ico" src="assets/svg/ui/ic-palette.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 关卡编辑器</h1>
+    <div id="edTools"></div>
+    <div id="edCvWrap"><canvas id="edCv" width="552" height="264"></canvas></div>
+    <div id="edOps">
+      <button class="btn small ghost" id="edClear"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">清空</button>
+      <button class="btn small" id="edTest"><img class="ico" src="assets/svg/ui/ic-play.svg" alt="">试玩</button>
+      <button class="btn small" id="edSave"><img class="ico" src="assets/svg/ui/ic-check.svg" alt="">保存</button>
+      <button class="btn small ghost" id="edExport"><img class="ico" src="assets/svg/ui/ic-download.svg" alt="">导出</button>
+      <button class="btn small ghost" id="edImport"><img class="ico" src="assets/svg/ui/ic-download.svg" alt="" style="transform:rotate(180deg)">导入</button>
+      <button class="btn small ghost" id="edGravityToggle"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt=""><span id="edGravityLabel">重力:关</span></button>
+      <button class="btn small ghost" id="edBack"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">返回</button>
+    </div>
+    <div class="sub">「起」= 玩家1 · 「伴」= 玩家2（双头关）</div>
+    </div>
+  </div>
+
+  <div id="winScreen" class="screen hidden">
+    <div class="overlay-card">
+      <img class="bigico" src="assets/svg/ui/ic-trophy.svg" alt="">
+      <h1 style="font-size:44px">过关！</h1>
+      <div class="coins" id="winCoins"><img class="ico" src="assets/svg/ui/ic-coin.svg" alt=""><span id="winCoinsNum">+0</span><img class="ico" src="assets/svg/ui/ic-star.svg" alt=""></div>
+      <div class="row">
+        <button class="btn ghost" id="btnWinHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
+        <button class="btn ghost" id="btnWinReplay"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="">重玩</button>
+        <button class="btn" id="btnWinNext"><img class="ico" src="assets/svg/ui/ic-play.svg" alt="">下一关</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="loseScreen" class="screen hidden">
+    <div class="overlay-card">
+      <h1 style="font-size:44px;color:#c9584d">失败</h1>
+      <div class="sub" id="loseReason">撞墙了！</div>
+      <div class="row">
+        <button class="btn ghost" id="btnLoseHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
+        <button class="btn" id="btnLoseRetry"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="">再来一次</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pauseScreen" class="screen hidden">
+    <div class="overlay-card">
+      <img class="bigico" src="assets/svg/ui/ic-pause.svg" alt="">
+      <h1 style="font-size:34px">暂停</h1>
+      <div class="row">
+        <button class="btn ghost" id="btnPauseHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
+        <button class="btn ghost" id="btnPauseRetry"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="">重玩</button>
+        <button class="btn" id="btnResume"><img class="ico" src="assets/svg/ui/ic-play.svg" alt="">继续</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="helpScreen" class="screen hidden">
+    <div class="overlay-card help-card">
+      <h1><img class="ico" src="assets/svg/ui/ic-info.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 玩法</h1>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="" style="background:#5f8f52;border-radius:50%;padding:3px;box-sizing:content-box"><span>滑动屏幕、点方向键或按 <b>WASD / 方向键</b>：点一下走一格，不输入就不动。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。蛇不能撞墙、咬自己或 180° 回头。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会死。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺不能碰；重力关每走一步蛇都会下坠，坠落中无法操作。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/items/dual.svg" alt=""><span>双头果会召来伙伴：玩家1 用 <b>WASD/左摇杆</b>，玩家2 用 <b>方向键/右摇杆</b>。</span></div>
+      <div class="row" style="justify-content:center;margin-top:4px">
+        <button class="btn ghost" id="btnHelpBack"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="ioModal" class="hidden">
+    <div class="overlay-card">
+      <div class="sub" id="ioTitle">导出关卡 JSON</div>
+      <textarea id="ioText"></textarea>
+      <div class="row">
+        <button class="btn ghost small" id="ioCancel"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">取消</button>
+        <button class="btn small hidden" id="ioOk"><img class="ico" src="assets/svg/ui/ic-check.svg" alt="">导入</button>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<script src="assets/snake-assets.js"></script>
+<script>
+"use strict";
+/* ============ 果冻蛇 v2 · 步进制网格解谜（规格对齐原版经典模式） ============
+   地块: . 空 # 墙 ^ 尖刺 a 苹果 k 钥匙 E 出口 S 玩家1起点 2 玩家2起点 B 炸弹 D 双头果
+   移动: 点一下/滑一下/长按方向键 → 走一格; 不动就不走; 输入 180ms 节流+缓冲            */
+
+const W = 1024, H = 576, CELL = 34, COLS = 23, ROWS = 11, TOP = 86;
+const OX = (W - COLS * CELL) / 2;          // 棋盘水平居中
+const STEP_MS = 150;                        // 步动画时长
+const INPUT_MS = 180;                       // 输入节流（原版 protectedTime≈200ms）
+const FALL_MS = 90;                         // 重力下落动画步长（原版 ≈100ms/格）
+const FUSE_MS = 5000;                       // 炸弹引信：5 秒倒计时
+
+const LEVELS = [
+  { name: "热身", reward: 10, map: [
+    ".......................",
+    ".......................",
+    ".......................",
+    ".......................",
+    ".......................",
+    "..S......a...a....a..E.",
+    ".......................",
+    ".......................",
+    ".......................",
+    ".......................",
+    "......................."]},
+  { name: "转弯", reward: 10, map: [
+    "#######################",
+    "#.....................#",
+    "#.........a...........#",
+    "#.....................#",
+    "#.....................#",
+    "#.S..............a..E.#",
+    "#.....................#",
+    "#....a................#",
+    "#.....................#",
+    "#.....................#",
+    "#######################"]},
+  { name: "尖刺回廊", reward: 15, map: [
+    "#######################",
+    "#........#............#",
+    "#.S......#....a.......#",
+    "#........#............#",
+    "#..^^^^^^#^^^^^^^.....#",
+    "#........#............#",
+    "#........#..a.........#",
+    "#..^^^^^^#^^^^^^^.....#",
+    "#........#............#",
+    "#.a................E..#",
+    "#######################"]},
+  { name: "钥匙", reward: 15, map: [
+    "#######################",
+    "#.........#......k....#",
+    "#..S......#...........#",
+    "#.........#...........#",
+    "#.........#...........#",
+    "#..................E..#",
+    "#.........#...........#",
+    "#....a....#...........#",
+    "#.........#...........#",
+    "#.........#....a......#",
+    "#######################"]},
+  { name: "引爆", reward: 20, map: [
+    "#######################",
+    "#..........#....a.....#",
+    "#..S.......#..........#",
+    "#..a.....BB#..........#",
+    "#..........#....E.....#",
+    "#....a.....#..........#",
+    "#..........#..........#",
+    "#..........#......a...#",
+    "#..........#..........#",
+    "#..........#..........#",
+    "#######################"]},
+  { name: "贪吃长龙", reward: 20, map: [
+    "#######################",
+    "#..a..a..a..a..a..a...#",
+    "#.....................#",
+    "#.a..a..a..a..a..a..a.#",
+    "#.....................#",
+    "#..a..a..a..a..a..a...#",
+    "#.....................#",
+    "#..a..a..a..a..a..a..a#",
+    "#............a........#",
+    "#.S................E..#",
+    "#######################"]},
+  { name: "密室", reward: 25, map: [
+    "#######################",
+    "#....#.....#.....#....#",
+    "#.S..#..a..#..k..#....#",
+    "#....#.....#.....#....#",
+    "#.....................#",
+    "#....#.....#.....#....#",
+    "#.a..#..a..#..a..#..E.#",
+    "#....#.....#.....#....#",
+    "#.....................#",
+    "#....#.....#.....#....#",
+    "#######################"]},
+  { name: "双头协作", reward: 30, map: [
+    "#######################",
+    "#..........#..........#",
+    "#.S...a....#....a.....#",
+    "#..........#..........#",
+    "#....#######......#####",
+    "#....#..............E.#",
+    "#....#######......#####",
+    "#.2...a....#....a.....#",
+    "#..........#..........#",
+    "#......................",
+    "#######################"]},
+  { name: "炸弹迷宫", reward: 30, map: [
+    "#######################",
+    "#........#....#.......#",
+    "#.S..a...#..BB#...a...#",
+    "#........#..BB#.......#",
+    "#...########.##...#####",
+    "#........#....#.......#",
+    "#..BB....#....#..BB...#",
+    "#..BB....#.a..#..BB...#",
+    "#........#....#....E..#",
+    "#....a........#.......#",
+    "#######################"]},
+  { name: "大师", reward: 40, map: [
+    "#######################",
+    "#..k......#.....a.....#",
+    "#..S....B.#..#######..#",
+    "#.......BB#...........#",
+    "#..a......#...2...a...#",
+    "#.....##############..#",
+    "#............#.....#..#",
+    "#..^^^^......#..B..#..#",
+    "#..^^^^..a...#.....#.E#",
+    "#............#.....#..#",
+    "#######################"]},
+  { name: "重力初现", reward: 25, gravity: true, map: [
+    "#######################",
+    "#.S...a...............#",
+    "######.....############",
+    "#........a............#",
+    "##########.....########",
+    "#......a.......a......#",
+    "############.....######",
+    "#..a..................#",
+    "#######...............#",
+    "#.a.................E.#",
+    "#######################"]},
+  { name: "竖井尖刺", reward: 30, gravity: true, map: [
+    "#######################",
+    "#.....S....a..........#",
+    "##########....#########",
+    "#..........aa.........#",
+    "#..^^^^^^^^#..^^^^^^..#",
+    "#............a........#",
+    "############..#########",
+    "#......#....a....#....#",
+    "#..^^^^#.........#..^^#",
+    "#.a.................E.#",
+    "#######################"]},
+  { name: "双头重力", reward: 35, gravity: true, map: [
+    "#######################",
+    "#.S..............2....#",
+    "#######........########",
+    "#....a..........a.....#",
+    "#####........##########",
+    "#..........a..........#",
+    "#########........######",
+    "#....a...........a....#",
+    "####...........########",
+    "#..........E..........#",
+    "#######################"]},
+  { name: "重力大师", reward: 45, gravity: true, map: [
+    "#######################",
+    "#.S...a......k........#",
+    "#####........##########",
+    "#......a.......a......#",
+    "##########..BBBB..#####",
+    "#........a............#",
+    "########..^^^^^^..#####",
+    "#......a.......a......#",
+    "######............#####",
+    "#.a...............E...#",
+    "#######################"]},
+];
+
+/* ---------- 存档 ---------- */
+const SAVE_KEY = "jelly_v2", CUSTOM_KEY = "jelly_custom_v2";
+let save = { unlocked: 1, coins: 0, muted: false };
+try { const s = localStorage.getItem(SAVE_KEY); if (s) save = Object.assign(save, JSON.parse(s)); } catch (e) {}
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+function loadCustom() { try { const s = localStorage.getItem(CUSTOM_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function saveCustom(lv) { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(lv)); } catch (e) {} }
+
+/* ---------- 音频 ---------- */
+let actx = null;
+function beep(freq, dur, type, vol) {
+  if (save.muted) return;
+  try {
+    if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const o = actx.createOscillator(), g = actx.createGain();
+    o.type = type || "square"; o.frequency.value = freq;
+    g.gain.setValueAtTime(vol || 0.12, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  } catch (e) {}
+}
+const sfx = {
+  step: () => beep(240, .04, "triangle", .05),
+  eat: () => beep(660, .12), key: () => { beep(880, .1); setTimeout(() => beep(1174, .14), 90); },
+  die: () => { beep(220, .25, "sawtooth", .15); setTimeout(() => beep(110, .35, "sawtooth", .15), 120); },
+  win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .16, "square", .12), i * 110)),
+  boom: () => beep(80, .4, "sawtooth", .2),
+  pair: () => { beep(523, .1); setTimeout(() => beep(392, .18), 100); },
+};
+
+/* ---------- 状态 ---------- */
+const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+let screen = "home";                  // home | game | editor
+let grid = null, level = null, levelIdx = -1;
+let snakes = [];                      // [{cells:[{x,y}], prev:[], dir, lastStepAt, pending}]
+let apples = 0, hasKey = false, levelHasKey = false;
+let bombFuse = null;
+let alive = true, won = false, gameNow = 0, paused = false;
+let particles = [], explosions = [], smoke = [], shake = 0, flash = 0, doorPulse = 0;
+
+/* ---------- 素材加载 ---------- */
+const IMG = {};
+let assetsReady = false, gardenBg = null, wallSprites = [];
+function blit(g, name, x, y, w, h, alpha) {
+  const im = IMG[name];
+  if (!im) return false;
+  const a = g.globalAlpha;
+  if (alpha !== undefined) g.globalAlpha = alpha;
+  g.drawImage(im, x, y, w, h);
+  g.globalAlpha = a;
+  return true;
+}
+function preloadAssets() {
+  if (!window.JellySnakeAssets) return;
+  const names = Object.keys(JellySnakeAssets.assets);
+  let left = names.length;
+  names.forEach(n => {
+    JellySnakeAssets.load(n)
+      .then(im => { IMG[n] = im; })
+      .catch(() => {})
+      .then(() => {
+        if (--left === 0) assetsReady = true;
+      });
+  });
+}
+/* ---------- 花园童话场景 ---------- */
+const GARDEN = {
+  floorA: "#fdfcf3", floorB: "#e9f2d7",
+  frameLight: "#e6cba1", frame: "#d8b98b", frameDark: "#bd9364",
+  green: "#5f8f52", ink: "#6b5136"
+};
+function sceneCloud(g, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = "rgba(255,253,246,.94)";
+  [[0, 0, 27, 12], [23, -7, 20, 11], [-23, -4, 18, 10], [6, 5, 24, 10]].forEach(function (p) {
+    g.beginPath(); g.ellipse(p[0], p[1], p[2], p[3], 0, 0, 7); g.fill();
+  });
+  g.restore();
+}
+function sceneSun(g, x, y, r) {
+  g.save();
+  g.fillStyle = "rgba(255,224,122,.16)";
+  g.beginPath(); g.arc(x, y, r * 2.4, 0, 7); g.fill();
+  g.strokeStyle = "rgba(240,180,60,.7)"; g.lineWidth = 2; g.lineCap = "round";
+  for (let i = 0; i < 10; i++) {
+    const a = i / 10 * Math.PI * 2;
+    g.beginPath();
+    g.moveTo(x + Math.cos(a) * (r + 5), y + Math.sin(a) * (r + 5));
+    g.lineTo(x + Math.cos(a) * (r + 13), y + Math.sin(a) * (r + 13));
+    g.stroke();
+  }
+  const grad = g.createRadialGradient(x - r * .3, y - r * .35, r * .15, x, y, r);
+  grad.addColorStop(0, "#fff9d2"); grad.addColorStop(.72, "#ffe17d"); grad.addColorStop(1, "#ffc94f");
+  g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+  g.fillStyle = "#c98a1f";
+  g.beginPath(); g.arc(x - r * .32, y - r * .12, r * .09, 0, 7); g.fill();
+  g.beginPath(); g.arc(x + r * .32, y - r * .12, r * .09, 0, 7); g.fill();
+  g.strokeStyle = "#c98a1f"; g.lineWidth = 2;
+  g.beginPath(); g.arc(x, y + r * .08, r * .4, .25, Math.PI - .25); g.stroke();
+  g.restore();
+}
+function sceneHill(g, cx, cy, rx, ry, color) {
+  g.fillStyle = color; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fill();
+}
+function sceneFlower(g, x, y, s, petal, center) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.strokeStyle = "#6fbf73"; g.lineWidth = 2; g.lineCap = "round";
+  g.beginPath(); g.moveTo(0, 4); g.quadraticCurveTo(-3, 20, 2, 38); g.stroke();
+  g.fillStyle = "#7ecb7a";
+  g.beginPath(); g.ellipse(-6, 23, 5, 2.4, -.6, 0, 7); g.fill();
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * Math.PI * 2 - Math.PI / 2;
+    g.fillStyle = petal;
+    g.beginPath(); g.ellipse(Math.cos(a) * 7, Math.sin(a) * 7, 5.2, 7.2, a, 0, 7); g.fill();
+  }
+  g.fillStyle = center; g.beginPath(); g.arc(0, 0, 3.6, 0, 7); g.fill();
+  g.restore();
+}
+function sceneGrass(g, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.strokeStyle = "#78bf6d"; g.lineWidth = 2; g.lineCap = "round";
+  g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-3, -10, -7, -17); g.stroke();
+  g.beginPath(); g.moveTo(2, 0); g.quadraticCurveTo(3, -12, 7, -21); g.stroke();
+  g.beginPath(); g.moveTo(-2, 0); g.quadraticCurveTo(-7, -8, -11, -12); g.stroke();
+  g.restore();
+}
+function sceneMushroom(g, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = "#f4e4c8"; rr(g, -4, -3, 8, 19, 3); g.fill();
+  g.strokeStyle = "rgba(120,90,50,.25)"; g.lineWidth = 1; g.stroke();
+  g.fillStyle = "#e36b62";
+  g.beginPath(); g.ellipse(0, 0, 14, 10, 0, Math.PI, Math.PI * 2); g.fill();
+  g.fillStyle = "#fff8e9";
+  [[-7, -4, 2.2], [3, -7, 1.8], [8, -2, 1.5]].forEach(function (d) {
+    g.beginPath(); g.arc(d[0], d[1], d[2], 0, 7); g.fill();
+  });
+  g.restore();
+}
+function cornerFlower(g, x, y, s) {
+  g.save(); g.translate(x, y); g.scale(s, s);
+  g.fillStyle = "rgba(120,180,90,.65)";
+  g.beginPath(); g.ellipse(-7, 4, 5, 2.5, -.5, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(7, 4, 5, 2.5, .5, 0, 7); g.fill();
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * Math.PI * 2 - Math.PI / 2;
+    g.fillStyle = i % 2 ? "#fffdf4" : "#ffe4ef";
+    g.beginPath(); g.ellipse(Math.cos(a) * 6, Math.sin(a) * 6, 4.4, 6.2, a, 0, 7); g.fill();
+  }
+  g.fillStyle = "#ffcf5c"; g.beginPath(); g.arc(0, 0, 3.2, 0, 7); g.fill();
+  g.restore();
+}
+function makeWallSprite(variant) {
+  const SCALE = 3;
+  const c = document.createElement("canvas");
+  c.width = CELL * SCALE; c.height = CELL * SCALE;
+  const g = c.getContext("2d");
+  g.scale(SCALE, SCALE);
+  const r = 7;
+  g.fillStyle = "rgba(60,100,50,.16)";
+  rr(g, 2, 3, CELL - 4, CELL - 4, r); g.fill();
+  const grad = g.createLinearGradient(0, 1, 0, CELL - 1);
+  grad.addColorStop(0, variant ? "#b7e598" : "#a8de89");
+  grad.addColorStop(.55, variant ? "#7fc067" : "#6cb45c");
+  grad.addColorStop(1, variant ? "#4f9749" : "#5da54f");
+  g.fillStyle = grad; rr(g, 1, 1, CELL - 2, CELL - 2, r); g.fill();
+  g.strokeStyle = "rgba(35,85,35,.36)"; g.lineWidth = 1.4; g.stroke();
+  g.fillStyle = "rgba(255,255,255,.3)";
+  rr(g, 4, 4, CELL - 8, CELL * .16, 4); g.fill();
+  const dots = variant
+    ? [[.68, .42, "#ffd9ea"], [.34, .7, "#fff6c9"]]
+    : [[.3, .36, "#fffdf4"], [.68, .68, "#ffd166"]];
+  dots.forEach(function (d) {
+    g.fillStyle = d[2]; g.beginPath(); g.arc(CELL * d[0], CELL * d[1], 1.7, 0, 7); g.fill();
+    g.fillStyle = "rgba(55,120,50,.5)"; g.beginPath(); g.arc(CELL * d[0], CELL * d[1], .65, 0, 7); g.fill();
+  });
+  return c;
+}
+function buildGardenScene() {
+  const c = document.createElement("canvas");
+  c.width = W; c.height = H;
+  const g = c.getContext("2d");
+
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, "#fffdf4");
+  sky.addColorStop(.55, "#fff1d8");
+  sky.addColorStop(1, "#f8e5c9");
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+
+  sceneSun(g, W - OX / 2, TOP + 52, 22);
+  sceneCloud(g, 200, 28, 1.05);
+  sceneCloud(g, 800, 18, .82);
+  sceneCloud(g, 500, 6, .68);
+
+  sceneHill(g, 160, H + 28, 430, 150, "#d3eba9");
+  sceneHill(g, 800, H + 48, 480, 170, "#c3e49b");
+  sceneHill(g, 490, H + 70, 360, 120, "#b4d98c");
+
+  [258, 296, 340, 392, 620, 664, 708, 752, 796].forEach(function (x) {
+    sceneGrass(g, x, H - 8, 1);
+  });
+  sceneFlower(g, 28, 168, 1.0, "#fffdf4", "#ffcf5c");
+  sceneFlower(g, 46, 300, .82, "#ffe4ef", "#ffd166");
+  sceneFlower(g, 24, 402, .9, "#fffdf4", "#ffb3c7");
+  sceneFlower(g, W - 28, 214, .92, "#fffdf4", "#ffcf5c");
+  sceneFlower(g, W - 46, 334, .8, "#ffe4ef", "#ffd166");
+  sceneFlower(g, W - 24, 420, .96, "#fffdf4", "#ffb3c7");
+  sceneMushroom(g, 300, H - 26, 1);
+  sceneMushroom(g, 712, H - 20, .82);
+
+  const bw = COLS * CELL, bh = ROWS * CELL;
+  g.save();
+  g.shadowColor = "rgba(90,60,30,.24)"; g.shadowBlur = 24; g.shadowOffsetY = 10;
+  g.fillStyle = GARDEN.frame;
+  rr(g, OX - 13, TOP - 13, bw + 26, bh + 26, 22); g.fill();
+  g.restore();
+
+  const frame = g.createLinearGradient(0, TOP - 13, 0, TOP + bh + 13);
+  frame.addColorStop(0, GARDEN.frameLight);
+  frame.addColorStop(.52, GARDEN.frame);
+  frame.addColorStop(1, GARDEN.frameDark);
+  g.fillStyle = frame;
+  rr(g, OX - 13, TOP - 13, bw + 26, bh + 26, 22); g.fill();
+  g.strokeStyle = "rgba(110,75,40,.32)"; g.lineWidth = 2;
+  rr(g, OX - 13, TOP - 13, bw + 26, bh + 26, 22); g.stroke();
+
+  g.fillStyle = "#fff8e9";
+  rr(g, OX - 5, TOP - 5, bw + 10, bh + 10, 14); g.fill();
+
+  g.save();
+  rr(g, OX, TOP, bw, bh, 10); g.clip();
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    g.fillStyle = (x + y) % 2 ? GARDEN.floorB : GARDEN.floorA;
+    g.fillRect(OX + x * CELL, TOP + y * CELL, CELL, CELL);
+  }
+  g.strokeStyle = "rgba(120,150,90,.11)"; g.lineWidth = 1;
+  for (let x = 0; x <= COLS; x++) {
+    g.beginPath(); g.moveTo(OX + x * CELL, TOP); g.lineTo(OX + x * CELL, TOP + bh); g.stroke();
+  }
+  for (let y = 0; y <= ROWS; y++) {
+    g.beginPath(); g.moveTo(OX, TOP + y * CELL); g.lineTo(OX + bw, TOP + y * CELL); g.stroke();
+  }
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    if ((x * 13 + y * 7) % 19 === 0) {
+      g.fillStyle = "rgba(120,160,95,.2)";
+      g.beginPath(); g.arc(OX + x * CELL + CELL * .72, TOP + y * CELL + CELL * .28, 1.2, 0, 7); g.fill();
+    }
+  }
+  g.restore();
+
+  cornerFlower(g, OX - 13, TOP - 13, 1.05);
+  cornerFlower(g, OX + bw + 13, TOP - 13, .95);
+  cornerFlower(g, OX - 13, TOP + bh + 13, .95);
+  cornerFlower(g, OX + bw + 13, TOP + bh + 13, 1.05);
+
+  gardenBg = c;
+  wallSprites = [makeWallSprite(0), makeWallSprite(1)];
+}
+
+const DIRS = { up: { dx: 0, dy: -1 }, down: { dx: 0, dy: 1 }, left: { dx: -1, dy: 0 }, right: { dx: 1, dy: 0 } };
+function idx(x, y) { return y * COLS + x; }
+function inGrid(x, y) { return x >= 0 && x < COLS && y >= 0 && y < ROWS; }
+function normalizeMap(map) {
+  return map.map(r => (r.length >= COLS ? r.slice(0, COLS) : r + ".".repeat(COLS - r.length)));
+}
+
+function makeSnake(x, y) {
+  return { cells: [{ x, y }], prev: [{ x, y }], dir: { dx: 1, dy: 0 }, lastStepAt: -9999, pending: null, dropRemaining: 0, dropLast: 0, animAt: -9999, animDur: STEP_MS };
+}
+
+function startLevel(lv, i) {
+  level = { name: lv.name || "自定义", reward: lv.reward || 5, map: normalizeMap(lv.map), gravity: !!lv.gravity };
+  levelIdx = i;
+  grid = new Array(COLS * ROWS).fill(".");
+  snakes = [];
+  let p1 = null, p2 = null;
+  level.map.forEach((row, y) => {
+    for (let x = 0; x < COLS; x++) {
+      const c = row[x] || ".";
+      if (c === "S") { p1 = { x, y }; grid[idx(x, y)] = "."; }
+      else if (c === "2") { p2 = { x, y }; grid[idx(x, y)] = "."; }
+      else grid[idx(x, y)] = c;
+    }
+  });
+  if (!p1) p1 = { x: 2, y: 5 };
+  snakes.push(makeSnake(p1.x, p1.y));
+  if (p2) snakes.push(makeSnake(p2.x, p2.y));
+  apples = grid.filter(c => c === "a").length;
+  levelHasKey = grid.includes("k");
+  hasKey = false; bombFuse = null;
+  alive = true; won = false; paused = false;
+  particles = []; explosions = []; smoke = []; shake = 0; flash = 0;
+  const hudLevel = document.getElementById("hudLevel");
+  hudLevel.textContent = i >= 0 ? `第 ${i + 1} 关 · ${level.name}` : level.name;
+  hudLevel.title = hudLevel.textContent;
+  document.getElementById("pad2").classList.toggle("hidden", snakes.length < 2);
+  updateHUD();
+  showScreen("game");
+  if (level.gravity) applyGravity();
+}
+function loadLevel(i) { startLevel(LEVELS[i], i); }
+
+function showScreen(name) {
+  screen = name;
+  if (name !== "game") paused = false;
+  document.getElementById("homeScreen").classList.toggle("hidden", name !== "home");
+  document.getElementById("gameUI").classList.toggle("hidden", name !== "game");
+  document.getElementById("editorUI").classList.toggle("hidden", name !== "editor");
+  document.getElementById("winScreen").classList.add("hidden");
+  document.getElementById("loseScreen").classList.add("hidden");
+  document.getElementById("pauseScreen").classList.add("hidden");
+  document.getElementById("helpScreen").classList.add("hidden");
+  document.getElementById("ioModal").classList.add("hidden");
+  if (name === "home") buildHome();
+  if (name === "editor") { edRender(); fitEditor(); }
+}
+
+function updateHUD() {
+  document.getElementById("hudAppleNum").textContent = apples;
+  document.getElementById("hudKey").style.display = hasKey ? "" : "none";
+  document.getElementById("hudDouble").style.display = snakes.length > 1 ? "" : "none";
+  document.getElementById("hudGravity").style.display = level && level.gravity ? "" : "none";
+  document.getElementById("hudCoinsNum").textContent = save.coins;
+  document.getElementById("btnMuteIco").src =
+    "assets/svg/ui/" + (save.muted ? "ic-sound-off.svg" : "ic-sound-on.svg");
+  const hc = document.getElementById("homeCoinsNum");
+  if (hc) hc.textContent = save.coins;
+  updateFuseHUD();
+}
+function updateFuseHUD() {
+  const el = document.getElementById("hudFuse");
+  if (!el) return;
+  if (!bombFuse) { el.style.display = "none"; return; }
+  const rem = Math.max(0, FUSE_MS - (gameNow - bombFuse.at));
+  el.style.display = "";
+  el.classList.toggle("hot", rem < 2000);
+  document.getElementById("hudFuseNum").textContent = Math.max(1, Math.ceil(rem / 1000)) + "s";
+  document.getElementById("hudFuseBar").style.width = (rem / FUSE_MS * 100).toFixed(1) + "%";
+}
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.style.opacity = 1;
+  clearTimeout(t._tm); t._tm = setTimeout(() => t.style.opacity = 0, 1400);
+}
+
+/* ---------- 死亡/胜利 ---------- */
+function die(reason) {
+  if (!alive || won) return;
+  alive = false; sfx.die(); shake = 12; flash = .6;
+  bombFuse = null; updateFuseHUD();
+  const dyingLevel = level;
+  setTimeout(() => {
+    if (screen !== "game" || level !== dyingLevel) return;
+    document.getElementById("loseReason").textContent = reason;
+    document.getElementById("loseScreen").classList.remove("hidden");
+  }, 550);
+}
+function win() {
+  if (won) return;
+  won = true; sfx.win();
+  bombFuse = null; updateFuseHUD();
+  save.coins += level.reward;
+  if (levelIdx >= 0 && levelIdx + 2 > save.unlocked)
+    save.unlocked = Math.min(LEVELS.length, levelIdx + 2);
+  persist();
+  const h = snakes[0].cells[0];
+  const clearedLevel = level;
+  burst(h.x, h.y, 26, "confetti", 1.15);
+  burst(h.x, h.y, 14, "spark", 1.1);
+  setTimeout(() => {
+    if (screen !== "game" || level !== clearedLevel) return;
+    document.getElementById("winCoinsNum").textContent = "+" + level.reward;
+    document.getElementById("btnWinNext").style.display =
+      (levelIdx >= 0 && levelIdx + 1 < LEVELS.length) ? "" : "none";
+    document.getElementById("winScreen").classList.remove("hidden");
+  }, 650);
+}
+
+/* ---------- 炸弹 ---------- */
+function triggerBomb(x, y) {
+  const seen = new Set(), cells = [], st = [[x, y]];
+  while (st.length) {
+    const [cx, cy] = st.pop(); const k = idx(cx, cy);
+    if (seen.has(k) || !inGrid(cx, cy) || grid[k] !== "B") continue;
+    seen.add(k); cells.push({ x: cx, y: cy });
+    st.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]);
+  }
+  if (bombFuse) {
+    for (const c of cells) if (!bombFuse.cells.some(b => b.x === c.x && b.y === c.y)) bombFuse.cells.push(c);
+  } else {
+    bombFuse = { cells, at: gameNow, tick: 5 };
+    beep(520, .1, "square", .09);
+    toast("炸弹点燃了——5 秒后爆炸，快离开！");
+  }
+}
+function updateBombFuse() {
+  if (!bombFuse) return;
+  const rem = FUSE_MS - (gameNow - bombFuse.at);
+  if (rem > 0) {
+    const sec = Math.ceil(rem / 1000);
+    if (sec !== bombFuse.tick && sec > 0) {
+      bombFuse.tick = sec;
+      beep(300 + (5 - sec) * 85, .06, "square", .07);
+    }
+    return;
+  }
+  const cells = bombFuse.cells;
+  bombFuse = null;
+  let caught = null;
+  for (const c of cells) {
+    for (let si = 0; si < snakes.length; si++) {
+      const h = snakes[si].cells[0];
+      if (h.x === c.x && h.y === c.y) caught = si;
+    }
+    grid[idx(c.x, c.y)] = ".";
+    burst(c.x, c.y, 12, "burst");
+    explodeAt(c.x, c.y);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = c.x + dx, ny = c.y + dy;
+      if (inGrid(nx, ny) && grid[idx(nx, ny)] === "#") grid[idx(nx, ny)] = ".";
+    }
+  }
+  sfx.boom(); shake = 14;
+  if (alive && !won && caught !== null) die("被炸弹炸飞了！");
+  if (level.gravity && alive && !won) applyGravity();   // 炸开的洞可能让蛇继续下坠
+}
+
+/* ---------- 重力（规格：步后/初始下坠至支撑面，坠落中锁输入，≈90ms/格） ---------- */
+const SOLID = "#^BE";
+function fallDistance(s) {
+  const lowest = {};
+  for (const c of s.cells) {
+    const prevLow = lowest[c.x];
+    lowest[c.x] = Math.max(prevLow === undefined ? -1 : prevLow, c.y);
+  }
+  let d = Infinity;
+  for (const x in lowest) {
+    let dd = -1;
+    for (let yy = lowest[x] + 1; yy < ROWS; yy++) {
+      const c = grid[idx(Number(x), yy)];
+      let onSnake = false;
+      if (!SOLID.includes(c)) {
+        for (const o of snakes) {
+          if (o === s) continue;
+          for (const oc of o.cells) if (oc.x === Number(x) && oc.y === yy) { onSnake = true; break; }
+          if (onSnake) break;
+        }
+      }
+      if (SOLID.includes(c) || onSnake) { dd = yy - lowest[x] - 1; break; }
+    }
+    if (dd === -1) return -1;              // 该列直通底边 → 坠出场地
+    d = Math.min(d, dd);
+  }
+  return d;
+}
+function applyGravity() {
+  if (!level.gravity || !alive || won) return;
+  for (const s of snakes) {
+    if (s.dropRemaining > 0) continue;
+    const d = fallDistance(s);
+    if (d === -1) { s.fallOut = true; beginFall(s, ROWS); }
+    else if (d > 0) beginFall(s, d);
+  }
+}
+function beginFall(s, d) { s.dropRemaining = d; s.dropLast = gameNow; }
+function copyCell(c) { return { x: c.x, y: c.y }; }
+function snakeGrow(s) { s.cells.push(copyCell(s.cells[s.cells.length - 1])); }
+function fallStep(s) {
+  s.prev = s.cells.map(copyCell);
+  s.animAt = gameNow; s.animDur = FALL_MS;
+  for (const c of s.cells) c.y += 1;
+  const h = s.cells[0];
+  const t = grid[idx(h.x, h.y)];
+  if (t === "a") { grid[idx(h.x, h.y)] = "."; apples--; snakeGrow(s); sfx.eat(); burst(h.x, h.y, 7, "spark"); updateHUD(); }
+  else if (t === "k") { grid[idx(h.x, h.y)] = "."; hasKey = true; sfx.key(); updateHUD(); }
+  else if (t === "^") { s.dropRemaining = 0; die("摔在尖刺上了！"); return; }
+  else if (t === "B") { triggerBomb(h.x, h.y); }
+  else if (t === "E" && apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; win(); return; }
+  s.dropRemaining--;
+  if (s.dropRemaining <= 0 && s.fallOut) { s.fallOut = false; die("掉出了场地！"); }
+}
+
+/* ---------- 步进（规格：TryMove 一步/输入，节流+缓冲） ---------- */
+function occupied(x, y, mover, willPop) {
+  for (let si = 0; si < snakes.length; si++) {
+    const s = snakes[si], cells = s.cells, n = cells.length;
+    for (let i = 0; i < n; i++) {
+      if (s === mover && i === n - 1 && willPop) continue;   // 自己的尾巴即将让位
+      if (cells[i].x === x && cells[i].y === y) return true;
+    }
+  }
+  return false;
+}
+
+function enterTile(p, snake) {
+  const t = grid[idx(p.x, p.y)];
+  if (t === "^") { die("被尖刺扎到了！"); return "dead"; }
+  if (t === "#") { die("撞墙了！"); return "dead"; }
+  if (t === "B") { triggerBomb(p.x, p.y); return null; }
+  if (t === "a") {
+    grid[idx(p.x, p.y)] = "."; apples--; sfx.eat();
+    burst(p.x, p.y, 7, "spark");
+    snake.grow = true;
+    updateHUD();
+    if (apples === 0) toast(levelHasKey && !hasKey ? "去找钥匙！" : "门开了！去出口");
+    return null;
+  }
+  if (t === "k") {
+    grid[idx(p.x, p.y)] = "."; hasKey = true; sfx.key();
+    burst(p.x, p.y, 4, "burst");
+    burst(p.x, p.y, 9, "spark");
+    updateHUD();
+    toast(apples === 0 ? "门开了！去出口" : "拿到钥匙！还剩 " + apples + " 个苹果");
+    return null;
+  }
+  if (t === "D") {
+    grid[idx(p.x, p.y)] = ".";
+    if (snakes.length < 2) {
+      // 找蛇1身后 3 格的空位生成伙伴；不行就找任意空格
+      const h = snake.cells[0];
+      let spot = null;
+      for (const d of [[-1, 0], [1, 0], [0, 1], [0, -1], [-2, 0], [0, -2], [0, 2]]) {
+        const nx = h.x + d[0], ny = h.y + d[1];
+        if (inGrid(nx, ny) && grid[idx(nx, ny)] === "." && !occupied(nx, ny, snake, true)) { spot = { x: nx, y: ny }; break; }
+      }
+      if (spot) {
+        snakes.push(makeSnake(spot.x, spot.y));
+        sfx.pair(); toast("伙伴加入！副蛇用方向键（或右侧摇杆）控制");
+        document.getElementById("pad2").classList.remove("hidden");
+        updateHUD();
+      }
+    }
+    return null;
+  }
+  if (t === "E") {
+    if (apples > 0) { die("先吃光所有苹果！"); return "dead"; }
+    if (levelHasKey && !hasKey) { die("门锁着——先找到钥匙！"); return "dead"; }
+    win(); return "win";
+  }
+  return null;
+}
+
+function tryStep(si, dirName) {
+  if (screen !== "game" || !alive || won || paused) return;
+  if (snakes.some(x => x.dropRemaining > 0)) return;
+  const snake = snakes[si]; if (!snake) return;
+  const d = DIRS[dirName]; if (!d) return;
+  const now = gameNow;
+  if (now - snake.lastStepAt < INPUT_MS) { snake.pending = dirName; return; }  // 节流+缓冲
+  doStep(si, d);
+}
+function doStep(si, d) {
+  const snake = snakes[si];
+  if (snake.cells.length > 1 && d.dx === -snake.dir.dx && d.dy === -snake.dir.dy) return;  // 禁止 180° 回头
+  snake.dir = d;
+  const head = snake.cells[0];
+  const nx = head.x + d.dx, ny = head.y + d.dy;
+  if (!inGrid(nx, ny)) { die("冲出场地了！"); return; }
+  const t = grid[idx(nx, ny)];
+  const grow = t === "a";
+  const willPop = !grow;
+  if (occupied(nx, ny, snake, willPop)) { die("咬到自己了！"); return; }
+  const pre = enterTile({ x: nx, y: ny }, snake);
+  if (pre) return;
+  snake.prev = snake.cells.map(copyCell);
+  snake.cells.unshift({ x: nx, y: ny });
+  if (willPop) snake.cells.pop();
+  snake.lastStepAt = gameNow;
+  snake.animAt = gameNow; snake.animDur = STEP_MS;
+  sfx.step();
+  if (level.gravity && alive && !won) applyGravity();
+}
+
+/* ---------- 粒子与特效 ---------- */
+function burst(gx, gy, n, kind, power) {
+  const k = kind || "spark";
+  const sprite = k === "confetti" ? "confetti" : k === "burst" ? "burst" : "spark";
+  const pw = power || 1;
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, s = (60 + Math.random() * 120) * pw;
+    particles.push({
+      x: OX + gx * CELL + CELL / 2, y: TOP + gy * CELL + CELL / 2,
+      vx: Math.cos(a) * s, vy: Math.sin(a) * s - 40 * pw,
+      life: .5 + Math.random() * .45, maxLife: .95,
+      rot: Math.random() * Math.PI * 2, vr: (Math.random() - .5) * 9,
+      size: (k === "confetti" ? 15 : k === "burst" ? 17 : 13) + Math.random() * 8,
+      img: sprite,
+      color: k === "confetti" ? ["#7ef0b6", "#ffd37a", "#ff6f61", "#c9a2ff"][i % 4]
+        : k === "burst" ? "#ffb35a" : "#ffd37a",
+    });
+  }
+}
+function explodeAt(gx, gy) {
+  const px = OX + gx * CELL + CELL / 2, py = TOP + gy * CELL + CELL / 2;
+  explosions.push({ x: px, y: py, at: gameNow });
+  for (let i = 0; i < 3; i++) {
+    smoke.push({
+      x: px + (Math.random() - .5) * CELL, y: py + (Math.random() - .5) * CELL,
+      vx: (Math.random() - .5) * 34, vy: -22 - Math.random() * 26,
+      at: gameNow + i * 55, size: CELL * (1.1 + Math.random() * .8),
+    });
+  }
+}
+
+/* ---------- 渲染 ---------- */
+function rr(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y);
+  g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r);
+  g.arcTo(x, y + h, x, y, r);
+  g.arcTo(x, y, x + w, y, r);
+  g.closePath();
+}
+function gardenDoorPath(g, x, y, w, h) {
+  g.beginPath();
+  g.moveTo(x, y + h);
+  g.lineTo(x, y + h * .40);
+  g.quadraticCurveTo(x, y, x + w / 2, y);
+  g.quadraticCurveTo(x + w, y, x + w, y + h * .40);
+  g.lineTo(x + w, y + h);
+  g.closePath();
+}
+function drawGardenDoor(g, px, py, open, now) {
+  const cx = px + CELL / 2, cy = py + CELL / 2;
+  const w = CELL * .62, h = CELL * .74;
+  const x = cx - w / 2, y = cy - h / 2 + 2;
+
+  if (open) {
+    const glow = g.createRadialGradient(cx, cy, 2, cx, cy, CELL * .55);
+    glow.addColorStop(0, "rgba(255,246,190,.95)");
+    glow.addColorStop(.55, "rgba(255,215,120,.42)");
+    glow.addColorStop(1, "rgba(255,215,120,0)");
+    g.fillStyle = glow;
+    g.beginPath(); g.arc(cx, cy, CELL * .55, 0, 7); g.fill();
+  }
+
+  g.fillStyle = "#9c6b3c";
+  gardenDoorPath(g, x - 3, y - 3, w + 6, h + 6); g.fill();
+  g.strokeStyle = "rgba(80,45,20,.42)"; g.lineWidth = 1.5; g.stroke();
+
+  const inner = g.createLinearGradient(x, y, x, y + h);
+  if (open) {
+    inner.addColorStop(0, "#fff9e0");
+    inner.addColorStop(.55, "#ffe1a0");
+    inner.addColorStop(1, "#e9a85c");
+  } else {
+    inner.addColorStop(0, "#c58a51");
+    inner.addColorStop(1, "#8f5c30");
+  }
+  g.fillStyle = inner;
+  gardenDoorPath(g, x, y, w, h); g.fill();
+  g.strokeStyle = "rgba(80,45,20,.32)"; g.lineWidth = 1.2; g.stroke();
+
+  g.strokeStyle = "rgba(80,45,20,.18)"; g.lineWidth = 1;
+  g.beginPath(); g.moveTo(cx, y + 4); g.lineTo(cx, y + h - 1); g.stroke();
+  g.fillStyle = "#ffd37a";
+  g.beginPath(); g.arc(x + w * .76, y + h * .58, 1.8, 0, 7); g.fill();
+
+  const fy = y + 2;
+  g.fillStyle = "#7fbf6a"; g.beginPath(); g.arc(cx, fy, 2.6, 0, 7); g.fill();
+  for (let i = 0; i < 5; i++) {
+    const a = i / 5 * Math.PI * 2;
+    g.fillStyle = "#fffdf4";
+    g.beginPath(); g.arc(cx + Math.cos(a) * 4, fy + Math.sin(a) * 4, 2.1, 0, 7); g.fill();
+  }
+  if (open) {
+    g.fillStyle = "rgba(255,250,210,.9)";
+    for (let i = 0; i < 3; i++) {
+      const a = now / 500 + i * 2.1;
+      g.beginPath();
+      g.arc(cx + Math.cos(a) * CELL * .34, cy + Math.sin(a) * CELL * .28, 1.2, 0, 7);
+      g.fill();
+    }
+  }
+}
+function drawTile(g, c, px, py, now, gx, gy) {
+  if (c === "#") {
+    const v = ((gx * 7 + gy * 13) % 5 === 0) ? 1 : 0;
+    if (wallSprites[v]) { g.drawImage(wallSprites[v], px, py, CELL, CELL); return; }
+    g.fillStyle = "#6cb45c"; rr(g, px + 1, py + 1, CELL - 2, CELL - 2, 7); g.fill();
+    g.strokeStyle = "rgba(35,85,35,.4)"; g.lineWidth = 2; g.stroke();
+  } else if (c === "^") {
+    if (blit(g, "spike", px, py, CELL, CELL)) return;
+    g.fillStyle = "#ff6b57";
+    for (let k = 0; k < 3; k++) {
+      const bx = px + 4 + k * ((CELL - 8) / 3);
+      g.beginPath();
+      g.moveTo(bx + 3, py + CELL - 8);
+      g.lineTo(bx + (CELL - 8) / 6, py + 10);
+      g.lineTo(bx + (CELL - 8) / 3 - 3, py + CELL - 8);
+      g.closePath(); g.fill();
+    }
+  } else if (c === "a") {
+    const bob = now ? Math.sin(now / 420 + (gx || 0) * .7) * 1.6 : 0;
+    if (blit(g, "apple", px, py + bob, CELL, CELL)) return;
+    g.fillStyle = "#ff5a5a";
+    g.beginPath(); g.arc(px + CELL / 2, py + CELL / 2 + 2, 12, 0, 7); g.fill();
+    g.fillStyle = "#7ef0b6";
+    g.beginPath(); g.ellipse(px + CELL / 2 + 4, py + CELL / 2 - 11, 6, 3, -.6, 0, 7); g.fill();
+  } else if (c === "k") {
+    const bob = now ? Math.sin(now / 360 + (gx || 0) * .9) * 2 : 0;
+    if (blit(g, "key", px, py + bob, CELL, CELL)) return;
+    g.fillStyle = "#ffd27a"; g.font = "bold 24px sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("🔑", px + CELL / 2, py + CELL / 2 + 1);
+  } else if (c === "E") {
+    const open = apples === 0 && (!levelHasKey || hasKey);
+    doorPulse += .05;
+    drawGardenDoor(g, px, py, open, now);
+  } else if (c === "B") {
+    const fused = bombFuse && bombFuse.cells.some(b => b.x === gx && b.y === gy);
+    let rem = 0;
+    if (fused) {
+      rem = Math.max(0, FUSE_MS - (now - bombFuse.at));
+      const glow = .5 + .5 * Math.sin(now / (rem < 1500 ? 65 : 120));
+      g.fillStyle = `rgba(255,107,87,${.10 + .13 * glow})`;
+      g.beginPath(); g.arc(px + CELL / 2, py + CELL / 2, CELL * (.58 + .08 * glow), 0, 7); g.fill();
+    }
+    const speed = rem > 0 && rem < 1500 ? 55 : rem > 0 && rem < 3000 ? 90 : 140;
+    const name = fused ? "bomb-lit-" + "abc"[Math.floor(now / speed) % 3] : "bomb";
+    const sc = fused ? CELL * (1 + .035 * Math.sin(now / 90)) : CELL;
+    if (blit(g, name, px + (CELL - sc) / 2, py + (CELL - sc) / 2, sc, sc)) return;
+    const flashOn = fused && Math.floor(now / speed) % 2 === 0;
+    g.fillStyle = flashOn ? "#ff6b57" : "#c8cf6a";
+    g.beginPath(); g.arc(px + CELL / 2, py + CELL / 2 + 3, 11, 0, 7); g.fill();
+    g.fillStyle = "#4a4a3a"; g.fillRect(px + CELL / 2 - 2, py + 7, 4, 6);
+    g.fillStyle = flashOn ? "#fff" : "#ffb35a";
+    g.beginPath(); g.arc(px + CELL / 2 + 4, py + 6, 3, 0, 7); g.fill();
+  } else if (c === "D") {
+    if (blit(g, "dual", px, py, CELL, CELL)) return;
+    g.fillStyle = "#c98af5"; g.font = "bold 22px sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("双", px + CELL / 2, py + CELL / 2 + 1);
+  }
+}
+const SNAKE_COLORS = [
+  { a: "#8df5bd", b: "#2fc47e", ba: "#5fe8a5", bb: "#22a867" },
+  { a: "#d9b3ff", b: "#8a4fd6", ba: "#c99bf5", bb: "#7a3fc4" },
+];
+function drawHead(g, px, py, d, ci) {
+  const sz = CELL - 8, off = (CELL - sz) / 2;
+  const grad = g.createLinearGradient(px, py, px, py + CELL);
+  grad.addColorStop(0, SNAKE_COLORS[ci].a); grad.addColorStop(1, SNAKE_COLORS[ci].b);
+  g.fillStyle = grad;
+  rr(g, px + off, py + off, sz, sz, 12); g.fill();
+  const ex = px + CELL / 2, ey = py + CELL / 2;
+  const ox = d.dy !== 0 ? 8 : d.dx * 5, oy = d.dx !== 0 ? 8 : d.dy * 5;
+  g.fillStyle = "#fff";
+  g.beginPath(); g.arc(ex - 7 + ox * .4, ey - 5 + oy * .4, 6, 0, 7); g.fill();
+  g.beginPath(); g.arc(ex + 7 + ox * .4, ey - 5 + oy * .4, 6, 0, 7); g.fill();
+  g.fillStyle = "#0b2518";
+  g.beginPath(); g.arc(ex - 7 + ox * .6, ey - 5 + oy * .6, 2.8, 0, 7); g.fill();
+  g.beginPath(); g.arc(ex + 7 + ox * .6, ey - 5 + oy * .6, 2.8, 0, 7); g.fill();
+}
+const OPP = { left: "right", right: "left", up: "down", down: "up" };
+const CORNER = {
+  "left,down": "lb", "down,left": "lb", "left,up": "tl", "up,left": "tl",
+  "right,up": "tr", "up,right": "tr", "right,down": "br", "down,right": "br",
+};
+function dirTo(a, b) {
+  if (b.x > a.x) return "right";
+  if (b.x < a.x) return "left";
+  if (b.y > a.y) return "down";
+  return "up";
+}
+function dirName(d) { return d.dx > 0 ? "right" : d.dx < 0 ? "left" : d.dy > 0 ? "down" : "up"; }
+function segName(pal, cells, i) {
+  const cur = cells[i], toHead = cells[i - 1], toTail = cells[i + 1];
+  const d1 = dirTo(cur, toHead);
+  if (!toTail) return pal + "-tail-" + OPP[d1];
+  const d2 = dirTo(cur, toTail);
+  if (d1 === OPP[d2]) return pal + "-body-" + (d1 === "left" || d1 === "right" ? "h" : "v");
+  return pal + "-corner-" + CORNER[d1 + "," + d2];
+}
+function drawButterfly(g, x, y, t, scale, color) {
+  const flap = .55 + .45 * Math.abs(Math.sin(t * 6));
+  g.save();
+  g.translate(x, y); g.rotate(Math.sin(t * .6) * .12); g.scale(scale, scale * flap);
+  g.fillStyle = color;
+  g.beginPath(); g.ellipse(-5, 0, 5, 7, -.35, 0, 7); g.fill();
+  g.beginPath(); g.ellipse(5, 0, 5, 7, .35, 0, 7); g.fill();
+  g.fillStyle = "rgba(255,255,255,.55)";
+  g.beginPath(); g.arc(-5, -1.5, 1.8, 0, 7); g.fill();
+  g.beginPath(); g.arc(5, -1.5, 1.8, 0, 7); g.fill();
+  g.fillStyle = "#6b4a32";
+  g.beginPath(); g.ellipse(0, 0, 1.2, 5.5, 0, 0, 7); g.fill();
+  g.restore();
+}
+function drawGardenLife(g, now) {
+  const t = now / 1000;
+  drawButterfly(g, OX * .52 + Math.sin(t * .7) * 8, TOP + 112 + Math.sin(t * .9) * 12, t, 1, "#ffb7d5");
+  drawButterfly(g, W - OX * .5 + Math.sin(t * .6 + 2) * 9, TOP + 282 + Math.cos(t * .8) * 14, t, .82, "#ffd9a8");
+  drawButterfly(g, 545 + Math.sin(t * .5 + 1.4) * 22, H - 34 + Math.cos(t * .9) * 6, t, .68, "#ffe4ef");
+}
+function drawSnake(g, s, si, now) {
+  const pal = si === 0 ? "mint" : "violet";
+  const t = Math.min(1, Math.max(0, (now - s.animAt) / (s.animDur || STEP_MS)));
+  const cells = s.cells, prev = s.prev;
+  const pos = i => {
+    const a = prev[Math.min(i, prev.length - 1)] || cells[i];
+    const b = cells[i];
+    return { x: (a.x + (b.x - a.x) * t) * CELL, y: (a.y + (b.y - a.y) * t) * CELL };
+  };
+  for (let i = cells.length - 1; i >= 1; i--) {
+    const p = pos(i);
+    if (!blit(g, segName(pal, cells, i), OX + p.x, TOP + p.y, CELL, CELL)) {
+      const sz = CELL - 8 - i * .6, off = (CELL - sz) / 2;
+      const grad = g.createLinearGradient(OX + p.x, TOP + p.y, OX + p.x, TOP + p.y + CELL);
+      grad.addColorStop(0, SNAKE_COLORS[si].ba); grad.addColorStop(1, SNAKE_COLORS[si].bb);
+      g.fillStyle = grad;
+      rr(g, OX + p.x + off, TOP + p.y + off, sz, sz, 12); g.fill();
+    }
+  }
+  const hp = pos(0);
+  const headName = pal + "-head-" + dirName(s.dir);
+  if (!blit(g, headName, OX + hp.x, TOP + hp.y, CELL, CELL)) {
+    drawHead(g, OX + hp.x, TOP + hp.y, s.dir, si);
+  }
+}
+function drawFuseCountdown(g, now) {
+  if (!bombFuse) return;
+  const rem = Math.max(0, FUSE_MS - (now - bombFuse.at));
+  const sec = Math.max(1, Math.ceil(rem / 1000));
+  let minX = COLS, maxX = -1, minY = ROWS, maxY = -1;
+  for (const c of bombFuse.cells) {
+    minX = Math.min(minX, c.x); maxX = Math.max(maxX, c.x);
+    minY = Math.min(minY, c.y); maxY = Math.max(maxY, c.y);
+  }
+  const cx = OX + (minX + maxX + 1) * CELL / 2;
+  const R = 19;
+  let cy = TOP + minY * CELL - R - 10;
+  if (cy - R - 6 < TOP + 2) cy = TOP + (maxY + 1) * CELL + R + 10;
+  const col = rem < 1500 ? "#ff6b57" : rem < 3000 ? "#ffb35a" : "#ffd27a";
+  const frac = rem / FUSE_MS;
+  const pop = 1 + .22 * (1 - (rem % 1000) / 1000);
+  g.save();
+  g.translate(cx, cy);
+  g.fillStyle = "rgba(63,42,24,.82)";
+  g.beginPath(); g.arc(0, 0, R + 6, 0, 7); g.fill();
+  g.strokeStyle = "rgba(255,255,255,.18)"; g.lineWidth = 4;
+  g.beginPath(); g.arc(0, 0, R, 0, 7); g.stroke();
+  g.strokeStyle = col; g.lineCap = "round";
+  g.beginPath(); g.arc(0, 0, R, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); g.stroke();
+  g.fillStyle = "#fff";
+  g.font = "bold " + Math.round(21 * pop) + 'px "Microsoft YaHei", sans-serif';
+  g.textAlign = "center"; g.textBaseline = "middle";
+  g.shadowColor = col; g.shadowBlur = 12;
+  g.fillText(String(sec), 0, 1);
+  g.restore();
+}
+function draw(now) {
+  ctx.save();
+  ctx.clearRect(0, 0, W, H);
+  if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; if (shake < .4) shake = 0; }
+  ctx.fillStyle = "#fff8e9"; ctx.fillRect(0, 0, W, H);
+  if (gardenBg) ctx.drawImage(gardenBg, 0, 0);
+  else for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    ctx.fillStyle = (x + y) % 2 ? GARDEN.floorB : GARDEN.floorA;
+    ctx.fillRect(OX + x * CELL, TOP + y * CELL, CELL, CELL);
+  }
+  drawGardenLife(ctx, now);
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++)
+    drawTile(ctx, grid[idx(x, y)], OX + x * CELL, TOP + y * CELL, now, x, y);
+
+  // 蛇（贴图按头/身/弯/尾自动拼接，保留插值步进动画）
+  for (let si = snakes.length - 1; si >= 0; si--) drawSnake(ctx, snakes[si], si, now);
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    if (!paused) {
+      p.x += p.vx / 60; p.y += p.vy / 60; p.vy += 5; p.life -= 1 / 60;
+      p.rot += p.vr / 60;
+    }
+    if (p.life <= 0) { if (!paused) particles.splice(i, 1); continue; }
+    const alpha = Math.min(1, p.life * 2);
+    const im = IMG[p.img];
+    if (im) {
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.globalAlpha = alpha;
+      ctx.drawImage(im, -p.size / 2, -p.size / 2, p.size, p.size);
+      ctx.restore();
+    } else {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = p.color; ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
+    }
+  }
+  ctx.globalAlpha = 1;
+
+  // 爆炸帧：a → b → c，叠加冲击波与烟雾
+  for (let i = explosions.length - 1; i >= 0; i--) {
+    const e = explosions[i], age = now - e.at;
+    if (age < 0) continue;
+    if (age > 460) { explosions.splice(i, 1); continue; }
+    const frame = age < 80 ? "explosion-a" : age < 170 ? "explosion-b" : "explosion-c";
+    const size = age < 80 ? CELL * 2.0 : age < 170 ? CELL * 1.65 : CELL * 1.4;
+    const alpha = age < 170 ? 1 : Math.max(0, 1 - (age - 170) / 250);
+    blit(ctx, frame, e.x - size / 2, e.y - size / 2, size, size, alpha);
+    const ringSize = CELL * (1 + age / 110);
+    blit(ctx, "ring", e.x - ringSize / 2, e.y - ringSize / 2, ringSize, ringSize,
+      Math.max(0, 1 - age / 430));
+  }
+  for (let i = smoke.length - 1; i >= 0; i--) {
+    const s = smoke[i], age = now - s.at;
+    if (age < 0) continue;
+    if (age > 900) { smoke.splice(i, 1); continue; }
+    s.x += s.vx / 60; s.y += s.vy / 60; s.vy *= .992;
+    const size = s.size * (1 + age / 700);
+    blit(ctx, "smoke", s.x - size / 2, s.y - size / 2, size, size, .6 * (1 - age / 900));
+  }
+
+  drawFuseCountdown(ctx, now);
+  if (flash > 0) { ctx.fillStyle = `rgba(255,80,60,${flash})`; ctx.fillRect(0, 0, W, H); flash -= .04; }
+  ctx.restore();
+}
+
+/* ---------- 主循环 ---------- */
+let lastT = performance.now();
+function frame(now) {
+  const dt = Math.min(now - lastT, 100); lastT = now;
+  if (!paused) gameNow += dt;              // 暂停时冻结游戏时间（引信/坠落/动画一并暂停）
+  if (screen === "game" && alive && !won && !paused) {
+    updateBombFuse();
+    // 重力下落步进
+    for (const s of snakes) {
+      let guard = 0;
+      while (s.dropRemaining > 0 && alive && !won && gameNow - s.dropLast >= FALL_MS && guard++ < 40) {
+        s.dropLast += FALL_MS;
+        fallStep(s);
+      }
+    }
+    // 冲刷被节流缓冲的输入（坠落实毕才允许）
+    if (!snakes.some(x => x.dropRemaining > 0)) {
+      for (const s of snakes) {
+        if (s.pending && gameNow - s.lastStepAt >= INPUT_MS) { const d = s.pending; s.pending = null; tryStepByIdx(s, d); }
+      }
+    }
+  }
+  if (screen === "game") { updateFuseHUD(); draw(gameNow); }
+  requestAnimationFrame(frame);
+}
+function tryStepByIdx(s, dirName) {
+  const d = DIRS[dirName]; if (!d) return;
+  if (gameNow - s.lastStepAt < INPUT_MS) { s.pending = dirName; return; }
+  doStep(snakes.indexOf(s), d);
+}
+requestAnimationFrame(frame);
+
+/* ---------- 输入：屏幕键（长按连走）+ 滑动 + 键盘 ---------- */
+const repeatTimers = new Map();
+function pressDir(si, dirName) {
+  if (screen !== "game" || !alive || won || paused) return;
+  if (snakes.some(x => x.dropRemaining > 0)) return;   // 坠落中锁输入（原版 isAnyNodeDropping）
+  tryStep(si, dirName);
+  clearInterval(repeatTimers.get(si + ":" + dirName));
+  const key = si + ":" + dirName;
+  repeatTimers.set(key, setInterval(() => {
+    if (screen !== "game" || !alive || won || paused) { clearInterval(repeatTimers.get(key)); return; }
+    tryStep(si, dirName);
+  }, INPUT_MS + 30));
+}
+function releaseDir(si, dirName) { clearInterval(repeatTimers.get(si + ":" + dirName)); }
+
+/* 旧版 WebView(<55) 没有 Pointer Events，回退到 touch/mouse */
+const HAS_POINTER = "PointerEvent" in window;
+function onDown(el, fn) {
+  if (HAS_POINTER) { el.addEventListener("pointerdown", fn); return; }
+  el.addEventListener("mousedown", fn);
+  el.addEventListener("touchstart", function (e) { e.preventDefault(); fn(e); });
+}
+function onUp(el, fn) {
+  if (HAS_POINTER) {
+    el.addEventListener("pointerup", fn);
+    el.addEventListener("pointerleave", fn);
+    el.addEventListener("pointercancel", fn);
+    return;
+  }
+  el.addEventListener("mouseup", fn);
+  el.addEventListener("mouseleave", fn);
+  el.addEventListener("touchend", fn);
+  el.addEventListener("touchcancel", fn);
+}
+function pointOf(e) {
+  const t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+  return { x: t.clientX, y: t.clientY };
+}
+
+document.querySelectorAll(".dbtn").forEach(b => {
+  const si = Number(b.dataset.s), dir = b.dataset.dir;
+  onDown(b, e => { e.preventDefault(); pressDir(si, dir); });
+  onUp(b, () => releaseDir(si, dir));
+});
+
+let swipe = null;
+onDown(cv, e => { const p = pointOf(e); swipe = { x: p.x, y: p.y }; });
+onUp(cv, e => {
+  if (!swipe) return;
+  const p = pointOf(e);
+  const dx = p.x - swipe.x, dy = p.y - swipe.y; swipe = null;
+  if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+  const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
+  pressDir(0, dir);
+});
+
+window.addEventListener("keydown", e => {
+  if (screen === "game" && (e.key === "p" || e.key === "P" || e.key === "Escape")) { e.preventDefault(); togglePause(); return; }
+  if (screen !== "game" || paused) return;
+  const wasd = { w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
+  const arrows = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+  if (wasd[e.key] !== undefined) { e.preventDefault(); if (!e.repeat) pressDir(0, wasd[e.key]); else tryStep(0, wasd[e.key]); }
+  else if (arrows[e.key]) {
+    e.preventDefault();
+    const si = snakes.length > 1 ? 1 : 0;
+    if (!e.repeat) pressDir(si, arrows[e.key]); else tryStep(si, arrows[e.key]);
+  }
+  else if (e.key === "r" || e.key === "R") restartLevel();
+  else if (e.key === "n" || e.key === "N") { if (won && levelIdx >= 0) loadLevel(Math.min(levelIdx + 1, LEVELS.length - 1)); }
+});
+window.addEventListener("keyup", e => {
+  const wasd = { w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
+  const arrows = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
+  if (wasd[e.key]) releaseDir(0, wasd[e.key]);
+  if (arrows[e.key]) releaseDir(snakes.length > 1 ? 1 : 0, arrows[e.key]);
+});
+
+window.onBackKey = () => {
+  if (!document.getElementById("helpScreen").classList.contains("hidden")) { hideHelp(); return "handled"; }
+  if (paused) { togglePause(false); return "handled"; }
+  if (screen === "game" || screen === "editor") { showScreen("home"); return "handled"; }
+  return "";
+};
+function restartLevel() {
+  if (levelIdx >= 0) loadLevel(levelIdx); else if (level) startLevel(level, -1);
+}
+function togglePause(force) {
+  if (screen !== "game" || !alive || won) return;
+  paused = typeof force === "boolean" ? force : !paused;
+  document.getElementById("pauseScreen").classList.toggle("hidden", !paused);
+  for (const k of repeatTimers.keys()) clearInterval(repeatTimers.get(k));
+  repeatTimers.clear();
+}
+function showHelp() { document.getElementById("helpScreen").classList.remove("hidden"); }
+function hideHelp() { document.getElementById("helpScreen").classList.add("hidden"); }
+
+/* ---------- 主页 ---------- */
+function buildHome() {
+  const g = document.getElementById("lvlGrid"); g.innerHTML = "";
+  document.getElementById("btnMyLevel").classList.toggle("hidden", !loadCustom());
+  LEVELS.forEach((lv, i) => {
+    const b = document.createElement("button");
+    const locked = i + 1 > save.unlocked;
+    const done = !locked && i + 1 < save.unlocked;
+    b.className = "lvl" + (locked ? " locked" : done ? " done" : "");
+    if (locked) b.innerHTML = '<img class="ico" src="assets/svg/ui/ic-lock.svg" alt="锁">';
+    else if (done) b.innerHTML = i === LEVELS.length - 1
+      ? '<img class="ico" src="assets/svg/ui/ic-trophy.svg" alt="完成">'
+      : '<img class="ico" src="assets/svg/ui/ic-check.svg" alt="完成">';
+    else b.textContent = i + 1;
+    b.title = lv.name;
+    b.addEventListener("click", () => { if (!locked) loadLevel(i); });
+    g.appendChild(b);
+  });
+  updateHUD();
+}
+document.getElementById("btnPlay").addEventListener("click", () => loadLevel(Math.min(save.unlocked, LEVELS.length) - 1));
+document.getElementById("btnRetry").addEventListener("click", restartLevel);
+document.getElementById("btnHome").addEventListener("click", () => showScreen("home"));
+document.getElementById("btnPause").addEventListener("click", () => togglePause());
+document.getElementById("btnResume").addEventListener("click", () => togglePause(false));
+document.getElementById("btnPauseRetry").addEventListener("click", () => { paused = false; restartLevel(); });
+document.getElementById("btnPauseHome").addEventListener("click", () => { paused = false; showScreen("home"); });
+document.getElementById("btnHelp").addEventListener("click", showHelp);
+document.getElementById("btnHelpBack").addEventListener("click", hideHelp);
+document.getElementById("btnMute").addEventListener("click", () => { save.muted = !save.muted; persist(); updateHUD(); });
+document.getElementById("btnWinNext").addEventListener("click", () => loadLevel(Math.min(levelIdx + 1, LEVELS.length - 1)));
+document.getElementById("btnWinReplay").addEventListener("click", restartLevel);
+document.getElementById("btnWinHome").addEventListener("click", () => showScreen("home"));
+document.getElementById("btnLoseRetry").addEventListener("click", restartLevel);
+document.getElementById("btnLoseHome").addEventListener("click", () => showScreen("home"));
+document.getElementById("btnMyLevel").addEventListener("click", () => {
+  const lv = loadCustom(); if (lv) startLevel(lv, -1);
+});
+
+/* ---------- 关卡编辑器（23×11） ---------- */
+const BRUSHES = [[".", "空"], ["#", "墙"], ["^", "刺"], ["a", "苹果"], ["k", "钥匙"],
+  ["E", "出口"], ["B", "炸弹"], ["D", "双头"], ["S", "起"], ["2", "伴"]];
+const BRUSH_ICONS = {
+  "#": "assets/svg/terrain/wall-a.svg", "^": "assets/svg/items/spike.svg",
+  "a": "assets/svg/items/apple.svg", "k": "assets/svg/items/key.svg",
+  "E": "assets/svg/items/door-open.svg", "B": "assets/svg/items/bomb.svg",
+  "D": "assets/svg/items/dual.svg",
+};
+let edGrid = new Array(COLS * ROWS).fill(".");
+let edBrush = "#";
+let edGravity = false;
+const edCv = document.getElementById("edCv"), edCtx = edCv.getContext("2d");
+const ED_CELL = 24;
+
+(function buildBrushes() {
+  const box = document.getElementById("edTools");
+  BRUSHES.forEach(([ch, label]) => {
+    const b = document.createElement("button");
+    b.className = "brush" + (ch === edBrush ? " sel" : "");
+    const icon = BRUSH_ICONS[ch];
+    if (icon) {
+      b.innerHTML = `<img class="ico" src="${icon}" alt="">`;
+      b.appendChild(document.createTextNode(label));
+    } else b.textContent = label;
+    b.dataset.ch = ch;
+    b.addEventListener("click", () => {
+      edBrush = ch;
+      box.querySelectorAll(".brush").forEach(x => x.classList.toggle("sel", x.dataset.ch === ch));
+    });
+    box.appendChild(b);
+  });
+})();
+function edRender() {
+  edCtx.fillStyle = GARDEN.floorA; edCtx.fillRect(0, 0, edCv.width, edCv.height);
+  const savedA = apples, savedK = hasKey, savedLHK = levelHasKey, savedF = bombFuse;
+  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
+    edCtx.fillStyle = (x + y) % 2 ? GARDEN.floorB : GARDEN.floorA;
+    edCtx.fillRect(x * ED_CELL, y * ED_CELL, ED_CELL, ED_CELL);
+    edCtx.strokeStyle = "rgba(120,150,90,.16)"; edCtx.lineWidth = 1;
+    edCtx.strokeRect(x * ED_CELL + .5, y * ED_CELL + .5, ED_CELL - 1, ED_CELL - 1);
+    const c = edGrid[idx(x, y)];
+    if (c === "." ) continue;
+    if (c === "S" || c === "2") {
+      edCtx.fillStyle = c === "S" ? "#5f8f52" : "#8a5a86";
+      edCtx.fillRect(x * ED_CELL + 3, y * ED_CELL + 3, ED_CELL - 6, ED_CELL - 6);
+      edCtx.fillStyle = "#fffdf4"; edCtx.font = "bold 13px sans-serif";
+      edCtx.textAlign = "center"; edCtx.textBaseline = "middle";
+      edCtx.fillText(c === "S" ? "起" : "伴", x * ED_CELL + ED_CELL / 2, y * ED_CELL + ED_CELL / 2);
+    } else {
+      edCtx.save();
+      edCtx.translate(x * ED_CELL, y * ED_CELL);
+      edCtx.scale(ED_CELL / CELL, ED_CELL / CELL);
+      apples = edGrid.filter(c2 => c2 === "a").length;
+      hasKey = false; levelHasKey = edGrid.includes("k"); bombFuse = null;
+      drawTile(edCtx, c, 0, 0, 0, x, y);
+      edCtx.restore();
+    }
+  }
+  apples = savedA; hasKey = savedK; levelHasKey = savedLHK; bombFuse = savedF;
+}
+edCv.addEventListener("pointerdown", e => {
+  const r = edCv.getBoundingClientRect();
+  const s = edCv.width / r.width;
+  const x = Math.floor((e.clientX - r.left) * s / ED_CELL);
+  const y = Math.floor((e.clientY - r.top) * s / ED_CELL);
+  if (!inGrid(x, y)) return;
+  if (edBrush === "S" || edBrush === "2")
+    for (let i = 0; i < edGrid.length; i++) if (edGrid[i] === edBrush) edGrid[i] = ".";
+  edGrid[idx(x, y)] = edBrush;
+  edRender();
+});
+document.getElementById("edClear").addEventListener("click", () => { edGrid.fill("."); edRender(); });
+document.getElementById("edBack").addEventListener("click", () => showScreen("home"));
+document.getElementById("btnEditor").addEventListener("click", () => showScreen("editor"));
+
+function edToLevel() {
+  let map = [];
+  for (let y = 0; y < ROWS; y++) map.push(edGrid.slice(y * COLS, y * COLS + COLS).join(""));
+  if (!edGrid.includes("E")) { toast("至少要放一个出口！"); return null; }
+  if (!edGrid.includes("S")) map = map.map((r, y) => y === 5 ? r.slice(0, 2) + "S" + r.slice(3) : r);
+  return { name: "自定义试玩", reward: 5, map, gravity: edGravity };
+}
+document.getElementById("edTest").addEventListener("click", () => {
+  const lv = edToLevel(); if (lv) startLevel(lv, -1);
+});
+document.getElementById("edSave").addEventListener("click", () => {
+  const lv = edToLevel(); if (!lv) return;
+  lv.name = "我的关卡";
+  saveCustom(lv); toast("已保存到「我的关卡」");
+});
+document.getElementById("edExport").addEventListener("click", () => {
+  let map = [];
+  for (let y = 0; y < ROWS; y++) map.push(edGrid.slice(y * COLS, y * COLS + COLS).join(""));
+  document.getElementById("ioTitle").textContent = "导出关卡 JSON（复制给朋友）";
+  document.getElementById("ioText").value = JSON.stringify({ name: "自定义关卡", reward: 5, map, gravity: edGravity });
+  document.getElementById("ioOk").classList.add("hidden");
+  document.getElementById("ioModal").classList.remove("hidden");
+});
+document.getElementById("edImport").addEventListener("click", () => {
+  document.getElementById("ioTitle").textContent = "粘贴关卡 JSON 后点导入";
+  document.getElementById("ioText").value = "";
+  document.getElementById("ioOk").classList.remove("hidden");
+  document.getElementById("ioModal").classList.remove("hidden");
+});
+document.getElementById("edGravityToggle").addEventListener("click", function () {
+  edGravity = !edGravity;
+  document.getElementById("edGravityLabel").textContent = "重力:" + (edGravity ? "开" : "关");
+});
+document.getElementById("ioCancel").addEventListener("click", () =>
+  document.getElementById("ioModal").classList.add("hidden"));
+document.getElementById("ioOk").addEventListener("click", () => {
+  try {
+    const lv = JSON.parse(document.getElementById("ioText").value);
+    if (!Array.isArray(lv.map) || !lv.map.length) throw new Error("bad map");
+    edGrid.fill(".");
+    normalizeMap(lv.map).forEach((row, y) => {
+      for (let x = 0; x < COLS; x++) edGrid[idx(x, y)] = row[x] || ".";
+    });
+    document.getElementById("ioModal").classList.add("hidden");
+    edGravity = !!lv.gravity;
+    document.getElementById("edGravityLabel").textContent = "重力:" + (edGravity ? "开" : "关");
+    edRender(); toast("导入成功！");
+  } catch (e) { toast("JSON 解析失败"); }
+});
+
+buildGardenScene();
+(function refreshGardenBrushIcons() {
+  const set = (ch, src) => {
+    const img = document.querySelector('#edTools .brush[data-ch="' + ch + '"] img');
+    if (img) img.src = src;
+  };
+  if (wallSprites[0]) set("#", wallSprites[0].toDataURL());
+  const dc = document.createElement("canvas");
+  dc.width = 64; dc.height = 64;
+  const dg = dc.getContext("2d");
+  dg.scale(64 / CELL, 64 / CELL);
+  drawGardenDoor(dg, 0, 0, true, 0);
+  set("E", dc.toDataURL());
+})();
+preloadAssets();
+buildHome();
+
+/* ---------- 自适应缩放 ---------- */
+function fit() {
+  const st = document.getElementById("stage");
+  const vw = st.clientWidth || window.innerWidth || W;
+  const vh = st.clientHeight || window.innerHeight || H;
+  const s = Math.min(vw / W, vh / H) || 1;
+  const wrap = document.getElementById("wrap");
+  wrap.style.width = W * s + "px"; wrap.style.height = H * s + "px";
+  cv.style.width = W * s + "px"; cv.style.height = H * s + "px";
+}
+function fitEditor() {
+  const st = document.getElementById("stage");
+  const inner = document.getElementById("edInner");
+  if (!inner || screen !== "editor") return;
+  inner.style.transform = "none";
+  const ew = inner.scrollWidth, eh = inner.scrollHeight;
+  if (!ew || !eh) return;
+  const vw = st.clientWidth || window.innerWidth || W;
+  const vh = st.clientHeight || window.innerHeight || H;
+  const k = Math.min(1, (vw - 14) / ew, (vh - 10) / eh);
+  inner.style.transform = "scale(" + k + ")";
+}
+window.addEventListener("resize", () => { fit(); fitEditor(); }); fit();
+document.addEventListener("visibilitychange", () => { lastT = performance.now(); });
+</script>
+</body>
+</html>

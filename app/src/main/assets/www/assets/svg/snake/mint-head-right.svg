@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="薄荷蛇头·右">
+<defs>
+  <linearGradient id="snk-mint-head-right-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-right-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-right-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M -12 7 L 34 7 C 52 7 62 18 62 32 C 62 46 52 57 34 57 L -12 57 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(0 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-mint-head-right-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

@@ -1,0 +1,1265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="asset-mint-head-right" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-head-right-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-right-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-right-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M -12 7 L 34 7 C 52 7 62 18 62 32 C 62 46 52 57 34 57 L -12 57 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(0 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-mint-head-right-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-mint-head-down" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-head-down-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-down-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-down-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 57 -12 L 57 34 C 57 52 46 62 32 62 C 18 62 7 52 7 34 L 7 -12 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(90 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-mint-head-down-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-mint-head-left" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-head-left-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-left-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-left-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 76 57 L 30 57 C 12 57 2 46 2 32 C 2 18 12 7 30 7 L 76 7 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(180 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-mint-head-left-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-mint-head-up" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-head-up-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-up-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-head-up-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 7 76 L 7 30 C 7 12 18 2 32 2 C 46 2 57 12 57 30 L 57 76 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(270 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-mint-head-up-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-mint-body-h" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-body-h-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-body-h-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-body-h-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect x="-12" y="5" width="88" height="54" fill="#074532"/>
+<rect x="-12" y="7" width="88" height="50" fill="#45DE9B"/>
+<rect x="-12" y="12" width="88" height="9" fill="url(#snk-mint-body-h-gloss)" opacity=".62"/>
+<ellipse cx="16" cy="19" rx="3.4" ry="1.9" fill="#ffffff" opacity=".45"/>
+<ellipse cx="45" cy="18" rx="2.1" ry="1.2" fill="#ffffff" opacity=".32"/>
+<ellipse cx="30" cy="50" rx="10" ry="2.4" fill="#ffffff" opacity=".08"/></symbol>
+<symbol id="asset-mint-body-v" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-body-v-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-body-v-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-body-v-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect x="5" y="-12" width="54" height="88" fill="#074532"/>
+<rect x="7" y="-12" width="50" height="88" fill="#45DE9B"/>
+<rect x="12" y="-12" width="9" height="88" fill="url(#snk-mint-body-v-gloss-v)" opacity=".62"/>
+<ellipse cx="19" cy="16" rx="1.9" ry="3.4" fill="#ffffff" opacity=".45"/>
+<ellipse cx="18" cy="45" rx="1.2" ry="2.1" fill="#ffffff" opacity=".32"/>
+<ellipse cx="50" cy="30" rx="2.4" ry="10" fill="#ffffff" opacity=".08"/></symbol>
+<symbol id="asset-mint-corner-lb" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-corner-lb-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-lb-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-lb-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M-12 32 H32 V76" fill="none" stroke="#074532" stroke-width="54" stroke-linejoin="round"/>
+<path d="M-12 32 H32 V76" fill="none" stroke="#45DE9B" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(0 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-mint-corner-lb-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-mint-corner-tl" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-corner-tl-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-tl-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-tl-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M32 -12 V32 H-12" fill="none" stroke="#074532" stroke-width="54" stroke-linejoin="round"/>
+<path d="M32 -12 V32 H-12" fill="none" stroke="#45DE9B" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(90 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-mint-corner-tl-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-mint-corner-tr" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-corner-tr-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-tr-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-tr-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M32 -12 V32 H76" fill="none" stroke="#074532" stroke-width="54" stroke-linejoin="round"/>
+<path d="M32 -12 V32 H76" fill="none" stroke="#45DE9B" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(180 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-mint-corner-tr-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-mint-corner-br" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-corner-br-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-br-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-corner-br-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M32 76 V32 H76" fill="none" stroke="#074532" stroke-width="54" stroke-linejoin="round"/>
+<path d="M32 76 V32 H76" fill="none" stroke="#45DE9B" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(270 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-mint-corner-br-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-mint-tail-right" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-tail-right-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-right-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-right-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M -12 7 L 20 7 C 41 7 56 18 56 32 C 56 46 41 57 20 57 L -12 57 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(0 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-mint-tail-right-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-mint-tail-down" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-tail-down-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-down-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-down-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 57 -12 L 57 20 C 57 41 46 56 32 56 C 18 56 7 41 7 20 L 7 -12 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(90 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-mint-tail-down-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-mint-tail-left" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-tail-left-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-left-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-left-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 76 57 L 44 57 C 23 57 8 46 8 32 C 8 18 23 7 44 7 L 76 7 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(180 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-mint-tail-left-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-mint-tail-up" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-mint-tail-up-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".36" stop-color="#8CF6C5"/>
+    <stop offset=".74" stop-color="#45DE9B"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-up-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-mint-tail-up-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 7 76 L 7 44 C 7 23 18 8 32 8 C 46 8 57 23 57 44 L 57 76 Z" fill="#45DE9B" stroke="#074532" stroke-width="2.6"/>
+<g transform="rotate(270 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-mint-tail-up-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-violet-head-right" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-head-right-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-right-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-right-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M -12 7 L 34 7 C 52 7 62 18 62 32 C 62 46 52 57 34 57 L -12 57 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(0 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-violet-head-right-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-violet-head-down" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-head-down-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-down-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-down-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 57 -12 L 57 34 C 57 52 46 62 32 62 C 18 62 7 52 7 34 L 7 -12 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(90 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-violet-head-down-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-violet-head-left" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-head-left-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-left-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-left-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 76 57 L 30 57 C 12 57 2 46 2 32 C 2 18 12 7 30 7 L 76 7 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(180 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-violet-head-left-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-violet-head-up" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-head-up-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-up-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-head-up-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 7 76 L 7 30 C 7 12 18 2 32 2 C 46 2 57 12 57 30 L 57 76 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(270 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-violet-head-up-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF9FB4" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></symbol>
+<symbol id="asset-violet-body-h" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-body-h-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-body-h-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-body-h-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect x="-12" y="5" width="88" height="54" fill="#321B5B"/>
+<rect x="-12" y="7" width="88" height="50" fill="#AE7AF2"/>
+<rect x="-12" y="12" width="88" height="9" fill="url(#snk-violet-body-h-gloss)" opacity=".62"/>
+<ellipse cx="16" cy="19" rx="3.4" ry="1.9" fill="#ffffff" opacity=".45"/>
+<ellipse cx="45" cy="18" rx="2.1" ry="1.2" fill="#ffffff" opacity=".32"/>
+<ellipse cx="30" cy="50" rx="10" ry="2.4" fill="#ffffff" opacity=".08"/></symbol>
+<symbol id="asset-violet-body-v" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-body-v-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-body-v-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-body-v-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect x="5" y="-12" width="54" height="88" fill="#321B5B"/>
+<rect x="7" y="-12" width="50" height="88" fill="#AE7AF2"/>
+<rect x="12" y="-12" width="9" height="88" fill="url(#snk-violet-body-v-gloss-v)" opacity=".62"/>
+<ellipse cx="19" cy="16" rx="1.9" ry="3.4" fill="#ffffff" opacity=".45"/>
+<ellipse cx="18" cy="45" rx="1.2" ry="2.1" fill="#ffffff" opacity=".32"/>
+<ellipse cx="50" cy="30" rx="2.4" ry="10" fill="#ffffff" opacity=".08"/></symbol>
+<symbol id="asset-violet-corner-lb" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-corner-lb-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-lb-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-lb-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M-12 32 H32 V76" fill="none" stroke="#321B5B" stroke-width="54" stroke-linejoin="round"/>
+<path d="M-12 32 H32 V76" fill="none" stroke="#AE7AF2" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(0 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-violet-corner-lb-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-violet-corner-tl" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-corner-tl-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-tl-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-tl-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M32 -12 V32 H-12" fill="none" stroke="#321B5B" stroke-width="54" stroke-linejoin="round"/>
+<path d="M32 -12 V32 H-12" fill="none" stroke="#AE7AF2" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(90 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-violet-corner-tl-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-violet-corner-tr" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-corner-tr-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-tr-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-tr-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M32 -12 V32 H76" fill="none" stroke="#321B5B" stroke-width="54" stroke-linejoin="round"/>
+<path d="M32 -12 V32 H76" fill="none" stroke="#AE7AF2" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(180 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-violet-corner-tr-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-violet-corner-br" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-corner-br-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-br-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-corner-br-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M32 76 V32 H76" fill="none" stroke="#321B5B" stroke-width="54" stroke-linejoin="round"/>
+<path d="M32 76 V32 H76" fill="none" stroke="#AE7AF2" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(270 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-violet-corner-br-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g></symbol>
+<symbol id="asset-violet-tail-right" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-tail-right-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-right-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-right-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M -12 7 L 20 7 C 41 7 56 18 56 32 C 56 46 41 57 20 57 L -12 57 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(0 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-violet-tail-right-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-violet-tail-down" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-tail-down-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-down-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-down-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 57 -12 L 57 20 C 57 41 46 56 32 56 C 18 56 7 41 7 20 L 7 -12 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(90 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-violet-tail-down-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-violet-tail-left" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-tail-left-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-left-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-left-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 76 57 L 44 57 C 23 57 8 46 8 32 C 8 18 23 7 44 7 L 76 7 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(180 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-violet-tail-left-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-violet-tail-up" viewBox="0 0 64 64"><defs>
+  <linearGradient id="snk-violet-tail-up-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#F1DFFF"/>
+    <stop offset=".36" stop-color="#D6B1FF"/>
+    <stop offset=".74" stop-color="#AE7AF2"/>
+    <stop offset="1" stop-color="#7642CD"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-up-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-violet-tail-up-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 7 76 L 7 44 C 7 23 18 8 32 8 C 46 8 57 23 57 44 L 57 76 Z" fill="#AE7AF2" stroke="#321B5B" stroke-width="2.6"/>
+<g transform="rotate(270 32 32)">
+  <path d="M-6 14 C16 10 37 13 48 26" fill="none" stroke="url(#snk-violet-tail-up-gloss)" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="12" cy="18" rx="3" ry="1.7" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="35" cy="20" rx="2.2" ry="1.2" fill="#ffffff" opacity=".3"/>
+</g></symbol>
+<symbol id="asset-apple" viewBox="0 0 64 64"><defs>
+  <radialGradient id="it-apple-skin" cx="34%" cy="26%" r="82%">
+    <stop offset="0" stop-color="#FFA79A"/>
+    <stop offset=".42" stop-color="#FF6F61"/>
+    <stop offset="1" stop-color="#B51F3B"/>
+  </radialGradient>
+  <linearGradient id="it-apple-leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B6FFD9"/>
+    <stop offset="1" stop-color="#1E9C64"/>
+  </linearGradient>
+  <linearGradient id="it-apple-stem" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9B6A42"/>
+    <stop offset="1" stop-color="#4E2D18"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="56" rx="17" ry="4" fill="#02070F" opacity=".45"/>
+<path d="M32 20 C25 12 14 15 11 25 C7 37 14 50 23 54 C27 56 30 54 32 54 C34 54 37 56 41 54 C50 50 57 37 53 25 C50 15 39 12 32 20 Z" fill="url(#it-apple-skin)" stroke="#5C0E1E" stroke-width="2.4"/>
+<path d="M32 20 C31 14 33 10 37 7" fill="none" stroke="url(#it-apple-stem)" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M37 13 C43 6 53 9 52 18 C46 21 39 19 37 13 Z" fill="url(#it-apple-leaf)" stroke="#0A5136" stroke-width="2"/>
+<path d="M37.5 13 C42 10 47 10 50 12" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+<ellipse cx="23" cy="28" rx="5.4" ry="9.2" transform="rotate(-24 23 28)" fill="#ffffff" opacity=".36"/>
+<circle cx="42" cy="26" r="2.2" fill="#ffffff" opacity=".48"/>
+<circle cx="17" cy="41" r="1.5" fill="#ffffff" opacity=".22"/></symbol>
+<symbol id="asset-key" viewBox="0 0 64 64"><defs>
+  <linearGradient id="it-key-brass" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF0B8"/>
+    <stop offset=".4" stop-color="#FFD37A"/>
+    <stop offset="1" stop-color="#B8731C"/>
+  </linearGradient>
+  <linearGradient id="it-key-edge" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8AE46"/>
+    <stop offset="1" stop-color="#7C4A0D"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="55" rx="19" ry="3.6" fill="#02070F" opacity=".4"/>
+<g transform="rotate(-26 32 32)">
+  <path d="M20 16 a16 16 0 1 0 .01 0 Z M20 25 a7 7 0 1 1 -.01 0 Z" fill="url(#it-key-brass)" fill-rule="evenodd" stroke="#6B450F" stroke-width="2.2"/>
+  <rect x="34" y="28.5" width="24" height="7" rx="3.5" fill="url(#it-key-brass)" stroke="#6B450F" stroke-width="2.2"/>
+  <rect x="49" y="34" width="6" height="10" rx="2.5" fill="url(#it-key-edge)" stroke="#6B450F" stroke-width="2"/>
+  <rect x="55" y="34" width="5" height="7" rx="2.2" fill="url(#it-key-edge)" stroke="#6B450F" stroke-width="2"/>
+  <path d="M13 24 A8 8 0 0 1 24 17" fill="none" stroke="#FFF7D6" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+  <rect x="37" y="29.8" width="13" height="2" rx="1" fill="#FFF7D6" opacity=".7"/>
+</g>
+<path d="M51 12 l1.2 3.2 3.2 1.2 -3.2 1.2 -1.2 3.2 -1.2 -3.2 -3.2 -1.2 3.2 -1.2 Z" fill="#FFF3C4" opacity=".85"/></symbol>
+<symbol id="asset-door-closed" viewBox="0 0 64 64"><defs>
+  <linearGradient id="it-door-frame" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#31465F"/>
+    <stop offset="1" stop-color="#152338"/>
+  </linearGradient>
+  <linearGradient id="it-door-inner" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0E1B2E"/>
+    <stop offset="1" stop-color="#1A2A44"/>
+  </linearGradient>
+  <linearGradient id="it-door-lock" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE2A1"/>
+    <stop offset="1" stop-color="#B9791F"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="59" rx="24" ry="3.4" fill="#02070F" opacity=".45"/>
+<path d="M9 58 V26 C9 14 19 7 32 7 C45 7 55 14 55 26 V58 Z" fill="url(#it-door-frame)" stroke="#060B16" stroke-width="2.6"/>
+<path d="M17 58 V27 C17 18 23 13 32 13 C41 13 47 18 47 27 V58 Z" fill="url(#it-door-inner)" stroke="#0A1322" stroke-width="1.8"/>
+<path d="M22 58 V28 C22 21 26 17 32 17" fill="none" stroke="#3B5271" stroke-width="1.4" opacity=".7"/>
+<path d="M42 58 V28 C42 21 38 17 32 17" fill="none" stroke="#26384F" stroke-width="1.2" opacity=".8"/>
+<path d="M20 50 H44 M20 44 H44" stroke="#0B1626" stroke-width="1.2" opacity=".6"/>
+<rect x="24" y="34" width="16" height="14" rx="3.5" fill="url(#it-door-lock)" stroke="#6B450F" stroke-width="2"/>
+<path d="M27 34 V31 A5 5 0 0 1 37 31 V34" fill="none" stroke="#6B450F" stroke-width="2.6"/>
+<circle cx="32" cy="40" r="2.2" fill="#4B3009"/>
+<path d="M32 41 V45" stroke="#4B3009" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="45" cy="12" r="2.4" fill="#FFD37A" opacity=".65"/></symbol>
+<symbol id="asset-door-open" viewBox="0 0 64 64"><defs>
+  <linearGradient id="it-portal-frame" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2D7F91"/>
+    <stop offset="1" stop-color="#0E3A4C"/>
+  </linearGradient>
+  <radialGradient id="it-portal-core" cx="50%" cy="46%" r="62%">
+    <stop offset="0" stop-color="#E8FEFF"/>
+    <stop offset=".24" stop-color="#7FEEFF"/>
+    <stop offset=".58" stop-color="#1BB7D8"/>
+    <stop offset="1" stop-color="#062B3E"/>
+  </radialGradient>
+  <linearGradient id="it-portal-rim" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#C8FBFF"/>
+    <stop offset="1" stop-color="#2DD4FF"/>
+  </linearGradient>
+  <filter id="it-portal-glow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<ellipse cx="32" cy="60" rx="24" ry="4" fill="#02070F" opacity=".4"/>
+<path d="M9 58 V26 C9 14 19 7 32 7 C45 7 55 14 55 26 V58 Z" fill="url(#it-portal-frame)" stroke="#04121B" stroke-width="2.6"/>
+<path d="M17 58 V27 C17 18 23 13 32 13 C41 13 47 18 47 27 V58 Z" fill="url(#it-portal-core)" stroke="#7FEEFF" stroke-width="2" filter="url(#it-portal-glow)"/>
+<g fill="none" stroke="url(#it-portal-rim)" stroke-linecap="round" opacity=".85">
+  <path d="M23 51 C18 39 25 24 36 21" stroke-width="2.4"/>
+  <path d="M42 53 C48 42 44 28 34 23" stroke-width="1.6" opacity=".7"/>
+  <path d="M27 56 C22 44 30 31 40 29" stroke-width="1.2" opacity=".55"/>
+</g>
+<g fill="#EAFFFF">
+  <circle cx="28" cy="30" r="1.6" opacity=".9"/>
+  <circle cx="37" cy="42" r="1.2" opacity=".75"/>
+  <circle cx="24" cy="45" r="1" opacity=".65"/>
+  <circle cx="40" cy="24" r="1" opacity=".7"/>
+</g>
+<path d="M32 9 L33 13 L37 14 L33 15 L32 19 L31 15 L27 14 L31 13 Z" fill="#D8FBFF" opacity=".95"/></symbol>
+<symbol id="asset-spike" viewBox="0 0 64 64"><defs>
+  <linearGradient id="it-spike-metal" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFB5A6"/>
+    <stop offset=".32" stop-color="#FF6F61"/>
+    <stop offset="1" stop-color="#A81F38"/>
+  </linearGradient>
+  <linearGradient id="it-spike-plate" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2A3E59"/>
+    <stop offset="1" stop-color="#111E31"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="26" ry="3.4" fill="#02070F" opacity=".4"/>
+<rect x="6" y="48" width="52" height="11" rx="5.5" fill="url(#it-spike-plate)" stroke="#050B14" stroke-width="2.2"/>
+<g stroke="#5E1024" stroke-width="2.2" stroke-linejoin="round">
+  <path d="M11 49 L18 15 L25 49 Z" fill="url(#it-spike-metal)"/>
+  <path d="M24 49 L32 8 L40 49 Z" fill="url(#it-spike-metal)"/>
+  <path d="M39 49 L46 15 L53 49 Z" fill="url(#it-spike-metal)"/>
+</g>
+<path d="M15.5 34 L18 19 L20.5 34" fill="none" stroke="#FFD9D1" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<path d="M29 32 L32 13 L35 32" fill="none" stroke="#FFE4DD" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+<path d="M43.5 33 L46 19 L48.5 33" fill="none" stroke="#FFD9D1" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<circle cx="11" cy="54" r="1.4" fill="#7F98B8" opacity=".7"/>
+<circle cx="53" cy="54" r="1.4" fill="#7F98B8" opacity=".7"/></symbol>
+<symbol id="asset-bomb" viewBox="0 0 64 64"><defs>
+  <radialGradient id="it-bomb-body" cx="34%" cy="28%" r="80%">
+    <stop offset="0" stop-color="#4C5B70"/>
+    <stop offset=".45" stop-color="#253346"/>
+    <stop offset="1" stop-color="#0A1220"/>
+  </radialGradient>
+  <linearGradient id="it-bomb-cap" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE6A8"/>
+    <stop offset="1" stop-color="#B4771B"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="18" ry="3.6" fill="#02070F" opacity=".45"/>
+<circle cx="32" cy="37" r="18" fill="url(#it-bomb-body)" stroke="#050B15" stroke-width="2.4"/>
+<ellipse cx="25" cy="29" rx="5.5" ry="8" transform="rotate(-32 25 29)" fill="#C9DBEE" opacity=".22"/>
+<circle cx="41" cy="44" r="2.2" fill="#8FA6C2" opacity=".2"/>
+<rect x="26.5" y="14" width="11" height="9" rx="2.4" fill="url(#it-bomb-cap)" stroke="#6B450F" stroke-width="2"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#C79B62" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#FFF0C2" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+
+<circle cx="45" cy="9" r="2.2" fill="#FFB35A"/>
+<path d="M23 50 C27 52 37 52 41 50" fill="none" stroke="#7C8DA4" stroke-width="1.4" opacity=".25"/></symbol>
+<symbol id="asset-bomb-lit-a" viewBox="0 0 64 64"><defs>
+  <radialGradient id="it-bomb-body" cx="34%" cy="28%" r="80%">
+    <stop offset="0" stop-color="#4C5B70"/>
+    <stop offset=".45" stop-color="#253346"/>
+    <stop offset="1" stop-color="#0A1220"/>
+  </radialGradient>
+  <linearGradient id="it-bomb-cap" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE6A8"/>
+    <stop offset="1" stop-color="#B4771B"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="18" ry="3.6" fill="#02070F" opacity=".45"/>
+<circle cx="32" cy="37" r="18" fill="url(#it-bomb-body)" stroke="#050B15" stroke-width="2.4"/>
+<ellipse cx="25" cy="29" rx="5.5" ry="8" transform="rotate(-32 25 29)" fill="#C9DBEE" opacity=".22"/>
+<circle cx="41" cy="44" r="2.2" fill="#8FA6C2" opacity=".2"/>
+<rect x="26.5" y="14" width="11" height="9" rx="2.4" fill="url(#it-bomb-cap)" stroke="#6B450F" stroke-width="2"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#C79B62" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#FFF0C2" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+<circle cx="32" cy="37" r="20" fill="#FF6F61" opacity=".08"/>
+<circle cx="45" cy="9" r="8" fill="#FF6F61" opacity=".18"/><circle cx="45" cy="9" r="4" fill="#FFD37A" opacity=".55"/><path d="M45 3 L46.2 7.2 L50 9 L46.2 10.2 L45 14 L43.8 10.2 L40 9 L43.8 7.2 Z" fill="#FFF3C4"/>
+<path d="M23 50 C27 52 37 52 41 50" fill="none" stroke="#7C8DA4" stroke-width="1.4" opacity=".25"/></symbol>
+<symbol id="asset-bomb-lit-b" viewBox="0 0 64 64"><defs>
+  <radialGradient id="it-bomb-body" cx="34%" cy="28%" r="80%">
+    <stop offset="0" stop-color="#4C5B70"/>
+    <stop offset=".45" stop-color="#253346"/>
+    <stop offset="1" stop-color="#0A1220"/>
+  </radialGradient>
+  <linearGradient id="it-bomb-cap" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE6A8"/>
+    <stop offset="1" stop-color="#B4771B"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="18" ry="3.6" fill="#02070F" opacity=".45"/>
+<circle cx="32" cy="37" r="18" fill="url(#it-bomb-body)" stroke="#050B15" stroke-width="2.4"/>
+<ellipse cx="25" cy="29" rx="5.5" ry="8" transform="rotate(-32 25 29)" fill="#C9DBEE" opacity=".22"/>
+<circle cx="41" cy="44" r="2.2" fill="#8FA6C2" opacity=".2"/>
+<rect x="26.5" y="14" width="11" height="9" rx="2.4" fill="url(#it-bomb-cap)" stroke="#6B450F" stroke-width="2"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#C79B62" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#FFF0C2" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+<circle cx="32" cy="37" r="20" fill="#FF6F61" opacity=".08"/>
+<circle cx="45" cy="9" r="10" fill="#FF6F61" opacity=".22"/><circle cx="45" cy="9" r="5" fill="#FFD37A" opacity=".65"/><path d="M45 2 L46.6 7 L51 9 L46.6 11 L45 16 L43.4 11 L39 9 L43.4 7 Z" fill="#FFF8DE"/>
+<path d="M23 50 C27 52 37 52 41 50" fill="none" stroke="#7C8DA4" stroke-width="1.4" opacity=".25"/></symbol>
+<symbol id="asset-bomb-lit-c" viewBox="0 0 64 64"><defs>
+  <radialGradient id="it-bomb-body" cx="34%" cy="28%" r="80%">
+    <stop offset="0" stop-color="#4C5B70"/>
+    <stop offset=".45" stop-color="#253346"/>
+    <stop offset="1" stop-color="#0A1220"/>
+  </radialGradient>
+  <linearGradient id="it-bomb-cap" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE6A8"/>
+    <stop offset="1" stop-color="#B4771B"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="18" ry="3.6" fill="#02070F" opacity=".45"/>
+<circle cx="32" cy="37" r="18" fill="url(#it-bomb-body)" stroke="#050B15" stroke-width="2.4"/>
+<ellipse cx="25" cy="29" rx="5.5" ry="8" transform="rotate(-32 25 29)" fill="#C9DBEE" opacity=".22"/>
+<circle cx="41" cy="44" r="2.2" fill="#8FA6C2" opacity=".2"/>
+<rect x="26.5" y="14" width="11" height="9" rx="2.4" fill="url(#it-bomb-cap)" stroke="#6B450F" stroke-width="2"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#C79B62" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#FFF0C2" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+<circle cx="32" cy="37" r="20" fill="#FF6F61" opacity=".08"/>
+<circle cx="45" cy="9" r="6" fill="#FF6F61" opacity=".18"/><circle cx="45" cy="9" r="3" fill="#FFD37A" opacity=".6"/><path d="M45 4 L45.9 7.4 L49 9 L45.9 10.6 L45 14 L44.1 10.6 L41 9 L44.1 7.4 Z" fill="#FFF3C4"/>
+<path d="M23 50 C27 52 37 52 41 50" fill="none" stroke="#7C8DA4" stroke-width="1.4" opacity=".25"/></symbol>
+<symbol id="asset-dual" viewBox="0 0 64 64"><defs>
+  <linearGradient id="it-dual-ring" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7CF0B8"/>
+    <stop offset=".5" stop-color="#5B8CD9"/>
+    <stop offset="1" stop-color="#C9A2FF"/>
+  </linearGradient>
+  <linearGradient id="it-dual-mint" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9FFE4"/>
+    <stop offset="1" stop-color="#18A96C"/>
+  </linearGradient>
+  <linearGradient id="it-dual-violet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EBD9FF"/>
+    <stop offset="1" stop-color="#7442C9"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="20" ry="3.4" fill="#02070F" opacity=".4"/>
+<circle cx="32" cy="32" r="26" fill="#0D1829" stroke="url(#it-dual-ring)" stroke-width="3"/>
+<circle cx="32" cy="32" r="21" fill="#0A1322" stroke="#223753" stroke-width="1.2"/>
+<path d="M13 33 C13 23 19 18 27 20 C33 21 35 27 33 32 C31 37 23 38 21 44 C20 48 24 51 28 49" fill="none" stroke="url(#it-dual-mint)" stroke-width="9" stroke-linecap="round"/>
+<path d="M51 33 C51 23 45 18 37 20 C31 21 29 27 31 32 C33 37 41 38 43 44 C44 48 40 51 36 49" fill="none" stroke="url(#it-dual-violet)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="28" cy="49" r="4.4" fill="url(#it-dual-mint)" stroke="#073C2B" stroke-width="1.4"/>
+<circle cx="36" cy="49" r="4.4" fill="url(#it-dual-violet)" stroke="#2B1652" stroke-width="1.4"/>
+<circle cx="29" cy="48" r="1.1" fill="#06281C"/>
+<circle cx="37" cy="48" r="1.1" fill="#1C0E36"/>
+<path d="M32 25 V31 M29 28 H35" stroke="#EAF8FF" stroke-width="2.4" stroke-linecap="round"/></symbol>
+<symbol id="asset-portal-glow" viewBox="0 0 64 64"><defs>
+  <radialGradient id="it-portal-ring" cx="50%" cy="50%" r="50%">
+    <stop offset=".52" stop-color="#57E6FF" stop-opacity="0"/>
+    <stop offset=".7" stop-color="#57E6FF" stop-opacity=".85"/>
+    <stop offset=".82" stop-color="#C9FBFF" stop-opacity=".6"/>
+    <stop offset="1" stop-color="#57E6FF" stop-opacity="0"/>
+  </radialGradient>
+  <filter id="it-portal-blur" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="2.4"/>
+  </filter>
+</defs>
+<circle cx="32" cy="32" r="27" fill="url(#it-portal-ring)" filter="url(#it-portal-blur)"/>
+<g fill="none" stroke="#A9F7FF" stroke-linecap="round" opacity=".75">
+  <path d="M14 35 C17 20 31 13 43 19" stroke-width="2"/>
+  <path d="M50 29 C48 44 34 51 22 45" stroke-width="1.4" opacity=".7"/>
+</g>
+<g fill="#DFFEFF">
+  <circle cx="18" cy="22" r="1.4"/>
+  <circle cx="46" cy="45" r="1"/>
+  <circle cx="49" cy="19" r="1.2"/>
+</g></symbol>
+<symbol id="asset-floor-a" viewBox="0 0 64 64"><defs>
+  <linearGradient id="tr-a-g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#101E34"/>
+    <stop offset="1" stop-color="#0B1628"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" fill="url(#tr-a-g)"/>
+<path d="M0 .5 H64" stroke="#1E314C" stroke-width="1" opacity=".45"/>
+<path d="M.5 0 V64" stroke="#1E314C" stroke-width="1" opacity=".35"/>
+<circle cx="17" cy="21" r="1.1" fill="#7FA5C9" opacity=".16"/>
+<circle cx="45" cy="39" r="1.6" fill="#7FA5C9" opacity=".1"/>
+<circle cx="29" cy="52" r=".9" fill="#8BE9C0" opacity=".14"/>
+<path d="M39 12 h6" stroke="#8BE9C0" stroke-width="1" opacity=".1"/></symbol>
+<symbol id="asset-floor-b" viewBox="0 0 64 64"><defs>
+  <linearGradient id="tr-b-g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0E1B30"/>
+    <stop offset="1" stop-color="#0A1526"/>
+  </linearGradient>
+</defs>
+<rect width="64" height="64" fill="url(#tr-b-g)"/>
+<path d="M0 .5 H64" stroke="#1E314C" stroke-width="1" opacity=".45"/>
+<path d="M.5 0 V64" stroke="#1E314C" stroke-width="1" opacity=".35"/>
+<circle cx="17" cy="21" r="1.1" fill="#7FA5C9" opacity=".16"/>
+<circle cx="45" cy="39" r="1.6" fill="#7FA5C9" opacity=".1"/>
+<circle cx="29" cy="52" r=".9" fill="#8BE9C0" opacity=".14"/>
+<path d="M39 12 h6" stroke="#8BE9C0" stroke-width="1" opacity=".1"/></symbol>
+<symbol id="asset-wall-a" viewBox="0 0 64 64"><defs>
+  <linearGradient id="tr-a-wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2A3C58"/>
+    <stop offset=".52" stop-color="#1A2A42"/>
+    <stop offset="1" stop-color="#0C1728"/>
+  </linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="61" height="61" rx="9" fill="url(#tr-a-wall)" stroke="#030911" stroke-width="3"/>
+<rect x="5" y="5" width="54" height="54" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1.5"/>
+<path d="M8 12 H56" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
+<path d="M8 52 H56" stroke="#030911" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+<g stroke="#030911" stroke-width="2" stroke-linecap="round" opacity=".6">
+  <path d="M22 20 H42"/>
+  <path d="M32 20 V36"/>
+</g>
+
+<circle cx="45" cy="45" r="2.2" fill="#8BE9C0" opacity=".28"/>
+<circle cx="19" cy="46" r="1.3" fill="#8BE9C0" opacity=".2"/>
+<path d="M8 10 C20 7 44 7 56 10" fill="none" stroke="#FFFFFF" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="asset-wall-b" viewBox="0 0 64 64"><defs>
+  <linearGradient id="tr-b-wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#243D4A"/>
+    <stop offset=".52" stop-color="#172C38"/>
+    <stop offset="1" stop-color="#0B1822"/>
+  </linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="61" height="61" rx="9" fill="url(#tr-b-wall)" stroke="#02080D" stroke-width="3"/>
+<rect x="5" y="5" width="54" height="54" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1.5"/>
+<path d="M8 12 H56" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
+<path d="M8 52 H56" stroke="#02080D" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+<g stroke="#02080D" stroke-width="2" stroke-linecap="round" opacity=".6">
+  <path d="M22 20 H42"/>
+  <path d="M32 20 V36"/>
+</g>
+<path d="M16 8 L20 20 L14 31 L18 44 L14 55" fill="none" stroke="#02080D" stroke-width="2.4" stroke-linejoin="round" opacity=".55"/>
+<path d="M49 52 L47 44 L52 37" fill="none" stroke="#02080D" stroke-width="1.8" stroke-linecap="round" opacity=".45"/>
+<circle cx="45" cy="45" r="2.2" fill="#6EF0B0" opacity=".28"/>
+<circle cx="19" cy="46" r="1.3" fill="#6EF0B0" opacity=".2"/>
+<path d="M8 10 C20 7 44 7 56 10" fill="none" stroke="#FFFFFF" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/></symbol>
+<symbol id="asset-board-corner" viewBox="0 0 96 96"><defs>
+  <linearGradient id="tr-corner-line" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7CF0B8"/>
+    <stop offset="1" stop-color="#2E7FA6"/>
+  </linearGradient>
+  <linearGradient id="tr-corner-gem" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE6A8"/>
+    <stop offset=".5" stop-color="#FF6F61"/>
+    <stop offset="1" stop-color="#A81F38"/>
+  </linearGradient>
+</defs>
+<path d="M4 92 V28 C4 14 14 4 28 4 H92" fill="none" stroke="#050C16" stroke-width="10" stroke-linecap="round"/>
+<path d="M4 92 V28 C4 14 14 4 28 4 H92" fill="none" stroke="url(#tr-corner-line)" stroke-width="3" stroke-linecap="round"/>
+<path d="M14 92 V32 C14 22 22 14 32 14 H92" fill="none" stroke="#7CF0B8" stroke-opacity=".28" stroke-width="1.4"/>
+<path d="M14 14 L26 14 L20 26 Z" fill="url(#tr-corner-gem)" stroke="#5C0E1E" stroke-width="1.6"/>
+<circle cx="20" cy="18" r="1.4" fill="#FFF3C4" opacity=".8"/></symbol>
+<symbol id="asset-bubble-s" viewBox="0 0 64 64"><defs>
+  <radialGradient id="tr-s-b" cx="36%" cy="30%" r="70%">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+    <stop offset=".55" stop-color="#7CF0B8" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#7CF0B8" stop-opacity=".02"/>
+  </radialGradient>
+</defs>
+<circle cx="32" cy="32" r="21.76" fill="url(#tr-s-b)" stroke="#7CF0B8" stroke-opacity=".4" stroke-width="1.4"/>
+<path d="M20.031999999999996 29.823999999999998 A13.491200000000001 13.491200000000001 0 0 1 30.2592 20.031999999999996" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="39.3984" cy="34.6112" r="1.7408000000000001" fill="#FFFFFF" opacity=".45"/></symbol>
+<symbol id="asset-bubble-l" viewBox="0 0 96 96"><defs>
+  <radialGradient id="tr-l-b" cx="36%" cy="30%" r="70%">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+    <stop offset=".55" stop-color="#57E6FF" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#57E6FF" stop-opacity=".02"/>
+  </radialGradient>
+</defs>
+<circle cx="48" cy="48" r="32.64" fill="url(#tr-l-b)" stroke="#57E6FF" stroke-opacity=".4" stroke-width="1.4"/>
+<path d="M30.048 44.736 A20.2368 20.2368 0 0 1 45.3888 30.048" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="59.0976" cy="51.9168" r="2.6112" fill="#FFFFFF" opacity=".45"/></symbol>
+<symbol id="asset-ic-apple" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7 C9.2 4.2 4 5.2 4 10 C4 15 8 20 12 20 C16 20 20 15 20 10 C20 5.2 14.8 4.2 12 7 Z" stroke="#FF8A7C" stroke-width="2.2"/><path d="M12 7 V4" stroke="#FF8A7C" stroke-width="2.2"/><path d="M12 5 C14 3 17 3.2 17 5.2 C15 7.2 13 6.2 12 5 Z" stroke="#FF8A7C" stroke-width="2"/></g></symbol>
+<symbol id="asset-ic-key" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="12" r="4" stroke="#FFD37A" stroke-width="2.2"/><path d="M12 12 H21 M18 12 V16 M21 12 V15.5" stroke="#FFD37A" stroke-width="2.2"/></g></symbol>
+<symbol id="asset-ic-coin" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8" stroke="#FFD37A" stroke-width="2.2"/><path d="M12 7 L13.7 10.7 L17.6 11.1 L14.7 13.8 L15.5 17.6 L12 15.6 L8.5 17.6 L9.3 13.8 L6.4 11.1 L10.3 10.7 Z" stroke="#FFD37A" stroke-width="1.8"/></g></symbol>
+<symbol id="asset-ic-sound-on" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" stroke="#E9F4FF" stroke-width="2.1"/><path d="M16 9 C18 11 18 13 16 15" stroke="#E9F4FF" stroke-width="2.1"/><path d="M18.6 6.6 C22.2 10 22.2 14 18.6 17.4" stroke="#E9F4FF" stroke-width="2.1"/></g></symbol>
+<symbol id="asset-ic-sound-off" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z" stroke="#E9F4FF" stroke-width="2.1"/><path d="M16.5 9.5 L21.5 14.5 M21.5 9.5 L16.5 14.5" stroke="#E9F4FF" stroke-width="2.1"/></g></symbol>
+<symbol id="asset-ic-restart" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 A8 8 0 1 0 6.6 5.8" stroke="#E9F4FF" stroke-width="2.2"/><path d="M4 4 V8.5 H8.5" stroke="#E9F4FF" stroke-width="2.2"/></g></symbol>
+<symbol id="asset-ic-home" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 L12 4 L21 11" stroke="#E9F4FF" stroke-width="2.2"/><path d="M6 9.5 V20 H18 V9.5" stroke="#E9F4FF" stroke-width="2.2"/><path d="M10 20 V14 H14 V20" stroke="#E9F4FF" stroke-width="2.2"/></g></symbol>
+<symbol id="asset-ic-pause" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="5" width="3.5" height="14" rx="1.6" stroke="#E9F4FF" stroke-width="2.1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1.6" stroke="#E9F4FF" stroke-width="2.1"/></g></symbol>
+<symbol id="asset-ic-play" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 L19 12 L8 19 Z" stroke="#E9F4FF" stroke-width="2.2"/></g></symbol>
+<symbol id="asset-ic-trophy" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4 H16 V9 A4 4 0 0 1 12 13 A4 4 0 0 1 8 9 Z" stroke="#FFD37A" stroke-width="2.1"/><path d="M8 6 H5 V8 A3 3 0 0 0 8 11 M16 6 H19 V8 A3 3 0 0 1 16 11" stroke="#FFD37A" stroke-width="2.1"/><path d="M12 13 V17 M9 20 H15 M10 17 H14" stroke="#FFD37A" stroke-width="2.1"/></g></symbol>
+<symbol id="asset-ic-lock" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="10" rx="2.5" stroke="#E9F4FF" stroke-width="2.1"/><path d="M8 10 V8 A4 4 0 0 1 16 8 V10" stroke="#E9F4FF" stroke-width="2.1"/><circle cx="12" cy="15" r="1.2" fill="#E9F4FF" stroke="none"/></g></symbol>
+<symbol id="asset-ic-star" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 L14.6 9.1 L20.5 9.8 L16.1 13.9 L17.3 19.8 L12 16.8 L6.7 19.8 L7.9 13.9 L3.5 9.8 L9.4 9.1 Z" stroke="#FFD37A" stroke-width="2"/></g></symbol>
+<symbol id="asset-ic-arrow-up" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19 V5 M5.5 11.5 L12 5 L18.5 11.5" stroke="#E9F4FF" stroke-width="2.3"/></g></symbol>
+<symbol id="asset-ic-arrow-down" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5 V19 M5.5 12.5 L12 19 L18.5 12.5" stroke="#E9F4FF" stroke-width="2.3"/></g></symbol>
+<symbol id="asset-ic-arrow-left" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12 H5 M11.5 5.5 L5 12 L11.5 18.5" stroke="#E9F4FF" stroke-width="2.3"/></g></symbol>
+<symbol id="asset-ic-arrow-right" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12 H19 M12.5 5.5 L19 12 L12.5 18.5" stroke="#E9F4FF" stroke-width="2.3"/></g></symbol>
+<symbol id="asset-ic-close" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6 L18 18 M18 6 L6 18" stroke="#E9F4FF" stroke-width="2.3"/></g></symbol>
+<symbol id="asset-ic-download" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 V15 M7 11 L12 16 L17 11" stroke="#7CF0B8" stroke-width="2.3"/><path d="M5 19 H19" stroke="#7CF0B8" stroke-width="2.3"/></g></symbol>
+<symbol id="asset-ic-info" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" stroke="#E9F4FF" stroke-width="2.1"/><path d="M12 11 V17" stroke="#E9F4FF" stroke-width="2.2"/><circle cx="12" cy="7.8" r="1.1" fill="#E9F4FF" stroke="none"/></g></symbol>
+<symbol id="asset-ic-grid" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="2" stroke="#E9F4FF" stroke-width="2.1"/><rect x="13" y="4" width="7" height="7" rx="2" stroke="#E9F4FF" stroke-width="2.1"/><rect x="4" y="13" width="7" height="7" rx="2" stroke="#E9F4FF" stroke-width="2.1"/><rect x="13" y="13" width="7" height="7" rx="2" stroke="#E9F4FF" stroke-width="2.1"/></g></symbol>
+<symbol id="asset-ic-sparkle" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C13 9 15 11 21 12 C15 13 13 15 12 21 C11 15 9 13 3 12 C9 11 11 9 12 3 Z" stroke="#7CF0B8" stroke-width="2"/></g></symbol>
+<symbol id="asset-ic-palette" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 C6 3 3 7 3 12 C3 17 7 21 12 21 C14 21 15 20 15 18.5 C15 17 14 16.5 13 16.5 H11 C9.5 16.5 8.5 15 9 13.5 C9.5 12 11 12 12 12 H16 C19 12 21 10 21 8 C21 5 17 3 12 3 Z" stroke="#E9F4FF" stroke-width="2.1"/><circle cx="7.5" cy="9" r="1.2" fill="#FF8A7C"/><circle cx="10" cy="6.6" r="1.2" fill="#FFD37A"/><circle cx="14" cy="6.6" r="1.2" fill="#7CF0B8"/></g></symbol>
+<symbol id="asset-ic-check" viewBox="0 0 24 24"><g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12 L9.5 17.5 L20 7" stroke="#7CF0B8" stroke-width="2.4"/></g></symbol>
+<symbol id="asset-spark" viewBox="0 0 64 64"><defs>
+  <radialGradient id="fx-spark-glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0" stop-color="#FFF3C4" stop-opacity=".9"/>
+    <stop offset=".45" stop-color="#FFD37A" stop-opacity=".35"/>
+    <stop offset="1" stop-color="#FFD37A" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="fx-spark-fill" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".55" stop-color="#FFE6A8"/>
+    <stop offset="1" stop-color="#FF9F5A"/>
+  </linearGradient>
+</defs>
+<circle cx="32" cy="32" r="26" fill="url(#fx-spark-glow)"/>
+<path d="M32 4 C35 22 42 29 60 32 C42 35 35 42 32 60 C29 42 22 35 4 32 C22 29 29 22 32 4 Z" fill="url(#fx-spark-fill)"/>
+<path d="M32 18 C33.6 27 37 30.4 46 32 C37 33.6 33.6 37 32 46 C30.4 37 27 33.6 18 32 C27 30.4 30.4 27 32 18 Z" fill="#FFFFFF" opacity=".75"/></symbol>
+<symbol id="asset-burst" viewBox="0 0 64 64"><defs>
+  <linearGradient id="fx-burst-g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFF3C4"/>
+    <stop offset=".55" stop-color="#FFB35A"/>
+    <stop offset="1" stop-color="#FF6F61"/>
+  </linearGradient>
+</defs>
+<g fill="url(#fx-burst-g)" opacity=".95">
+  <path d="M32 2 L35 22 L32 27 L29 22 Z"/>
+  <path d="M32 62 L29 42 L32 37 L35 42 Z"/>
+  <path d="M2 32 L22 29 L27 32 L22 35 Z"/>
+  <path d="M62 32 L42 35 L37 32 L42 29 Z"/>
+  <path d="M11 11 L25 23 L27 28 L22 26 Z"/>
+  <path d="M53 53 L39 41 L37 36 L42 38 Z"/>
+  <path d="M53 11 L41 25 L36 27 L38 22 Z"/>
+  <path d="M11 53 L23 39 L28 37 L26 42 Z"/>
+</g>
+<circle cx="32" cy="32" r="7" fill="#FFF8DE"/>
+<circle cx="32" cy="32" r="3.2" fill="#FFFFFF"/></symbol>
+<symbol id="asset-ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="none" stroke="#57E6FF" stroke-width="5" opacity=".9"/>
+<circle cx="32" cy="32" r="24" fill="none" stroke="#DFFEFF" stroke-width="1.6" opacity=".8"/>
+<circle cx="32" cy="32" r="15" fill="none" stroke="#57E6FF" stroke-width="1.2" opacity=".35" stroke-dasharray="4 7"/></symbol>
+<symbol id="asset-smoke" viewBox="0 0 64 64"><defs>
+  <radialGradient id="fx-smoke-g" cx="42%" cy="38%" r="65%">
+    <stop offset="0" stop-color="#C9D9EA" stop-opacity=".42"/>
+    <stop offset="1" stop-color="#6F829B" stop-opacity=".04"/>
+  </radialGradient>
+  <filter id="fx-smoke-blur" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="2.6"/>
+  </filter>
+</defs>
+<g fill="url(#fx-smoke-g)" filter="url(#fx-smoke-blur)">
+  <circle cx="24" cy="30" r="15"/>
+  <circle cx="41" cy="24" r="12"/>
+  <circle cx="42" cy="41" r="14"/>
+</g></symbol>
+<symbol id="asset-explosion-a" viewBox="0 0 64 64"><defs>
+  <radialGradient id="fx-a-core" cx="50%" cy="48%" r="52%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".24" stop-color="#FFF3C4"/>
+    <stop offset=".55" stop-color="#FFB35A"/>
+    <stop offset="1" stop-color="#FF5A5A" stop-opacity=".05"/>
+  </radialGradient>
+  <linearGradient id="fx-a-ray" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF3C4"/>
+    <stop offset="1" stop-color="#FF6F61" stop-opacity=".1"/>
+  </linearGradient>
+</defs>
+<g fill="url(#fx-a-ray)">
+  <path d="M32 0 L38 26 L32 32 L26 26 Z"/>
+  <path d="M32 64 L26 38 L32 32 L38 38 Z"/>
+  <path d="M0 32 L26 26 L32 32 L26 38 Z"/>
+  <path d="M64 32 L38 38 L32 32 L38 26 Z"/>
+  <path d="M8 8 L28 26 L32 32 L24 30 Z"/>
+  <path d="M56 56 L36 38 L32 32 L40 34 Z"/>
+  <path d="M56 8 L38 28 L32 32 L34 24 Z"/>
+  <path d="M8 56 L26 36 L32 32 L30 40 Z"/>
+</g>
+<circle cx="32" cy="32" r="24" fill="url(#fx-a-core)"/>
+<circle cx="32" cy="32" r="11" fill="#FFFDF2"/>
+<circle cx="32" cy="32" r="5" fill="#FFFFFF"/></symbol>
+<symbol id="asset-explosion-b" viewBox="0 0 64 64"><defs>
+  <radialGradient id="fx-b-core" cx="50%" cy="48%" r="52%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".24" stop-color="#FFF3C4"/>
+    <stop offset=".55" stop-color="#FFB35A"/>
+    <stop offset="1" stop-color="#FF5A5A" stop-opacity=".05"/>
+  </radialGradient>
+  <linearGradient id="fx-b-ray" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF3C4"/>
+    <stop offset="1" stop-color="#FF6F61" stop-opacity=".1"/>
+  </linearGradient>
+</defs>
+<g fill="url(#fx-b-ray)" opacity=".9">
+  <path d="M32 2 L37 25 L32 31 L27 25 Z"/>
+  <path d="M32 62 L27 39 L32 33 L37 39 Z"/>
+  <path d="M2 32 L25 27 L31 32 L25 37 Z"/>
+  <path d="M62 32 L39 37 L33 32 L39 27 Z"/>
+</g>
+<circle cx="32" cy="32" r="19" fill="url(#fx-b-core)" opacity=".9"/>
+<circle cx="32" cy="32" r="8" fill="#FFFDF2"/>
+<g fill="#FFD37A" opacity=".8">
+  <circle cx="12" cy="18" r="2"/>
+  <circle cx="52" cy="14" r="1.4"/>
+  <circle cx="50" cy="50" r="2.2"/>
+  <circle cx="16" cy="49" r="1.2"/>
+</g></symbol>
+<symbol id="asset-explosion-c" viewBox="0 0 64 64"><defs>
+  <radialGradient id="fx-c-core" cx="50%" cy="48%" r="52%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".24" stop-color="#FFF3C4"/>
+    <stop offset=".55" stop-color="#FFB35A"/>
+    <stop offset="1" stop-color="#FF5A5A" stop-opacity=".05"/>
+  </radialGradient>
+  <linearGradient id="fx-c-ray" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF3C4"/>
+    <stop offset="1" stop-color="#FF6F61" stop-opacity=".1"/>
+  </linearGradient>
+</defs>
+<circle cx="32" cy="32" r="16" fill="#FF6F61" opacity=".18"/>
+<circle cx="32" cy="32" r="9" fill="url(#fx-c-core)"/>
+<circle cx="32" cy="32" r="4" fill="#FFFDF2"/>
+<g fill="#FFD37A" opacity=".65">
+  <circle cx="14" cy="22" r="2.2"/>
+  <circle cx="48" cy="17" r="1.6"/>
+  <circle cx="51" cy="44" r="2.4"/>
+  <circle cx="22" cy="48" r="1.8"/>
+  <circle cx="42" cy="56" r="1.2"/>
+</g>
+<g stroke="#FFB35A" stroke-width="1.6" stroke-linecap="round" opacity=".5">
+  <path d="M12 38 L20 36"/>
+  <path d="M44 10 L48 18"/>
+  <path d="M52 52 L46 56"/>
+</g></symbol>
+<symbol id="asset-confetti" viewBox="0 0 64 64"><g>
+  <rect x="9" y="18" width="11" height="4.5" rx="2.2" fill="#7CF0B8" transform="rotate(-24 14.5 20.2)"/>
+  <rect x="30" y="9" width="12" height="4.5" rx="2.2" fill="#FFD37A" transform="rotate(18 36 11.2)"/>
+  <rect x="43" y="27" width="10" height="4.5" rx="2.2" fill="#FF6F61" transform="rotate(-38 48 29.2)"/>
+  <rect x="17" y="39" width="13" height="4.5" rx="2.2" fill="#C9A2FF" transform="rotate(26 23.5 41.2)"/>
+  <rect x="37" y="46" width="10" height="4.5" rx="2.2" fill="#57E6FF" transform="rotate(-16 42 48.2)"/>
+  <rect x="8" y="50" width="8" height="4" rx="2" fill="#FF9F5A" transform="rotate(12 12 52)"/>
+</g></symbol>
+<symbol id="asset-emblem" viewBox="0 0 128 128"><defs>
+  <linearGradient id="br-em-ring" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8DF7C4"/>
+    <stop offset=".5" stop-color="#2DD4FF"/>
+    <stop offset="1" stop-color="#8A5BE0"/>
+  </linearGradient>
+  <radialGradient id="br-em-bg" cx="38%" cy="30%" r="80%">
+    <stop offset="0" stop-color="#1A2E4B"/>
+    <stop offset="1" stop-color="#070E1B"/>
+  </radialGradient>
+  <linearGradient id="br-em-snake" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".45" stop-color="#68ECAF"/>
+    <stop offset="1" stop-color="#129462"/>
+  </linearGradient>
+  <linearGradient id="br-em-apple" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFA79A"/>
+    <stop offset=".5" stop-color="#FF6F61"/>
+    <stop offset="1" stop-color="#B51F3B"/>
+  </linearGradient>
+  <filter id="br-em-glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<circle cx="64" cy="64" r="58" fill="url(#br-em-bg)" stroke="url(#br-em-ring)" stroke-width="3" filter="url(#br-em-glow)"/>
+<circle cx="64" cy="64" r="51" fill="none" stroke="#8DF7C4" stroke-opacity=".16" stroke-width="1.2"/>
+<path d="M39 99 C22 82 28 62 52 58 C76 54 92 44 88 32 C84 20 66 18 54 27" fill="none" stroke="#052A1E" stroke-width="17" stroke-linecap="round"/>
+<path d="M39 99 C22 82 28 62 52 58 C76 54 92 44 88 32 C84 20 66 18 54 27" fill="none" stroke="url(#br-em-snake)" stroke-width="13" stroke-linecap="round"/>
+<path d="M31 86 C29 72 38 62 54 59" fill="none" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="54" cy="27" r="12" fill="url(#br-em-snake)" stroke="#052A1E" stroke-width="2.6"/>
+<circle cx="58" cy="22" r="3.2" fill="#F8FFFB"/>
+<circle cx="59.4" cy="22" r="1.4" fill="#092A1C"/>
+<path d="M63 29 H69 M69 29 L66 25.8 M69 29 L66 32.2" stroke="#FF6F61" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M63 73 C57 66 48 68 45 76 C42 86 50 94 58 92 C66 90 70 79 65 73 C64 72 63.5 72.5 63 73 Z" fill="url(#br-em-apple)" stroke="#5C0E1E" stroke-width="2.2"/>
+<path d="M63 73 C62 68 64 65 67 63" stroke="#8A5A36" stroke-width="3" stroke-linecap="round"/>
+<path d="M67 66 C73 61 79 64 78 70 C73 73 68 71 67 66 Z" fill="#7CF0B8" stroke="#0A5136" stroke-width="1.6"/>
+<ellipse cx="52" cy="79" rx="3.4" ry="5.4" transform="rotate(-22 52 79)" fill="#FFFFFF" opacity=".35"/>
+<circle cx="99" cy="30" r="2.2" fill="#FFD37A" opacity=".8"/>
+<circle cx="30" cy="38" r="1.6" fill="#57E6FF" opacity=".7"/></symbol>
+<symbol id="asset-wordmark" viewBox="0 0 320 120"><defs>
+  <linearGradient id="br-word-g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9FFE4"/>
+    <stop offset=".5" stop-color="#6EF0B0"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+</defs>
+<text x="10" y="76" font-family="ZCOOL KuaiLe, Microsoft YaHei, sans-serif" font-size="72" font-weight="400" fill="url(#br-word-g)" stroke="#063B2A" stroke-width="2" paint-order="stroke">果冻蛇</text>
+<text x="12" y="102" font-family="Arial, sans-serif" font-size="13" letter-spacing="8" fill="#8FA9C4">JELLY SNAKE</text></symbol>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="尖刺">
+<defs>
+  <linearGradient id="it-spike-metal" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFB5A6"/>
+    <stop offset=".32" stop-color="#FF6F61"/>
+    <stop offset="1" stop-color="#A81F38"/>
+  </linearGradient>
+  <linearGradient id="it-spike-plate" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2A3E59"/>
+    <stop offset="1" stop-color="#111E31"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="26" ry="3.4" fill="#02070F" opacity=".4"/>
+<rect x="6" y="48" width="52" height="11" rx="5.5" fill="url(#it-spike-plate)" stroke="#050B14" stroke-width="2.2"/>
+<g stroke="#5E1024" stroke-width="2.2" stroke-linejoin="round">
+  <path d="M11 49 L18 15 L25 49 Z" fill="url(#it-spike-metal)"/>
+  <path d="M24 49 L32 8 L40 49 Z" fill="url(#it-spike-metal)"/>
+  <path d="M39 49 L46 15 L53 49 Z" fill="url(#it-spike-metal)"/>
+</g>
+<path d="M15.5 34 L18 19 L20.5 34" fill="none" stroke="#FFD9D1" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<path d="M29 32 L32 13 L35 32" fill="none" stroke="#FFE4DD" stroke-width="2.2" stroke-linecap="round" opacity=".75"/>
+<path d="M43.5 33 L46 19 L48.5 33" fill="none" stroke="#FFD9D1" stroke-width="2" stroke-linecap="round" opacity=".65"/>
+<circle cx="11" cy="54" r="1.4" fill="#7F98B8" opacity=".7"/>
+<circle cx="53" cy="54" r="1.4" fill="#7F98B8" opacity=".7"/>
+</svg>

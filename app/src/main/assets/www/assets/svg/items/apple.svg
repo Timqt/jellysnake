@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="苹果">
+<defs>
+  <radialGradient id="it-apple-skin" cx="34%" cy="26%" r="82%">
+    <stop offset="0" stop-color="#FFA79A"/>
+    <stop offset=".42" stop-color="#FF6F61"/>
+    <stop offset="1" stop-color="#B51F3B"/>
+  </radialGradient>
+  <linearGradient id="it-apple-leaf" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#B6FFD9"/>
+    <stop offset="1" stop-color="#1E9C64"/>
+  </linearGradient>
+  <linearGradient id="it-apple-stem" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#9B6A42"/>
+    <stop offset="1" stop-color="#4E2D18"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="56" rx="17" ry="4" fill="#02070F" opacity=".45"/>
+<path d="M32 20 C25 12 14 15 11 25 C7 37 14 50 23 54 C27 56 30 54 32 54 C34 54 37 56 41 54 C50 50 57 37 53 25 C50 15 39 12 32 20 Z" fill="url(#it-apple-skin)" stroke="#5C0E1E" stroke-width="2.4"/>
+<path d="M32 20 C31 14 33 10 37 7" fill="none" stroke="url(#it-apple-stem)" stroke-width="4.2" stroke-linecap="round"/>
+<path d="M37 13 C43 6 53 9 52 18 C46 21 39 19 37 13 Z" fill="url(#it-apple-leaf)" stroke="#0A5136" stroke-width="2"/>
+<path d="M37.5 13 C42 10 47 10 50 12" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".45"/>
+<ellipse cx="23" cy="28" rx="5.4" ry="9.2" transform="rotate(-24 23 28)" fill="#ffffff" opacity=".36"/>
+<circle cx="42" cy="26" r="2.2" fill="#ffffff" opacity=".48"/>
+<circle cx="17" cy="41" r="1.5" fill="#ffffff" opacity=".22"/>
+</svg>

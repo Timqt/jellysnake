@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" role="img" aria-label="果冻蛇徽标">
+<defs>
+  <linearGradient id="br-em-ring" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8DF7C4"/>
+    <stop offset=".5" stop-color="#2DD4FF"/>
+    <stop offset="1" stop-color="#8A5BE0"/>
+  </linearGradient>
+  <radialGradient id="br-em-bg" cx="38%" cy="30%" r="80%">
+    <stop offset="0" stop-color="#1A2E4B"/>
+    <stop offset="1" stop-color="#070E1B"/>
+  </radialGradient>
+  <linearGradient id="br-em-snake" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#D8FFEC"/>
+    <stop offset=".45" stop-color="#68ECAF"/>
+    <stop offset="1" stop-color="#129462"/>
+  </linearGradient>
+  <linearGradient id="br-em-apple" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFA79A"/>
+    <stop offset=".5" stop-color="#FF6F61"/>
+    <stop offset="1" stop-color="#B51F3B"/>
+  </linearGradient>
+  <filter id="br-em-glow" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="4" result="b"/>
+    <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+</defs>
+<circle cx="64" cy="64" r="58" fill="url(#br-em-bg)" stroke="url(#br-em-ring)" stroke-width="3" filter="url(#br-em-glow)"/>
+<circle cx="64" cy="64" r="51" fill="none" stroke="#8DF7C4" stroke-opacity=".16" stroke-width="1.2"/>
+<path d="M39 99 C22 82 28 62 52 58 C76 54 92 44 88 32 C84 20 66 18 54 27" fill="none" stroke="#052A1E" stroke-width="17" stroke-linecap="round"/>
+<path d="M39 99 C22 82 28 62 52 58 C76 54 92 44 88 32 C84 20 66 18 54 27" fill="none" stroke="url(#br-em-snake)" stroke-width="13" stroke-linecap="round"/>
+<path d="M31 86 C29 72 38 62 54 59" fill="none" stroke="#FFFFFF" stroke-opacity=".42" stroke-width="3.4" stroke-linecap="round"/>
+<circle cx="54" cy="27" r="12" fill="url(#br-em-snake)" stroke="#052A1E" stroke-width="2.6"/>
+<circle cx="58" cy="22" r="3.2" fill="#F8FFFB"/>
+<circle cx="59.4" cy="22" r="1.4" fill="#092A1C"/>
+<path d="M63 29 H69 M69 29 L66 25.8 M69 29 L66 32.2" stroke="#FF6F61" stroke-width="2.6" stroke-linecap="round"/>
+<path d="M63 73 C57 66 48 68 45 76 C42 86 50 94 58 92 C66 90 70 79 65 73 C64 72 63.5 72.5 63 73 Z" fill="url(#br-em-apple)" stroke="#5C0E1E" stroke-width="2.2"/>
+<path d="M63 73 C62 68 64 65 67 63" stroke="#8A5A36" stroke-width="3" stroke-linecap="round"/>
+<path d="M67 66 C73 61 79 64 78 70 C73 73 68 71 67 66 Z" fill="#7CF0B8" stroke="#0A5136" stroke-width="1.6"/>
+<ellipse cx="52" cy="79" rx="3.4" ry="5.4" transform="rotate(-22 52 79)" fill="#FFFFFF" opacity=".35"/>
+<circle cx="99" cy="30" r="2.2" fill="#FFD37A" opacity=".8"/>
+<circle cx="30" cy="38" r="1.6" fill="#57E6FF" opacity=".7"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="双人标记">
+<defs>
+  <linearGradient id="it-dual-ring" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#7CF0B8"/>
+    <stop offset=".5" stop-color="#5B8CD9"/>
+    <stop offset="1" stop-color="#C9A2FF"/>
+  </linearGradient>
+  <linearGradient id="it-dual-mint" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9FFE4"/>
+    <stop offset="1" stop-color="#18A96C"/>
+  </linearGradient>
+  <linearGradient id="it-dual-violet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#EBD9FF"/>
+    <stop offset="1" stop-color="#7442C9"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="20" ry="3.4" fill="#02070F" opacity=".4"/>
+<circle cx="32" cy="32" r="26" fill="#0D1829" stroke="url(#it-dual-ring)" stroke-width="3"/>
+<circle cx="32" cy="32" r="21" fill="#0A1322" stroke="#223753" stroke-width="1.2"/>
+<path d="M13 33 C13 23 19 18 27 20 C33 21 35 27 33 32 C31 37 23 38 21 44 C20 48 24 51 28 49" fill="none" stroke="url(#it-dual-mint)" stroke-width="9" stroke-linecap="round"/>
+<path d="M51 33 C51 23 45 18 37 20 C31 21 29 27 31 32 C33 37 41 38 43 44 C44 48 40 51 36 49" fill="none" stroke="url(#it-dual-violet)" stroke-width="9" stroke-linecap="round"/>
+<circle cx="28" cy="49" r="4.4" fill="url(#it-dual-mint)" stroke="#073C2B" stroke-width="1.4"/>
+<circle cx="36" cy="49" r="4.4" fill="url(#it-dual-violet)" stroke="#2B1652" stroke-width="1.4"/>
+<circle cx="29" cy="48" r="1.1" fill="#06281C"/>
+<circle cx="37" cy="48" r="1.1" fill="#1C0E36"/>
+<path d="M32 25 V31 M29 28 H35" stroke="#EAF8FF" stroke-width="2.4" stroke-linecap="round"/>
+</svg>

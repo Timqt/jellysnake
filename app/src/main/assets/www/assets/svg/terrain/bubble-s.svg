@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="气泡·小">
+<defs>
+  <radialGradient id="tr-s-b" cx="36%" cy="30%" r="70%">
+    <stop offset="0" stop-color="#FFFFFF" stop-opacity=".28"/>
+    <stop offset=".55" stop-color="#7CF0B8" stop-opacity=".08"/>
+    <stop offset="1" stop-color="#7CF0B8" stop-opacity=".02"/>
+  </radialGradient>
+</defs>
+<circle cx="32" cy="32" r="21.76" fill="url(#tr-s-b)" stroke="#7CF0B8" stroke-opacity=".4" stroke-width="1.4"/>
+<path d="M20.031999999999996 29.823999999999998 A13.491200000000001 13.491200000000001 0 0 1 30.2592 20.031999999999996" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+<circle cx="39.3984" cy="34.6112" r="1.7408000000000001" fill="#FFFFFF" opacity=".45"/>
+</svg>

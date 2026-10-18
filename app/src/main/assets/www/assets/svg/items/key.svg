@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="钥匙">
+<defs>
+  <linearGradient id="it-key-brass" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF0B8"/>
+    <stop offset=".4" stop-color="#FFD37A"/>
+    <stop offset="1" stop-color="#B8731C"/>
+  </linearGradient>
+  <linearGradient id="it-key-edge" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#E8AE46"/>
+    <stop offset="1" stop-color="#7C4A0D"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="55" rx="19" ry="3.6" fill="#02070F" opacity=".4"/>
+<g transform="rotate(-26 32 32)">
+  <path d="M20 16 a16 16 0 1 0 .01 0 Z M20 25 a7 7 0 1 1 -.01 0 Z" fill="url(#it-key-brass)" fill-rule="evenodd" stroke="#6B450F" stroke-width="2.2"/>
+  <rect x="34" y="28.5" width="24" height="7" rx="3.5" fill="url(#it-key-brass)" stroke="#6B450F" stroke-width="2.2"/>
+  <rect x="49" y="34" width="6" height="10" rx="2.5" fill="url(#it-key-edge)" stroke="#6B450F" stroke-width="2"/>
+  <rect x="55" y="34" width="5" height="7" rx="2.2" fill="url(#it-key-edge)" stroke="#6B450F" stroke-width="2"/>
+  <path d="M13 24 A8 8 0 0 1 24 17" fill="none" stroke="#FFF7D6" stroke-width="2.6" stroke-linecap="round" opacity=".8"/>
+  <rect x="37" y="29.8" width="13" height="2" rx="1" fill="#FFF7D6" opacity=".7"/>
+</g>
+<path d="M51 12 l1.2 3.2 3.2 1.2 -3.2 1.2 -1.2 3.2 -1.2 -3.2 -3.2 -1.2 3.2 -1.2 Z" fill="#FFF3C4" opacity=".85"/>
+</svg>

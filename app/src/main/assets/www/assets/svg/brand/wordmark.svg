@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="120" viewBox="0 0 320 120" role="img" aria-label="果冻蛇字标">
+<defs>
+  <linearGradient id="br-word-g" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#C9FFE4"/>
+    <stop offset=".5" stop-color="#6EF0B0"/>
+    <stop offset="1" stop-color="#16A96B"/>
+  </linearGradient>
+</defs>
+<text x="10" y="76" font-family="ZCOOL KuaiLe, Microsoft YaHei, sans-serif" font-size="72" font-weight="400" fill="url(#br-word-g)" stroke="#063B2A" stroke-width="2" paint-order="stroke">果冻蛇</text>
+<text x="12" y="102" font-family="Arial, sans-serif" font-size="13" letter-spacing="8" fill="#8FA9C4">JELLY SNAKE</text>
+</svg>

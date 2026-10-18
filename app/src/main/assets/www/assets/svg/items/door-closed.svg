@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="门·锁定">
+<defs>
+  <linearGradient id="it-door-frame" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#31465F"/>
+    <stop offset="1" stop-color="#152338"/>
+  </linearGradient>
+  <linearGradient id="it-door-inner" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#0E1B2E"/>
+    <stop offset="1" stop-color="#1A2A44"/>
+  </linearGradient>
+  <linearGradient id="it-door-lock" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE2A1"/>
+    <stop offset="1" stop-color="#B9791F"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="59" rx="24" ry="3.4" fill="#02070F" opacity=".45"/>
+<path d="M9 58 V26 C9 14 19 7 32 7 C45 7 55 14 55 26 V58 Z" fill="url(#it-door-frame)" stroke="#060B16" stroke-width="2.6"/>
+<path d="M17 58 V27 C17 18 23 13 32 13 C41 13 47 18 47 27 V58 Z" fill="url(#it-door-inner)" stroke="#0A1322" stroke-width="1.8"/>
+<path d="M22 58 V28 C22 21 26 17 32 17" fill="none" stroke="#3B5271" stroke-width="1.4" opacity=".7"/>
+<path d="M42 58 V28 C42 21 38 17 32 17" fill="none" stroke="#26384F" stroke-width="1.2" opacity=".8"/>
+<path d="M20 50 H44 M20 44 H44" stroke="#0B1626" stroke-width="1.2" opacity=".6"/>
+<rect x="24" y="34" width="16" height="14" rx="3.5" fill="url(#it-door-lock)" stroke="#6B450F" stroke-width="2"/>
+<path d="M27 34 V31 A5 5 0 0 1 37 31 V34" fill="none" stroke="#6B450F" stroke-width="2.6"/>
+<circle cx="32" cy="40" r="2.2" fill="#4B3009"/>
+<path d="M32 41 V45" stroke="#4B3009" stroke-width="2.2" stroke-linecap="round"/>
+<circle cx="45" cy="12" r="2.4" fill="#FFD37A" opacity=".65"/>
+</svg>

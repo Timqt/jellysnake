@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="彩带">
+<g>
+  <rect x="9" y="18" width="11" height="4.5" rx="2.2" fill="#7CF0B8" transform="rotate(-24 14.5 20.2)"/>
+  <rect x="30" y="9" width="12" height="4.5" rx="2.2" fill="#FFD37A" transform="rotate(18 36 11.2)"/>
+  <rect x="43" y="27" width="10" height="4.5" rx="2.2" fill="#FF6F61" transform="rotate(-38 48 29.2)"/>
+  <rect x="17" y="39" width="13" height="4.5" rx="2.2" fill="#C9A2FF" transform="rotate(26 23.5 41.2)"/>
+  <rect x="37" y="46" width="10" height="4.5" rx="2.2" fill="#57E6FF" transform="rotate(-16 42 48.2)"/>
+  <rect x="8" y="50" width="8" height="4" rx="2" fill="#FF9F5A" transform="rotate(12 12 52)"/>
+</g>
+</svg>

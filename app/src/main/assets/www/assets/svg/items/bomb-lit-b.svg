@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="炸弹·引信二">
+<defs>
+  <radialGradient id="it-bomb-body" cx="34%" cy="28%" r="80%">
+    <stop offset="0" stop-color="#4C5B70"/>
+    <stop offset=".45" stop-color="#253346"/>
+    <stop offset="1" stop-color="#0A1220"/>
+  </radialGradient>
+  <linearGradient id="it-bomb-cap" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFE6A8"/>
+    <stop offset="1" stop-color="#B4771B"/>
+  </linearGradient>
+</defs>
+<ellipse cx="32" cy="57" rx="18" ry="3.6" fill="#02070F" opacity=".45"/>
+<circle cx="32" cy="37" r="18" fill="url(#it-bomb-body)" stroke="#050B15" stroke-width="2.4"/>
+<ellipse cx="25" cy="29" rx="5.5" ry="8" transform="rotate(-32 25 29)" fill="#C9DBEE" opacity=".22"/>
+<circle cx="41" cy="44" r="2.2" fill="#8FA6C2" opacity=".2"/>
+<rect x="26.5" y="14" width="11" height="9" rx="2.4" fill="url(#it-bomb-cap)" stroke="#6B450F" stroke-width="2"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#C79B62" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M33 15 C37 10 40 7 44 8" fill="none" stroke="#FFF0C2" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+<circle cx="32" cy="37" r="20" fill="#FF6F61" opacity=".08"/>
+<circle cx="45" cy="9" r="10" fill="#FF6F61" opacity=".22"/><circle cx="45" cy="9" r="5" fill="#FFD37A" opacity=".65"/><path d="M45 2 L46.6 7 L51 9 L46.6 11 L45 16 L43.4 11 L39 9 L43.4 7 Z" fill="#FFF8DE"/>
+<path d="M23 50 C27 52 37 52 41 50" fill="none" stroke="#7C8DA4" stroke-width="1.4" opacity=".25"/>
+</svg>

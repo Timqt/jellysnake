@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="墙块 A">
+<defs>
+  <linearGradient id="tr-a-wall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2A3C58"/>
+    <stop offset=".52" stop-color="#1A2A42"/>
+    <stop offset="1" stop-color="#0C1728"/>
+  </linearGradient>
+</defs>
+<rect x="1.5" y="1.5" width="61" height="61" rx="9" fill="url(#tr-a-wall)" stroke="#030911" stroke-width="3"/>
+<rect x="5" y="5" width="54" height="54" rx="6" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="1.5"/>
+<path d="M8 12 H56" stroke="#FFFFFF" stroke-opacity=".12" stroke-width="2" stroke-linecap="round"/>
+<path d="M8 52 H56" stroke="#030911" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+<g stroke="#030911" stroke-width="2" stroke-linecap="round" opacity=".6">
+  <path d="M22 20 H42"/>
+  <path d="M32 20 V36"/>
+</g>
+
+<circle cx="45" cy="45" r="2.2" fill="#8BE9C0" opacity=".28"/>
+<circle cx="19" cy="46" r="1.3" fill="#8BE9C0" opacity=".2"/>
+<path d="M8 10 C20 7 44 7 56 10" fill="none" stroke="#FFFFFF" stroke-opacity=".1" stroke-width="3" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="爆炸 A">
+<defs>
+  <radialGradient id="fx-a-core" cx="50%" cy="48%" r="52%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".24" stop-color="#FFF3C4"/>
+    <stop offset=".55" stop-color="#FFB35A"/>
+    <stop offset="1" stop-color="#FF5A5A" stop-opacity=".05"/>
+  </radialGradient>
+  <linearGradient id="fx-a-ray" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF3C4"/>
+    <stop offset="1" stop-color="#FF6F61" stop-opacity=".1"/>
+  </linearGradient>
+</defs>
+<g fill="url(#fx-a-ray)">
+  <path d="M32 0 L38 26 L32 32 L26 26 Z"/>
+  <path d="M32 64 L26 38 L32 32 L38 38 Z"/>
+  <path d="M0 32 L26 26 L32 32 L26 38 Z"/>
+  <path d="M64 32 L38 38 L32 32 L38 26 Z"/>
+  <path d="M8 8 L28 26 L32 32 L24 30 Z"/>
+  <path d="M56 56 L36 38 L32 32 L40 34 Z"/>
+  <path d="M56 8 L38 28 L32 32 L34 24 Z"/>
+  <path d="M8 56 L26 36 L32 32 L30 40 Z"/>
+</g>
+<circle cx="32" cy="32" r="24" fill="url(#fx-a-core)"/>
+<circle cx="32" cy="32" r="11" fill="#FFFDF2"/>
+<circle cx="32" cy="32" r="5" fill="#FFFFFF"/>
+</svg>

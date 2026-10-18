@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="爆炸 B">
+<defs>
+  <radialGradient id="fx-b-core" cx="50%" cy="48%" r="52%">
+    <stop offset="0" stop-color="#FFFFFF"/>
+    <stop offset=".24" stop-color="#FFF3C4"/>
+    <stop offset=".55" stop-color="#FFB35A"/>
+    <stop offset="1" stop-color="#FF5A5A" stop-opacity=".05"/>
+  </radialGradient>
+  <linearGradient id="fx-b-ray" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF3C4"/>
+    <stop offset="1" stop-color="#FF6F61" stop-opacity=".1"/>
+  </linearGradient>
+</defs>
+<g fill="url(#fx-b-ray)" opacity=".9">
+  <path d="M32 2 L37 25 L32 31 L27 25 Z"/>
+  <path d="M32 62 L27 39 L32 33 L37 39 Z"/>
+  <path d="M2 32 L25 27 L31 32 L25 37 Z"/>
+  <path d="M62 32 L39 37 L33 32 L39 27 Z"/>
+</g>
+<circle cx="32" cy="32" r="19" fill="url(#fx-b-core)" opacity=".9"/>
+<circle cx="32" cy="32" r="8" fill="#FFFDF2"/>
+<g fill="#FFD37A" opacity=".8">
+  <circle cx="12" cy="18" r="2"/>
+  <circle cx="52" cy="14" r="1.4"/>
+  <circle cx="50" cy="50" r="2.2"/>
+  <circle cx="16" cy="49" r="1.2"/>
+</g>
+</svg>
