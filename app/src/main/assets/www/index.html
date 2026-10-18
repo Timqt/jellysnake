@@ -42,6 +42,10 @@
   #hud .pill.danger.hot { color: #fff; background: rgba(151, 45, 38, .98); animation: fusePulse .5s ease-in-out infinite; }
   #hud .fuse-bar { display: block; width: 54px; height: 4px; border-radius: 2px; background: rgba(255,255,255,.16); overflow: hidden; }
   #hud .fuse-bar i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #ffd37a, #ff6b57); }
+  #hud .hpbar { display: flex; align-items: center; }
+  #hud .hpbar .hpip { display: block; width: 11px; height: 11px; margin-left: 2px; }
+  #hud .hpbar .hpip:first-child { margin-left: 0; }
+  #hud .hpbar .hpip.lost { opacity: .22; filter: grayscale(1); }
   @keyframes fusePulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
   #hud .sp { flex: 1; }
   .icobtn { pointer-events: auto; width: 40px; height: 40px; border-radius: 13px; border: none; background: rgba(95, 143, 82, .94); color: #fffdf4; font-size: 19px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 3px 0 rgba(63, 100, 52, .45), inset 0 0 0 1px rgba(255,255,255,.22); }
@@ -125,6 +129,7 @@
     #hud .pill { font-size: 12px; padding: 4px 8px; gap: 4px; }
     #hud .pill .ico { width: 15px; height: 15px; }
     #hud .fuse-bar { width: 34px; }
+    #hud .hpbar .hpip { width: 9px; height: 9px; margin-left: 1px; }
     #hudLevel { max-width: 118px; overflow: hidden; text-overflow: ellipsis; }
     .icobtn { width: 34px; height: 34px; border-radius: 10px; }
     .icobtn .ico { width: 20px; height: 20px; }
@@ -156,6 +161,7 @@
   <div id="gameUI" class="hidden">
     <div id="hud">
       <div class="pill" id="hudLevel">第 1 关</div>
+      <div class="pill" id="hudHearts" title="生命 10/10"><span class="hpbar" id="hudHeartsBar"></span></div>
       <div class="pill" id="hudApple"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt="">× <span id="hudAppleNum">0</span></div>
       <div class="pill" id="hudKey" style="display:none"><img class="ico" src="assets/svg/ui/ic-key.svg" alt="">钥匙</div>
       <div class="pill warn" id="hudDouble" style="display:none"><img class="ico" src="assets/svg/items/dual.svg" alt="">双人</div>
@@ -236,7 +242,7 @@
   <div id="loseScreen" class="screen hidden">
     <div class="overlay-card">
       <h1 style="font-size:44px;color:#c9584d">失败</h1>
-      <div class="sub" id="loseReason">撞墙了！</div>
+      <div class="sub" id="loseReason">生命耗尽了！</div>
       <div class="row">
         <button class="btn ghost" id="btnLoseHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
         <button class="btn" id="btnLoseRetry"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="">再来一次</button>
@@ -259,11 +265,12 @@
   <div id="helpScreen" class="screen hidden">
     <div class="overlay-card help-card">
       <h1><img class="ico" src="assets/svg/ui/ic-info.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 玩法</h1>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="" style="background:#5f8f52;border-radius:50%;padding:3px;box-sizing:content-box"><span>滑动屏幕、点方向键或按 <b>WASD / 方向键</b>：点一下走一格，不输入就不动。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。蛇不能撞墙、咬自己或 180° 回头。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="" style="background:#5f8f52;border-radius:50%;padding:3px;box-sizing:content-box"><span>滑动屏幕、点方向键或按 <b>WASD / 方向键</b>：点一下走一格，长按也只走一格，不输入就不动。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>10 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗，心用完才失败（双人共用）。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。咬到自己、180° 回头会直接失败。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会死。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺不能碰；重力关每走一步蛇都会下坠，坠落中无法操作。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺会扣 1 颗心；重力关每走一步蛇都会下坠，坠落中无法操作。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/dual.svg" alt=""><span>双头果会召来伙伴：玩家1 用 <b>WASD/左摇杆</b>，玩家2 用 <b>方向键/右摇杆</b>。</span></div>
       <div class="row" style="justify-content:center;margin-top:4px">
         <button class="btn ghost" id="btnHelpBack"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">关闭</button>
@@ -288,7 +295,7 @@
 "use strict";
 /* ============ 果冻蛇 v2 · 步进制网格解谜（规格对齐原版经典模式） ============
    地块: . 空 # 墙 ^ 尖刺 a 苹果 k 钥匙 E 出口 S 玩家1起点 2 玩家2起点 B 炸弹 D 双头果
-   移动: 点一下/滑一下/长按方向键 → 走一格; 不动就不走; 输入 180ms 节流+缓冲            */
+   移动: 点一下/滑一下/按方向键 → 走一格; 长按也只走一格; 不动就不走; 输入 180ms 节流+缓冲          */
 
 const W = 1024, H = 576, CELL = 34, COLS = 23, ROWS = 11, TOP = 86;
 const OX = (W - COLS * CELL) / 2;          // 棋盘水平居中
@@ -296,6 +303,8 @@ const STEP_MS = 150;                        // 步动画时长
 const INPUT_MS = 180;                       // 输入节流（原版 protectedTime≈200ms）
 const FALL_MS = 90;                         // 重力下落动画步长（原版 ≈100ms/格）
 const FUSE_MS = 5000;                       // 炸弹引信：5 秒倒计时
+const MAX_HEARTS = 10;                      // 生命上限
+const HURT_IMMUNE_MS = 900;                 // 受伤后的无敌时间，防止长按连扣
 
 const LEVELS = [
   { name: "热身", reward: 10, map: [
@@ -495,6 +504,7 @@ const sfx = {
   step: () => beep(240, .04, "triangle", .05),
   eat: () => beep(660, .12), key: () => { beep(880, .1); setTimeout(() => beep(1174, .14), 90); },
   die: () => { beep(220, .25, "sawtooth", .15); setTimeout(() => beep(110, .35, "sawtooth", .15), 120); },
+  hurt: () => { beep(180, .1, "square", .14); setTimeout(() => beep(140, .12, "square", .1), 70); },
   win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .16, "square", .12), i * 110)),
   boom: () => beep(80, .4, "sawtooth", .2),
   pair: () => { beep(523, .1); setTimeout(() => beep(392, .18), 100); },
@@ -508,7 +518,18 @@ let snakes = [];                      // [{cells:[{x,y}], prev:[], dir, lastStep
 let apples = 0, hasKey = false, levelHasKey = false;
 let bombFuse = null;
 let alive = true, won = false, gameNow = 0, paused = false;
+let hearts = MAX_HEARTS, hurtAt = -Infinity;
 let particles = [], explosions = [], smoke = [], shake = 0, flash = 0, doorPulse = 0;
+
+/* 生命条：10 颗心，受伤后逐颗熄灭 */
+const hpBarEl = document.getElementById("hudHeartsBar");
+for (let i = 0; i < MAX_HEARTS; i++) {
+  const hp = document.createElement("img");
+  hp.className = "hpip";
+  hp.src = "assets/svg/ui/ic-heart.svg";
+  hp.alt = "";
+  hpBarEl.appendChild(hp);
+}
 
 /* ---------- 素材加载 ---------- */
 const IMG = {};
@@ -760,6 +781,7 @@ function startLevel(lv, i) {
   levelHasKey = grid.includes("k");
   hasKey = false; bombFuse = null;
   alive = true; won = false; paused = false;
+  hearts = MAX_HEARTS; hurtAt = -Infinity;
   particles = []; explosions = []; smoke = []; shake = 0; flash = 0;
   const hudLevel = document.getElementById("hudLevel");
   hudLevel.textContent = i >= 0 ? `第 ${i + 1} 关 · ${level.name}` : level.name;
@@ -788,6 +810,10 @@ function showScreen(name) {
 
 function updateHUD() {
   document.getElementById("hudAppleNum").textContent = apples;
+  for (let i = 0; i < hpBarEl.children.length; i++) {
+    hpBarEl.children[i].classList.toggle("lost", i >= hearts);
+  }
+  document.getElementById("hudHearts").title = "生命 " + hearts + "/" + MAX_HEARTS;
   document.getElementById("hudKey").style.display = hasKey ? "" : "none";
   document.getElementById("hudDouble").style.display = snakes.length > 1 ? "" : "none";
   document.getElementById("hudGravity").style.display = level && level.gravity ? "" : "none";
@@ -814,7 +840,19 @@ function toast(msg) {
   clearTimeout(t._tm); t._tm = setTimeout(() => t.style.opacity = 0, 1400);
 }
 
-/* ---------- 死亡/胜利 ---------- */
+/* ---------- 死亡/受伤/胜利 ---------- */
+function hurt(reason, gx, gy) {
+  if (!alive || won) return false;
+  if (gameNow - hurtAt < HURT_IMMUNE_MS) return false;   // 无敌帧：长按撞墙不会瞬间掉光
+  hurtAt = gameNow;
+  hearts = Math.max(0, hearts - 1);
+  updateHUD();
+  sfx.hurt(); shake = Math.max(shake, 8); flash = Math.max(flash, .32);
+  if (gx !== undefined && gy !== undefined) burst(gx, gy, 7, "burst");
+  if (hearts <= 0) { die("生命耗尽了！"); return true; }
+  toast((reason || "受伤了！") + " 剩 " + hearts + " 颗心");
+  return false;
+}
 function die(reason) {
   if (!alive || won) return;
   alive = false; sfx.die(); shake = 12; flash = .6;
@@ -937,6 +975,12 @@ function beginFall(s, d) { s.dropRemaining = d; s.dropLast = gameNow; }
 function copyCell(c) { return { x: c.x, y: c.y }; }
 function snakeGrow(s) { s.cells.push(copyCell(s.cells[s.cells.length - 1])); }
 function fallStep(s) {
+  const head = s.cells[0], below = head.y + 1;
+  if (below < ROWS && grid[idx(head.x, below)] === "^") {
+    s.dropRemaining = 0;
+    hurt("摔在尖刺上了！", head.x, below);
+    return;
+  }
   s.prev = s.cells.map(copyCell);
   s.animAt = gameNow; s.animDur = FALL_MS;
   for (const c of s.cells) c.y += 1;
@@ -944,7 +988,7 @@ function fallStep(s) {
   const t = grid[idx(h.x, h.y)];
   if (t === "a") { grid[idx(h.x, h.y)] = "."; apples--; snakeGrow(s); sfx.eat(); burst(h.x, h.y, 7, "spark"); updateHUD(); }
   else if (t === "k") { grid[idx(h.x, h.y)] = "."; hasKey = true; sfx.key(); updateHUD(); }
-  else if (t === "^") { s.dropRemaining = 0; die("摔在尖刺上了！"); return; }
+  else if (t === "^") { s.dropRemaining = 0; hurt("摔在尖刺上了！", h.x, h.y); return; }
   else if (t === "B") { triggerBomb(h.x, h.y); }
   else if (t === "E" && apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; win(); return; }
   s.dropRemaining--;
@@ -965,8 +1009,8 @@ function occupied(x, y, mover, willPop) {
 
 function enterTile(p, snake) {
   const t = grid[idx(p.x, p.y)];
-  if (t === "^") { die("被尖刺扎到了！"); return "dead"; }
-  if (t === "#") { die("撞墙了！"); return "dead"; }
+  if (t === "^") { hurt("被尖刺扎到了！", p.x, p.y); return "hurt"; }
+  if (t === "#") { hurt("撞墙了！", p.x, p.y); return "hurt"; }
   if (t === "B") { triggerBomb(p.x, p.y); return null; }
   if (t === "a") {
     grid[idx(p.x, p.y)] = "."; apples--; sfx.eat();
@@ -1026,7 +1070,7 @@ function doStep(si, d) {
   snake.dir = d;
   const head = snake.cells[0];
   const nx = head.x + d.dx, ny = head.y + d.dy;
-  if (!inGrid(nx, ny)) { die("冲出场地了！"); return; }
+  if (!inGrid(nx, ny)) { hurt("撞到边上了！"); return; }
   const t = grid[idx(nx, ny)];
   const grow = t === "a";
   const willPop = !grow;
@@ -1417,20 +1461,12 @@ function tryStepByIdx(s, dirName) {
 }
 requestAnimationFrame(frame);
 
-/* ---------- 输入：屏幕键（长按连走）+ 滑动 + 键盘 ---------- */
-const repeatTimers = new Map();
+/* ---------- 输入：屏幕键（点按/长按都只走一格）+ 滑动 + 键盘 ---------- */
 function pressDir(si, dirName) {
   if (screen !== "game" || !alive || won || paused) return;
   if (snakes.some(x => x.dropRemaining > 0)) return;   // 坠落中锁输入（原版 isAnyNodeDropping）
   tryStep(si, dirName);
-  clearInterval(repeatTimers.get(si + ":" + dirName));
-  const key = si + ":" + dirName;
-  repeatTimers.set(key, setInterval(() => {
-    if (screen !== "game" || !alive || won || paused) { clearInterval(repeatTimers.get(key)); return; }
-    tryStep(si, dirName);
-  }, INPUT_MS + 30));
 }
-function releaseDir(si, dirName) { clearInterval(repeatTimers.get(si + ":" + dirName)); }
 
 /* 旧版 WebView(<55) 没有 Pointer Events，回退到 touch/mouse */
 const HAS_POINTER = "PointerEvent" in window;
@@ -1459,7 +1495,6 @@ function pointOf(e) {
 document.querySelectorAll(".dbtn").forEach(b => {
   const si = Number(b.dataset.s), dir = b.dataset.dir;
   onDown(b, e => { e.preventDefault(); pressDir(si, dir); });
-  onUp(b, () => releaseDir(si, dir));
 });
 
 let swipe = null;
@@ -1478,20 +1513,13 @@ window.addEventListener("keydown", e => {
   if (screen !== "game" || paused) return;
   const wasd = { w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
   const arrows = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
-  if (wasd[e.key] !== undefined) { e.preventDefault(); if (!e.repeat) pressDir(0, wasd[e.key]); else tryStep(0, wasd[e.key]); }
+  if (wasd[e.key] !== undefined) { e.preventDefault(); if (!e.repeat) pressDir(0, wasd[e.key]); }
   else if (arrows[e.key]) {
     e.preventDefault();
-    const si = snakes.length > 1 ? 1 : 0;
-    if (!e.repeat) pressDir(si, arrows[e.key]); else tryStep(si, arrows[e.key]);
+    if (!e.repeat) pressDir(snakes.length > 1 ? 1 : 0, arrows[e.key]);
   }
   else if (e.key === "r" || e.key === "R") restartLevel();
   else if (e.key === "n" || e.key === "N") { if (won && levelIdx >= 0) loadLevel(Math.min(levelIdx + 1, LEVELS.length - 1)); }
-});
-window.addEventListener("keyup", e => {
-  const wasd = { w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
-  const arrows = { ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right" };
-  if (wasd[e.key]) releaseDir(0, wasd[e.key]);
-  if (arrows[e.key]) releaseDir(snakes.length > 1 ? 1 : 0, arrows[e.key]);
 });
 
 window.onBackKey = () => {
@@ -1507,8 +1535,6 @@ function togglePause(force) {
   if (screen !== "game" || !alive || won) return;
   paused = typeof force === "boolean" ? force : !paused;
   document.getElementById("pauseScreen").classList.toggle("hidden", !paused);
-  for (const k of repeatTimers.keys()) clearInterval(repeatTimers.get(k));
-  repeatTimers.clear();
 }
 function showHelp() { document.getElementById("helpScreen").classList.remove("hidden"); }
 function hideHelp() { document.getElementById("helpScreen").classList.add("hidden"); }
