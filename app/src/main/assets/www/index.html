@@ -432,7 +432,7 @@
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。咬到自己、180° 回头会直接失败。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会死。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺会扣 1 颗心；重力关每走一步蛇都会下坠，坠落中无法操作。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺会扣 1 颗心。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-star.svg" alt=""><span><b>飞行模式</b>：小蛇自动前进，上下换道躲开乌云和小鸟，吃星星，飞进终点彩虹门。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt=""><span><b>降落模式</b>：撑着蒲公英伞下降，左右微调落点；踩中花心是完美着陆，最后落进花园门。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/dual.svg" alt=""><span>双头果会召来伙伴：玩家1 用 <b>WASD/左摇杆</b>，玩家2 用 <b>方向键/右摇杆</b>。</span></div>
@@ -591,19 +591,19 @@ const LEVELS = [
     "#..^^^^..a...#.....#.E#",
     "#............#.....#..#",
     "#######################"]},
-  { name: "重力初现", reward: 25, gravity: true, map: [
+  { name: "花园回廊", reward: 25, map: [
     "#######################",
-    "#.S...a...............#",
-    "######.....############",
-    "#........a............#",
-    "##########.....########",
-    "#......a.......a......#",
-    "############.....######",
-    "#..a..................#",
-    "#######...............#",
-    "#.a.................E.#",
+    "#.S...a....#....a.....#",
+    "#..........#..........#",
+    "#..^^^^^...#...^^^^^..#",
+    "#..........#..........#",
+    "#....a.....#....k.....#",
+    "#..........#..........#",
+    "#...####...#...####...#",
+    "#.....................#",
+    "#.a........#....a...E.#",
     "#######################"]},
-  { name: "竖井尖刺", reward: 30, gravity: true, map: [
+  { name: "竖井尖刺", reward: 30, map: [
     "#######################",
     "#.....S....a..........#",
     "##########....#########",
@@ -615,7 +615,7 @@ const LEVELS = [
     "#..^^^^#.........#..^^#",
     "#.a.................E.#",
     "#######################"]},
-  { name: "双头重力", reward: 35, gravity: true, map: [
+  { name: "双头回廊", reward: 35, map: [
     "#######################",
     "#.S..............2....#",
     "#######........########",
@@ -627,7 +627,7 @@ const LEVELS = [
     "####...........########",
     "#..........E..........#",
     "#######################"]},
-  { name: "重力大师", reward: 45, gravity: true, map: [
+  { name: "花园大师", reward: 45, map: [
     "#######################",
     "#.S...a......k........#",
     "#####........##########",
