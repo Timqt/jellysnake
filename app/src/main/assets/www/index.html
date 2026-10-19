@@ -16,6 +16,8 @@
   h1 { color: #5f8f4e; font-size: 42px; letter-spacing: 6px; text-shadow: 0 4px 0 #e0cba2; }
   .sub { color: #7a6248; font-size: 15px; }
   .ico { width: 22px; height: 22px; display: block; pointer-events: none; }
+  /* 按钮/页签里的图标也要能点（小朋友更习惯直接点图案） */
+  .btn .ico, .mode-tab .ico, .lvl .ico, .icobtn .ico { pointer-events: auto; }
   .btn { border: none; cursor: pointer; font-family: inherit; color: #fffdf4; background: linear-gradient(180deg, #86c96f, #5aa64f); font-size: 22px; font-weight: bold; padding: 10px 40px; border-radius: 999px; box-shadow: 0 5px 0 #3f7a3a; display: inline-flex; align-items: center; justify-content: center; }
   .btn .ico { margin-right: 9px; }
   .btn .ico:last-child { margin-right: 0; margin-left: 9px; }
@@ -117,12 +119,68 @@
   .hg-butterfly::after { right: 0; transform: rotate(18deg); }
   .hb1 { right: 9%; top: 38%; }
   .hb2 { left: 7%; top: 52%; transform: scale(.8); }
-  .help-card { align-items: stretch; max-width: 590px; padding: 24px 34px; }
+  .help-card { align-items: stretch; max-width: 590px; padding: 24px 34px; max-height: 540px; overflow-y: auto; }
   .help-card > * + * { margin-top: 11px; }
   .help-card h1 { text-align: center; font-size: 30px; margin-bottom: 2px; }
   .help-row { display: flex; align-items: center; color: #6b5136; font-size: 14px; line-height: 1.35; }
   .help-row .ico { width: 26px; height: 26px; flex: none; margin-right: 11px; }
   .help-row b { color: #4f8a3f; }
+
+  /* ---------- 模式切换 / 新玩法首页 ---------- */
+  .mode-tabs { display: flex; align-items: center; justify-content: center; margin: 2px 0 4px; }
+  .mode-tab { position: relative; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: bold; color: #7a6248; background: #fffaf0; padding: 8px 18px; margin: 0 5px; border-radius: 999px; box-shadow: 0 3px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; display: flex; align-items: center; }
+  .mode-tab span { font-size: 10px; font-weight: normal; margin-left: 6px; color: #a08868; }
+  .mode-tab .tab-ico { width: 36px; height: 36px; margin-right: 8px; flex: none; filter: drop-shadow(0 2px 3px rgba(90, 70, 40, .16)); }
+  #btnPlayIco { width: 30px; height: 30px; }
+  .mode-tab.sel { color: #fffdf4; background: linear-gradient(180deg, #86c96f, #5aa64f); box-shadow: 0 3px 0 #3f7a3a; }
+  .mode-tab.sel span { color: #eaffdd; }
+  .mode-tab[data-mode="landing"].sel { background: linear-gradient(180deg, #e79bc0, #c06a8e); box-shadow: 0 3px 0 #8f4d6a; }
+  .arcade-grid { display: flex; flex-wrap: wrap; justify-content: center; width: 448px; margin-top: 2px; }
+  .arc-lvl { width: 136px; height: 86px; margin: 5px; border: none; cursor: pointer; font-family: inherit; border-radius: 16px; background: #fffdf4; box-shadow: 0 4px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; color: #6b5136; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .arc-lvl:hover { background: #f2fbe4; }
+  .arc-lvl.landing:hover { background: #fff0f6; }
+  .arc-lvl:active { transform: translateY(2px); box-shadow: 0 2px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; }
+  .arc-lvl b { font-size: 22px; color: #4f8a3f; line-height: 1; }
+  .arc-lvl.landing b { color: #c06a8e; }
+  .arc-lvl span { font-size: 13px; margin-top: 4px; }
+  .arc-lvl i { font-style: normal; font-size: 10px; color: #a08868; margin-top: 3px; }
+  #homeScreen.arcade-home #btnEditor, #homeScreen.arcade-home #btnMyLevel { display: none !important; }
+  .home-row { flex-wrap: wrap; }
+
+  /* ---------- 街机 HUD ---------- */
+  #arcadeUI { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
+  #arcHud { position: absolute; top: 0; left: 0; width: 100%; height: 52px; display: flex; align-items: center; padding: 0 12px; }
+  #arcHud .arc-left, #arcHud .arc-right { display: flex; align-items: center; pointer-events: auto; }
+  #arcHud .arc-left > * + *, #arcHud .arc-right > * + * { margin-left: 8px; }
+  #arcHud .arc-mid { flex: 1; display: flex; justify-content: center; padding: 0 10px; pointer-events: none; }
+  #arcHud .pill { pointer-events: none; background: rgba(255, 250, 240, .93); color: #6b5136; font-size: 13px; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; white-space: nowrap; box-shadow: 0 3px 0 rgba(150, 110, 60, .16), inset 0 0 0 1.5px #ead7b6; }
+  #arcHud .pill.warn { color: #9a6a1d; }
+  #arcHud .pill.coins { color: #a8761f; }
+  #arcHud .pill .ico { width: 16px; height: 16px; margin-right: 5px; }
+  #arcHud #arcLevelIco { width: 22px; height: 22px; margin-right: 4px; }
+  .arc-hpip { width: 13px; height: 13px; margin-left: 2px; display: inline-block; }
+  .arc-hpip:first-child { margin-left: 0; }
+  .arc-hpip.lost { opacity: .22; filter: grayscale(1); }
+  .arc-prog { position: relative; width: 100%; max-width: 330px; height: 16px; border-radius: 999px; background: rgba(255, 250, 240, .92); box-shadow: inset 0 0 0 1.5px #ead7b6; overflow: hidden; }
+  .arc-prog i { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #9bdf78, #5aa64f); transition: width .12s linear; }
+  .arc-prog span { position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: bold; color: #5a4530; }
+  #arcControls { position: absolute; left: 0; right: 0; bottom: 6px; display: flex; align-items: flex-end; justify-content: space-between; padding: 0 16px; }
+  #arcFlightCtl { margin-left: auto; display: flex; flex-direction: column; }
+  #arcLandingLeft, #arcLandingRight { display: flex; }
+  .arc-dbtn { width: 76px; height: 76px; margin: 5px; border: none; border-radius: 20px; background: rgba(95, 143, 82, .9); color: #fffdf4; font-size: 32px; font-family: inherit; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 7px 0 rgba(63, 100, 52, .42), inset 0 0 0 1px rgba(255, 255, 255, .2); pointer-events: auto; cursor: pointer; touch-action: none; }
+  .arc-dbtn:active, .arc-dbtn.act { transform: translateY(3px); background: rgba(134, 201, 111, .95); }
+  .arc-dbtn.pink { background: rgba(196, 120, 158, .9); box-shadow: 0 7px 0 rgba(130, 65, 100, .42), inset 0 0 0 1px rgba(255, 255, 255, .2); }
+  .arc-dbtn.pink:active, .arc-dbtn.pink.act { background: rgba(225, 150, 186, .95); }
+  #arcToast { position: absolute; top: 58px; left: 50%; transform: translateX(-50%) translateY(-6px); background: rgba(255, 250, 240, .97); color: #6b5136; font-size: 13px; padding: 6px 16px; border-radius: 999px; z-index: 8; opacity: 0; transition: opacity .25s, transform .25s; pointer-events: none; box-shadow: 0 3px 0 rgba(150, 110, 60, .18), inset 0 0 0 1.5px #ead7b6; white-space: nowrap; }
+  #arcToast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  #arcResult { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 12; display: flex; align-items: center; justify-content: center; background: rgba(74, 58, 38, .30); pointer-events: auto; }
+  .arc-result-card { min-width: 430px; }
+  .arc-result-card h1 { font-size: 36px; }
+  .arc-result-card h1.lose { color: #c9584d; }
+  .arc-res-ico { font-size: 48px; line-height: 1; }
+  .arc-stars { font-size: 38px; color: #ffcc4d; letter-spacing: 4px; line-height: 1; text-shadow: 0 3px 0 rgba(180, 130, 30, .18); }
+  .arc-stars .off { color: #ded3c1; text-shadow: none; }
+
   @media (max-width: 760px) {
     #hud { padding: 0 8px; }
     #hud > * + * { margin-left: 6px; }
@@ -134,6 +192,54 @@
     .icobtn { width: 34px; height: 34px; border-radius: 10px; }
     .icobtn .ico { width: 20px; height: 20px; }
     #toast { font-size: 13px; padding: 6px 14px; }
+    #arcHud { padding: 0 8px; }
+    #arcHud .pill { font-size: 12px; padding: 4px 8px; }
+    #arcHud .pill .ico { width: 14px; height: 14px; }
+    #arcHud #arcLevelIco { width: 19px; height: 19px; }
+    .arc-prog { max-width: 180px; }
+    .arc-dbtn { width: 64px; height: 64px; font-size: 28px; }
+    .mode-tab { font-size: 12px; padding: 7px 12px; }
+    .mode-tab span { display: none; }
+    .mode-tab .tab-ico { width: 30px; height: 30px; margin-right: 6px; }
+    #btnPlayIco { width: 26px; height: 26px; }
+    .arc-lvl { width: 120px; height: 78px; }
+  }
+
+  /* 矮屏（如 640x360dp 的模拟器/横屏手机）：首页整体缩小，避免上下被裁切 */
+  @media (max-height: 430px) {
+    #homeScreen > * + * { margin-top: 4px; }
+    .brand { padding: 4px 10px; margin-bottom: 0; }
+    .brand .emblem { width: 50px; height: 50px; margin-right: 8px; }
+    .brand .wordmark { width: 150px; height: 57px; }
+    .sub { font-size: 10px; }
+    .mode-tabs { margin: 0; }
+    .mode-tab { font-size: 11px; padding: 4px 9px; margin: 0 3px; }
+    .mode-tab span { display: none; }
+    .mode-tab .tab-ico { width: 26px; height: 26px; margin-right: 5px; }
+    .home-row > * + * { margin-left: 6px; }
+    .btn { font-size: 14px; padding: 6px 16px; }
+    .btn .ico { width: 18px; height: 18px; margin-right: 6px; }
+    .btn .ico:last-child { margin-left: 6px; }
+    #btnPlayIco { width: 22px; height: 22px; }
+    .lvlgrid { width: 100%; max-width: 400px; }
+    .lvl { width: 40px; height: 40px; margin: 3px; font-size: 16px; border-radius: 10px; }
+    .lvl .ico { width: 20px; height: 20px; }
+    .arcade-grid { width: 100%; max-width: 400px; }
+    .arc-lvl { width: 104px; height: 62px; margin: 3px; border-radius: 12px; }
+    .arc-lvl b { font-size: 17px; }
+    .arc-lvl span { font-size: 11px; margin-top: 2px; }
+    .arc-lvl i { font-size: 9px; margin-top: 1px; }
+    .coins { font-size: 14px; }
+    .coins .ico { width: 16px; height: 16px; margin-right: 5px; }
+    /* 矮屏经典模式：方向键压成底部一排，避免盖住棋盘和蛇头 */
+    #pad1, #pad2 { width: auto; bottom: 2px; flex-wrap: nowrap; }
+    #pad1 > div, #pad2 > div { display: none; }
+    #pad1 .dbtn, #pad2 .dbtn { width: 44px; height: 44px; margin: 2px; border-radius: 12px; font-size: 24px; }
+    #pad1 .dbtn .ico, #pad2 .dbtn .ico { width: 26px; height: 26px; }
+    #pad1 .dbtn[data-dir="left"], #pad2 .dbtn[data-dir="left"] { order: 1; }
+    #pad1 .dbtn[data-dir="up"], #pad2 .dbtn[data-dir="up"] { order: 2; }
+    #pad1 .dbtn[data-dir="down"], #pad2 .dbtn[data-dir="down"] { order: 3; }
+    #pad1 .dbtn[data-dir="right"], #pad2 .dbtn[data-dir="right"] { order: 4; }
   }
 </style>
 </head>
@@ -185,6 +291,53 @@
     <div id="toast"></div>
   </div>
 
+  <div id="arcadeUI" class="hidden">
+    <div id="arcHud">
+      <div class="arc-left">
+        <button class="icobtn ghost" id="arcBack" title="主页"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="主页"></button>
+        <div class="pill" id="arcLevel"><img class="ico" id="arcLevelIco" src="assets/svg/ui/mode-flight.svg" alt=""><span id="arcLevelText">飞行 · 云端练习</span></div>
+        <div class="pill" id="arcHearts" title="生命 3/3"></div>
+      </div>
+      <div class="arc-mid">
+        <div class="arc-prog"><i id="arcProgFill"></i><span id="arcProgText">0%</span></div>
+      </div>
+      <div class="arc-right">
+        <div class="pill warn" id="arcStat">★ 0</div>
+        <div class="pill coins"><span id="arcScore">0</span>&nbsp;分</div>
+        <button class="icobtn" id="arcPause" title="暂停"><img class="ico" src="assets/svg/ui/ic-pause.svg" alt="暂停"></button>
+        <button class="icobtn ghost" id="arcMute" title="声音"><img class="ico" id="arcMuteIco" src="assets/svg/ui/ic-sound-on.svg" alt="声音"></button>
+      </div>
+    </div>
+    <div id="arcToast"></div>
+    <div id="arcControls">
+      <div class="hidden" id="arcLandingLeft">
+        <button class="arc-dbtn pink" id="arcLeft">‹</button>
+      </div>
+      <div class="hidden" id="arcFlightCtl">
+        <button class="arc-dbtn" id="arcUp">▲</button>
+        <button class="arc-dbtn" id="arcDown">▼</button>
+      </div>
+      <div class="hidden" id="arcLandingRight">
+        <button class="arc-dbtn pink" id="arcRight">›</button>
+      </div>
+    </div>
+    <div id="arcResult" class="hidden">
+      <div class="overlay-card arc-result-card">
+        <div class="arc-res-ico" id="arcResIco">🌈</div>
+        <h1 id="arcResTitle">飞抵彩虹门！</h1>
+        <div class="arc-stars" id="arcResStars">★★★</div>
+        <div class="sub" id="arcResLine">得分 0</div>
+        <div class="sub" id="arcResBest">最佳 0</div>
+        <div class="sub" id="arcResHint"></div>
+        <div class="row">
+          <button class="btn ghost" id="arcResHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
+          <button class="btn ghost" id="arcResReplay"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="">重玩</button>
+          <button class="btn" id="arcResNext"><img class="ico" src="assets/svg/ui/ic-play.svg" alt="">下一关</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div id="homeScreen" class="screen">
     <div class="home-garden" aria-hidden="true">
       <i class="hg-sun"></i>
@@ -197,14 +350,20 @@
       <img class="emblem" src="assets/svg/brand/emblem.svg" alt="">
       <img class="wordmark" src="assets/svg/brand/wordmark.svg" alt="果冻蛇">
     </div>
-    <div class="sub">点一下走一格 · 吃光苹果开门 · 炸弹 · 双人双头 · 重力关会往下掉</div>
-    <div class="row">
-      <button class="btn" id="btnPlay"><img class="ico" src="assets/svg/ui/ic-play.svg" alt="">开始游戏<img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="" style="opacity:.85"></button>
+    <div class="sub">经典 14 关 · 飞行 3 关 · 降落 3 关 —— 独立关卡，互不影响</div>
+    <div class="mode-tabs" id="modeTabs">
+      <button class="mode-tab sel" data-mode="classic"><img class="ico tab-ico" src="assets/svg/ui/mode-classic.svg" alt="">经典模式<span>14 关</span></button>
+      <button class="mode-tab" data-mode="flight"><img class="ico tab-ico" src="assets/svg/ui/mode-flight.svg" alt="">飞行模式<span>3 关</span></button>
+      <button class="mode-tab" data-mode="landing"><img class="ico tab-ico" src="assets/svg/ui/mode-landing.svg" alt="">降落模式<span>3 关</span></button>
+    </div>
+    <div class="row home-row">
+      <button class="btn" id="btnPlay"><img class="ico" id="btnPlayIco" src="assets/svg/ui/mode-classic.svg" alt=""><span id="btnPlayText">开始游戏</span><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="" style="opacity:.85"></button>
       <button class="btn ghost" id="btnEditor"><img class="ico" src="assets/svg/ui/ic-grid.svg" alt="">关卡编辑器</button>
       <button class="btn ghost hidden" id="btnMyLevel"><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="">我的关卡</button>
       <button class="btn ghost" id="btnHelp"><img class="ico" src="assets/svg/ui/ic-info.svg" alt="">玩法</button>
     </div>
     <div class="lvlgrid" id="lvlGrid"></div>
+    <div class="arcade-grid hidden" id="arcadeGrid"></div>
     <div class="coins" id="homeCoins"><img class="ico" src="assets/svg/ui/ic-coin.svg" alt=""><span id="homeCoinsNum">0</span></div>
   </div>
 
@@ -271,6 +430,8 @@
       <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会死。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺会扣 1 颗心；重力关每走一步蛇都会下坠，坠落中无法操作。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-star.svg" alt=""><span><b>飞行模式</b>：小蛇自动前进，上下换道躲开乌云和小鸟，吃星星，飞进终点彩虹门。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt=""><span><b>降落模式</b>：撑着蒲公英伞下降，左右微调落点；踩中花心是完美着陆，最后落进花园门。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/dual.svg" alt=""><span>双头果会召来伙伴：玩家1 用 <b>WASD/左摇杆</b>，玩家2 用 <b>方向键/右摇杆</b>。</span></div>
       <div class="row" style="justify-content:center;margin-top:4px">
         <button class="btn ghost" id="btnHelpBack"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">关闭</button>
@@ -796,6 +957,7 @@ function loadLevel(i) { startLevel(LEVELS[i], i); }
 function showScreen(name) {
   screen = name;
   if (name !== "game") paused = false;
+  if (window.Arcade) Arcade.onScreenChange(name);
   document.getElementById("homeScreen").classList.toggle("hidden", name !== "home");
   document.getElementById("gameUI").classList.toggle("hidden", name !== "game");
   document.getElementById("editorUI").classList.toggle("hidden", name !== "editor");
@@ -1434,24 +1596,29 @@ let lastT = performance.now();
 function frame(now) {
   const dt = Math.min(now - lastT, 100); lastT = now;
   if (!paused) gameNow += dt;              // 暂停时冻结游戏时间（引信/坠落/动画一并暂停）
-  if (screen === "game" && alive && !won && !paused) {
-    updateBombFuse();
-    // 重力下落步进
-    for (const s of snakes) {
-      let guard = 0;
-      while (s.dropRemaining > 0 && alive && !won && gameNow - s.dropLast >= FALL_MS && guard++ < 40) {
-        s.dropLast += FALL_MS;
-        fallStep(s);
-      }
-    }
-    // 冲刷被节流缓冲的输入（坠落实毕才允许）
-    if (!snakes.some(x => x.dropRemaining > 0)) {
+  if (screen === "game" && window.Arcade && Arcade.isActive()) {
+    Arcade.step(dt / 1000);
+    Arcade.render();
+  } else {
+    if (screen === "game" && alive && !won && !paused) {
+      updateBombFuse();
+      // 重力下落步进
       for (const s of snakes) {
-        if (s.pending && gameNow - s.lastStepAt >= INPUT_MS) { const d = s.pending; s.pending = null; tryStepByIdx(s, d); }
+        let guard = 0;
+        while (s.dropRemaining > 0 && alive && !won && gameNow - s.dropLast >= FALL_MS && guard++ < 40) {
+          s.dropLast += FALL_MS;
+          fallStep(s);
+        }
+      }
+      // 冲刷被节流缓冲的输入（坠落实毕才允许）
+      if (!snakes.some(x => x.dropRemaining > 0)) {
+        for (const s of snakes) {
+          if (s.pending && gameNow - s.lastStepAt >= INPUT_MS) { const d = s.pending; s.pending = null; tryStepByIdx(s, d); }
+        }
       }
     }
+    if (screen === "game") { updateFuseHUD(); draw(gameNow); }
   }
-  if (screen === "game") { updateFuseHUD(); draw(gameNow); }
   requestAnimationFrame(frame);
 }
 function tryStepByIdx(s, dirName) {
@@ -1498,8 +1665,12 @@ document.querySelectorAll(".dbtn").forEach(b => {
 });
 
 let swipe = null;
-onDown(cv, e => { const p = pointOf(e); swipe = { x: p.x, y: p.y }; });
+onDown(cv, e => {
+  if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.pointerDown(e); return; }
+  const p = pointOf(e); swipe = { x: p.x, y: p.y };
+});
 onUp(cv, e => {
+  if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.pointerUp(e); return; }
   if (!swipe) return;
   const p = pointOf(e);
   const dx = p.x - swipe.x, dy = p.y - swipe.y; swipe = null;
@@ -1509,6 +1680,7 @@ onUp(cv, e => {
 });
 
 window.addEventListener("keydown", e => {
+  if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.onKey(e); return; }
   if (screen === "game" && (e.key === "p" || e.key === "P" || e.key === "Escape")) { e.preventDefault(); togglePause(); return; }
   if (screen !== "game" || paused) return;
   const wasd = { w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
@@ -1529,9 +1701,11 @@ window.onBackKey = () => {
   return "";
 };
 function restartLevel() {
+  if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.restart(); return; }
   if (levelIdx >= 0) loadLevel(levelIdx); else if (level) startLevel(level, -1);
 }
 function togglePause(force) {
+  if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.togglePause(force); return; }
   if (screen !== "game" || !alive || won) return;
   paused = typeof force === "boolean" ? force : !paused;
   document.getElementById("pauseScreen").classList.toggle("hidden", !paused);
@@ -1558,8 +1732,12 @@ function buildHome() {
     g.appendChild(b);
   });
   updateHUD();
+  if (window.Arcade) Arcade.refreshHome();
 }
-document.getElementById("btnPlay").addEventListener("click", () => loadLevel(Math.min(save.unlocked, LEVELS.length) - 1));
+document.getElementById("btnPlay").addEventListener("click", () => {
+  if (window.Arcade && Arcade.getHomeMode() !== "classic") { Arcade.playSelected(); return; }
+  loadLevel(Math.min(save.unlocked, LEVELS.length) - 1);
+});
 document.getElementById("btnRetry").addEventListener("click", restartLevel);
 document.getElementById("btnHome").addEventListener("click", () => showScreen("home"));
 document.getElementById("btnPause").addEventListener("click", () => togglePause());
@@ -1746,5 +1924,6 @@ function fitEditor() {
 window.addEventListener("resize", () => { fit(); fitEditor(); }); fit();
 document.addEventListener("visibilitychange", () => { lastT = performance.now(); });
 </script>
+<script src="arcade.js"></script>
 </body>
 </html>
