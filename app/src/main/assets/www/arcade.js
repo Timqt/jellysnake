@@ -355,7 +355,7 @@
       L: L, t: 0, dist: 0, speed: L.speed,
       lane: 2, targetLane: 2,
       hist: [], obs: [], stars: [], parts: [], floats: [],
-      hearts: 3, score: 0, starCount: 0, inv: 0, shake: 0, flash: 0,
+      hearts: 100, score: 0, starCount: 0, inv: 0, shake: 0, flash: 0,
       waveAt: 1.1, freeLane: 2, lastLaneAt: -1, finishAt: -1, bodyLen: 10,
       bump: 0, bumpDir: 0
     };
@@ -363,7 +363,7 @@
       f.hist.push({ t: -3 + k * .025, y: laneY(2) });
     }
     flight = f;
-    renderHud("flight", 3, 0, "★ 0", 0, "0 / " + Math.floor(L.target / 10) + " m");
+    renderHud("flight", 100, 0, "★ 0", 0, "0 / " + Math.floor(L.target / 10) + " m");
   }
 
   function moveFlight(dir) {
@@ -693,10 +693,10 @@
     var stars = 0;
     if (won) {
       stars = 1;
-      if (f.hearts >= 2) stars++;
+      if (f.hearts >= 80) stars++;
       if (f.starCount >= starGoal) stars++;
     }
-    var score = Math.floor(f.dist / 10) * 2 + f.starCount * 10 + (won ? 100 : 0) + f.hearts * 15;
+    var score = Math.floor(f.dist / 10) * 2 + f.starCount * 10 + (won ? 100 : 0) + f.hearts;
     if (won) setBest("flight", idx, score);
     var prevBest = Math.max(getBest("flight", idx), won ? score : 0);
     showArcResult({
@@ -704,7 +704,7 @@
       title: won ? "飞抵彩虹门！" : "撞晕啦…",
       icon: won ? "🌈" : "💫",
       stars: stars,
-      line: "得分 " + score + " · 星星 " + f.starCount + " · 生命 " + f.hearts + "/3",
+      line: "得分 " + score + " · 星星 " + f.starCount + " · 生命 " + f.hearts + "/100",
       best: "最佳 " + prevBest,
       canNext: won && idx < FLIGHT_LEVELS.length - 1,
       hint: won ? "多收集星星、少受伤，可以拿到 3 颗星！" : "别灰心，再来一次！",
@@ -775,13 +775,13 @@
 
     landing = {
       L: L, t: 0, y: -40, x: 512, vx: 0, cam: -280,
-      hearts: 3, score: 0, starCount: 0, padsLanded: 0, perfect: 0,
+      hearts: 100, score: 0, starCount: 0, padsLanded: 0, perfect: 0,
       state: "falling", landedAt: 0, landPad: null,
       inv: 0, shake: 0, flash: 0, parts: [], floats: [],
       pads: pads, hazards: hazards, stars: stars, winds: winds,
       finalY: finalY, finishAt: -1, finished: false
     };
-    renderHud("landing", 3, 0, "着陆 0/" + L.pads, 0, "下降 0%");
+    renderHud("landing", 100, 0, "着陆 0/" + L.pads, 0, "下降 0%");
   }
 
   function landOnPad(p) {
@@ -1271,7 +1271,7 @@
   function endLanding(won, reason) {
     if (resultShown) return;
     var l = landing;
-    var score = l.score + l.hearts * 20 + (won ? 150 : 0);
+    var score = l.score + l.hearts + (won ? 150 : 0);
     var stars = 0;
     if (won) {
       stars = 1;
@@ -1307,12 +1307,9 @@
 
   function renderArcHearts(n) {
     var box = document.getElementById("arcHearts");
-    if (!box) return;
-    box.title = "生命 " + n + "/3";
-    var kids = box.children;
-    for (var i = 0; i < kids.length; i++) {
-      kids[i].classList.toggle("lost", i >= n);
-    }
+    if (box) box.title = "生命 " + n + "/100";
+    var num = document.getElementById("arcHeartNum");
+    if (num) num.textContent = n;
   }
 
   function renderHud(m, hearts, score, statText, progress, progText) {
@@ -1636,16 +1633,6 @@
 
   /* ---------- 初始化 ---------- */
   function init() {
-    var box = document.getElementById("arcHearts");
-    if (box && !box.children.length) {
-      for (var i = 0; i < 3; i++) {
-        var im = document.createElement("img");
-        im.className = "arc-hpip";
-        im.src = "assets/svg/ui/ic-heart.svg";
-        im.alt = "";
-        box.appendChild(im);
-      }
-    }
     var back = document.getElementById("arcBack");
     if (back) back.addEventListener("click", function () { showScreen("home"); });
     var pause = document.getElementById("arcPause");

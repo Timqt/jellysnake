@@ -37,6 +37,7 @@
   #hud .pill { pointer-events: none; background: rgba(255, 250, 240, .93); color: #6b5136; font-size: 15px; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 0 rgba(150, 110, 60, .16), inset 0 0 0 1.5px #ead7b6; }
   #hud .pill { white-space: nowrap; }
   #hud .pill .ico { width: 18px; height: 18px; }
+  #hudHeartNum { font-weight: bold; color: #c9584d; }
   #hud .pill.warn { color: #9a6a1d; }
   #hud .pill.coins { color: #a8761f; }
   #hud #hudGravity { background: #6a9a5b; color: #fffdf4; box-shadow: 0 3px 0 #4d7442; }
@@ -158,6 +159,8 @@
   #arcHud .pill.coins { color: #a8761f; }
   #arcHud .pill .ico { width: 16px; height: 16px; margin-right: 5px; }
   #arcHud #arcLevelIco { width: 22px; height: 22px; margin-right: 4px; }
+  #arcHud #arcHearts .ico { width: 18px; height: 18px; }
+  #arcHeartNum { font-weight: bold; color: #c9584d; }
   .arc-hpip { width: 13px; height: 13px; margin-left: 2px; display: inline-block; }
   .arc-hpip:first-child { margin-left: 0; }
   .arc-hpip.lost { opacity: .22; filter: grayscale(1); }
@@ -267,7 +270,7 @@
   <div id="gameUI" class="hidden">
     <div id="hud">
       <div class="pill" id="hudLevel">第 1 关</div>
-      <div class="pill" id="hudHearts" title="生命 10/10"><span class="hpbar" id="hudHeartsBar"></span></div>
+      <div class="pill" id="hudHearts" title="生命 100/100"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span id="hudHeartNum">100</span></div>
       <div class="pill" id="hudApple"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt="">× <span id="hudAppleNum">0</span></div>
       <div class="pill" id="hudKey" style="display:none"><img class="ico" src="assets/svg/ui/ic-key.svg" alt="">钥匙</div>
       <div class="pill warn" id="hudDouble" style="display:none"><img class="ico" src="assets/svg/items/dual.svg" alt="">双人</div>
@@ -296,7 +299,7 @@
       <div class="arc-left">
         <button class="icobtn ghost" id="arcBack" title="主页"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="主页"></button>
         <div class="pill" id="arcLevel"><img class="ico" id="arcLevelIco" src="assets/svg/ui/mode-flight.svg" alt=""><span id="arcLevelText">飞行 · 云端练习</span></div>
-        <div class="pill" id="arcHearts" title="生命 3/3"></div>
+        <div class="pill" id="arcHearts" title="生命 100/100"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span id="arcHeartNum">100</span></div>
       </div>
       <div class="arc-mid">
         <div class="arc-prog"><i id="arcProgFill"></i><span id="arcProgText">0%</span></div>
@@ -425,7 +428,7 @@
     <div class="overlay-card help-card">
       <h1><img class="ico" src="assets/svg/ui/ic-info.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 玩法</h1>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="" style="background:#5f8f52;border-radius:50%;padding:3px;box-sizing:content-box"><span>滑动屏幕、点方向键或按 <b>WASD / 方向键</b>：点一下走一格，长按也只走一格，不输入就不动。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>10 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗，心用完才失败（双人共用）。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>100 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗，心用完才失败（双人共用）。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。咬到自己、180° 回头会直接失败。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会死。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
@@ -464,7 +467,7 @@ const STEP_MS = 150;                        // 步动画时长
 const INPUT_MS = 180;                       // 输入节流（原版 protectedTime≈200ms）
 const FALL_MS = 90;                         // 重力下落动画步长（原版 ≈100ms/格）
 const FUSE_MS = 5000;                       // 炸弹引信：5 秒倒计时
-const MAX_HEARTS = 10;                      // 生命上限
+const MAX_HEARTS = 100;                     // 生命上限
 const HURT_IMMUNE_MS = 900;                 // 受伤后的无敌时间，防止长按连扣
 
 const LEVELS = [
@@ -682,15 +685,7 @@ let alive = true, won = false, gameNow = 0, paused = false;
 let hearts = MAX_HEARTS, hurtAt = -Infinity;
 let particles = [], explosions = [], smoke = [], shake = 0, flash = 0, doorPulse = 0;
 
-/* 生命条：10 颗心，受伤后逐颗熄灭 */
-const hpBarEl = document.getElementById("hudHeartsBar");
-for (let i = 0; i < MAX_HEARTS; i++) {
-  const hp = document.createElement("img");
-  hp.className = "hpip";
-  hp.src = "assets/svg/ui/ic-heart.svg";
-  hp.alt = "";
-  hpBarEl.appendChild(hp);
-}
+/* 生命：100 颗心，HUD 用红心 + 数字显示 */
 
 /* ---------- 素材加载 ---------- */
 const IMG = {};
@@ -972,9 +967,8 @@ function showScreen(name) {
 
 function updateHUD() {
   document.getElementById("hudAppleNum").textContent = apples;
-  for (let i = 0; i < hpBarEl.children.length; i++) {
-    hpBarEl.children[i].classList.toggle("lost", i >= hearts);
-  }
+  const heartNum = document.getElementById("hudHeartNum");
+  if (heartNum) heartNum.textContent = hearts;
   document.getElementById("hudHearts").title = "生命 " + hearts + "/" + MAX_HEARTS;
   document.getElementById("hudKey").style.display = hasKey ? "" : "none";
   document.getElementById("hudDouble").style.display = snakes.length > 1 ? "" : "none";
