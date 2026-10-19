@@ -66,7 +66,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell am start -n com.timq.jellysnake/.MainActivity
 ```
 
-- 包名：`com.timq.jellysnake`，版本 `1.1.2`（versionCode 5）
+- 包名：`com.timq.jellysnake`，版本 `1.1.3`（versionCode 6）
 - 发布签名：`keystore/jellysnake-release.jks`，别名 `jellysnake`；口令在 `keystore.properties`，两者都不要删除或提交到公开仓库，否则后续无法覆盖升级
 - AGP 8.7.3 / Gradle 8.14.3 wrapper / JDK 17（kotlinOptions.jvmTarget=17 已对齐）
 - 兼容旧版 WebView：页面不使用 CSS `inset` 简写、flex `gap`、`display:grid`、`??`、对象展开等新特性（部分平板系统 WebView 较旧，曾导致主页只露出底部 logo 的白屏）
