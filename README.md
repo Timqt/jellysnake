@@ -7,7 +7,7 @@
 ## 玩法规格（对齐原版经典模式）
 
 - **点一下走一格**：滑动屏幕或按方向键，蛇移动一格；长按也只走一格；不输入就不动；输入 180ms 节流 + 缓冲（原版 `TryMove`/`protectedTime≈200ms`/`inputList`）
-- **生命值**：100 颗心（HUD 用红心 + 数字显示），撞墙/撞边界/碰尖刺各扣 1 颗（受伤后 0.9 秒无敌帧防连扣），心耗尽才判负；自咬、炸弹爆点、坠出场地仍直接失败（双人共用生命）
+- **生命值**：100 颗心（HUD 用红心 + 数字显示），撞墙/撞边界/碰尖刺各扣 1 颗；咬到自己/撞到伙伴/站在炸弹爆点/坠出场地各扣 10 颗（坠出场地回到起点、保留蛇身），受伤后 0.9 秒无敌帧防连扣，心耗尽才判负（双人共用生命）
 - **禁止 180° 回头**
 - 棋盘 **23×11**（原版默认 `size:{x:23,y:11}`），吃光苹果开门；钥匙关需先拿钥匙
 - **炸弹**：连通簇链爆（对应原版 `ComputeBombConnected/ExplodeBomb`），5 秒倒计时（棋盘环形读秒 + HUD 进度条 + 加速闪烁与滴答声），掀掉簇+相邻墙；站在爆点会死
@@ -52,6 +52,12 @@ jellysnake/
 
 另含暂停（HUD 暂停键 / P / Esc）、5 秒炸弹倒计时（棋盘环形读秒 + HUD 进度条 + 加速闪烁）与「玩法」面板。
 
+## v1.1.5 修复
+
+- 经典模式移除全部秒死：咬到自己 / 撞到伙伴 / 炸弹爆点 / 坠出场地改为各扣 10 颗心，心扣光才判负
+- 坠出场地（重力自定义关）扣心后回到出生点，保留蛇身长度；出生点被占时找相邻空位
+- 180° 回头保持禁止（挡住、不扣心），帮助文案同步修正
+
 ## v1.1.4 修复
 
 - 飞行/降落冲线后的 1 秒庆祝阶段不再判定伤害，避免“已经到终点却被判失败”
@@ -76,7 +82,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell am start -n com.timq.jellysnake/.MainActivity
 ```
 
-- 包名：`com.timq.jellysnake`，版本 `1.1.4`（versionCode 7）
+- 包名：`com.timq.jellysnake`，版本 `1.1.5`（versionCode 8）
 - 发布签名：`keystore/jellysnake-release.jks`，别名 `jellysnake`；口令在 `keystore.properties`，两者都不要删除或提交到公开仓库，否则后续无法覆盖升级
 - AGP 8.7.3 / Gradle 8.14.3 wrapper / JDK 17（kotlinOptions.jvmTarget=17 已对齐）
 - 兼容旧版 WebView：页面不使用 CSS `inset` 简写、flex `gap`、`display:grid`、`??`、对象展开等新特性（部分平板系统 WebView 较旧，曾导致主页只露出底部 logo 的白屏）

@@ -442,9 +442,9 @@
     <div class="overlay-card help-card">
       <h1><img class="ico" src="assets/svg/ui/ic-info.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 玩法</h1>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="" style="background:#5f8f52;border-radius:50%;padding:3px;box-sizing:content-box"><span>滑动屏幕、点方向键或按 <b>WASD / 方向键</b>：点一下走一格，长按也只走一格，不输入就不动。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>100 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗，心用完才失败（双人共用）。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。咬到自己、180° 回头会直接失败。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会死。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>100 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗；咬到自己、撞到伙伴、站在炸弹爆点或坠出场地各扣 <b>10 颗</b>（坠出场地会回到起点），心用完才失败（双人共用）。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。180° 回头是不允许的，会被挡住。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会扣 10 颗心。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺不能通过，撞上会扣 1 颗心。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-star.svg" alt=""><span><b>飞行模式</b>：小蛇自动前进，上下换道躲开乌云和小鸟，吃星星，飞进终点彩虹门。</span></div>
@@ -484,6 +484,9 @@ const FALL_MS = 90;                         // 重力下落动画步长（原版
 const FUSE_MS = 5000;                       // 炸弹引信：5 秒倒计时
 const MAX_HEARTS = 100;                     // 生命上限
 const HURT_IMMUNE_MS = 900;                 // 受伤后的无敌时间，防止长按连扣
+const HEARTS_BITE = 10;                     // 咬到自己 / 撞到伙伴
+const HEARTS_BOMB = 10;                     // 引信结束时站在炸弹爆点上
+const HEARTS_FALL = 10;                     // 重力关坠出场地（并回到起点）
 
 const LEVELS = [
   { name: "热身", reward: 10, map: [
@@ -943,7 +946,25 @@ function normalizeMap(map) {
 }
 
 function makeSnake(x, y) {
-  return { cells: [{ x, y }], prev: [{ x, y }], dir: { dx: 1, dy: 0 }, lastStepAt: -9999, pending: null, dropRemaining: 0, dropLast: 0, animAt: -9999, animDur: STEP_MS };
+  return { cells: [{ x, y }], prev: [{ x, y }], dir: { dx: 1, dy: 0 }, lastStepAt: -9999, pending: null, dropRemaining: 0, dropLast: 0, animAt: -9999, animDur: STEP_MS, home: { x, y } };
+}
+/* 坠出场地后回到出生点（保留长度，身体暂时叠在起点上） */
+function respawnSnake(s) {
+  const len = Math.max(1, s.cells.length);
+  let spot = { x: s.home.x, y: s.home.y };
+  if (occupied(spot.x, spot.y, s, false)) {
+    for (const d of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]]) {
+      const nx = spot.x + d[0], ny = spot.y + d[1];
+      if (inGrid(nx, ny) && !SOLID.includes(grid[idx(nx, ny)]) && !occupied(nx, ny, s, false)) { spot = { x: nx, y: ny }; break; }
+    }
+  }
+  s.cells = [];
+  for (let i = 0; i < len; i++) s.cells.push({ x: spot.x, y: spot.y });
+  s.prev = s.cells.map(copyCell);
+  s.dropRemaining = 0; s.fallOut = false;
+  s.lastStepAt = gameNow; s.animAt = gameNow; s.animDur = STEP_MS;
+  burst(spot.x, spot.y, 10, "spark");
+  updateHUD();
 }
 
 function startLevel(lv, i) {
@@ -1027,11 +1048,11 @@ function toast(msg) {
 }
 
 /* ---------- 死亡/受伤/胜利 ---------- */
-function hurt(reason, gx, gy) {
+function hurt(reason, gx, gy, amount) {
   if (!alive || won) return false;
   if (gameNow - hurtAt < HURT_IMMUNE_MS) return false;   // 无敌帧：长按撞墙不会瞬间掉光
   hurtAt = gameNow;
-  hearts = Math.max(0, hearts - 1);
+  hearts = Math.max(0, hearts - (amount || 1));
   updateHUD();
   sfx.hurt(); shake = Math.max(shake, 8); flash = Math.max(flash, .32);
   if (gx !== undefined && gy !== undefined) burst(gx, gy, 7, "burst");
@@ -1116,7 +1137,10 @@ function updateBombFuse() {
     }
   }
   sfx.boom(); shake = 14;
-  if (alive && !won && caught !== null) die("被炸弹炸飞了！");
+  if (alive && !won && caught !== null) {
+    const bh = snakes[caught].cells[0];
+    hurt("被炸弹炸飞了！", bh.x, bh.y, HEARTS_BOMB);
+  }
   if (level.gravity && alive && !won) applyGravity();   // 炸开的洞可能让蛇继续下坠
 }
 
@@ -1178,7 +1202,11 @@ function fallStep(s) {
   else if (t === "B") { triggerBomb(h.x, h.y); }
   else if (t === "E" && apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; win(); return; }
   s.dropRemaining--;
-  if (s.dropRemaining <= 0 && s.fallOut) { s.fallOut = false; die("掉出了场地！"); }
+  if (s.dropRemaining <= 0 && s.fallOut) {
+    s.fallOut = false;
+    hurt("坠出场地了！", undefined, undefined, HEARTS_FALL);
+    if (alive) respawnSnake(s);   // 扣心后回到起点；心扣光则由 hurt 判负
+  }
 }
 
 /* ---------- 步进（规格：TryMove 一步/输入，节流+缓冲） ---------- */
@@ -1263,7 +1291,11 @@ function doStep(si, d) {
   const grow = t === "a";
   const willPop = !grow;
   const hitSnake = occupiedSnake(nx, ny, snake, willPop);
-  if (hitSnake >= 0) { die(hitSnake === si ? "咬到自己了！" : "撞到伙伴了！"); return; }
+  if (hitSnake >= 0) {
+    // 不再秒死：撞到蛇身挡路并扣心
+    hurt(hitSnake === si ? "咬到自己了！" : "撞到伙伴了！", nx, ny, HEARTS_BITE);
+    return;
+  }
   const pre = enterTile({ x: nx, y: ny }, snake);
   if (pre) return;
   snake.prev = snake.cells.map(copyCell);
