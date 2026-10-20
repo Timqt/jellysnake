@@ -46,7 +46,12 @@ class MainActivity : ComponentActivity() {
 
         onBackPressedDispatcher.addCallback(object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
-                webView.evaluateJavascript("(window.onBackKey && window.onBackKey()) || ''", null)
+                webView.evaluateJavascript("(window.onBackKey && window.onBackKey()) || ''") { result ->
+                    // 游戏内返回 handled；主页/未加载时退到系统桌面
+                    if (result == null || result == "null" || result == "\"\"") {
+                        finish()
+                    }
+                }
             }
         })
     }

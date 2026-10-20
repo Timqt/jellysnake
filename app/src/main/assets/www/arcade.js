@@ -22,14 +22,21 @@
 
   var BEST_KEY = "jelly_arcade_v1";
   var best = {};
-  try { best = JSON.parse(localStorage.getItem(BEST_KEY) || "{}") || {}; } catch (e) { best = {}; }
+  try {
+    var storedBest = JSON.parse(localStorage.getItem(BEST_KEY) || "{}");
+    best = storedBest && typeof storedBest === "object" && !Array.isArray(storedBest) ? storedBest : {};
+  } catch (e) { best = {}; }
   function saveBest() {
     try { localStorage.setItem(BEST_KEY, JSON.stringify(best)); } catch (e) {}
   }
-  function getBest(m, i) { return best[m + "-" + i] || 0; }
+  function getBest(m, i) {
+    var v = best[m + "-" + i];
+    return typeof v === "number" && isFinite(v) && v > 0 ? v : 0;
+  }
   function setBest(m, i, v) {
     var k = m + "-" + i;
-    if (v > (best[k] || 0)) { best[k] = v; saveBest(); }
+    v = Math.max(0, Math.floor(Number(v) || 0));
+    if (v > getBest(m, i)) { best[k] = v; saveBest(); }
   }
 
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
@@ -424,6 +431,7 @@
 
   function flightHit(o) {
     var f = flight;
+    if (f.finishAt >= 0) return;   // 冲线后的庆祝飞行不再判定伤害
     f.hearts--;
     f.inv = f.t + 1.4;
     f.shake = 13;
@@ -438,12 +446,16 @@
     var f = flight;
     if (!f) return;
     f.t += dt;
+    // 冲线后进入 1 秒庆祝飞行：冻结距离，不再刷怪/判定碰撞/吃星
+    var racing = f.finishAt < 0;
     var prog = clamp(f.dist / f.L.target, 0, 1);
     f.speed = f.L.speed * (1 + .3 * prog);
-    f.dist += f.speed * dt;
+    if (racing) f.dist += f.speed * dt;
 
-    if (held.up && f.t - f.lastLaneAt > .19) moveFlight(-1);
-    if (held.down && f.t - f.lastLaneAt > .19) moveFlight(1);
+    if (racing) {
+      if (held.up && f.targetLane > 0 && f.t - f.lastLaneAt > .19) moveFlight(-1);
+      if (held.down && f.targetLane < FLIGHT_LANES - 1 && f.t - f.lastLaneAt > .19) moveFlight(1);
+    }
 
     var diff = f.targetLane - f.lane;
     if (Math.abs(diff) > .001) {
@@ -458,7 +470,7 @@
     while (f.hist.length > 240) f.hist.shift();
 
     f.waveAt -= dt;
-    if (f.waveAt <= 0) {
+    if (racing && f.waveAt <= 0) {
       spawnFlightWave(f);
       f.waveAt = f.L.gap * rand(.9, 1.15);
     }
@@ -470,7 +482,7 @@
         ? Math.sin(f.t * 3.2 + o.phase) * o.bob
         : Math.sin(f.t * 2 + o.phase) * 3);
       if (o.x < -110) { f.obs.splice(i, 1); continue; }
-      if (f.t >= f.inv && hitCircle(F_HEAD_X, headY, F_HEAD_R, o.x, o.y, o.r * .82)) {
+      if (racing && f.t >= f.inv && hitCircle(F_HEAD_X, headY, F_HEAD_R, o.x, o.y, o.r * .82)) {
         flightHit(o);
         if (!active || resultShown) return;
       }
@@ -481,7 +493,7 @@
       s.x -= f.speed * dt;
       s.y = laneY(s.lane) + Math.sin(f.t * 2.5 + s.phase) * 10;
       if (s.x < -60) { f.stars.splice(j, 1); continue; }
-      if (hitCircle(F_HEAD_X, headY, F_HEAD_R + 8, s.x, s.y, 16)) {
+      if (racing && hitCircle(F_HEAD_X, headY, F_HEAD_R + 8, s.x, s.y, 16)) {
         f.stars.splice(j, 1);
         f.starCount++;
         f.score += 10;
@@ -830,6 +842,7 @@
 
   function landingHit(h) {
     var l = landing;
+    if (l.finished) return;   // 已落进花园门，庆祝阶段不再判定伤害
     l.hearts--;
     l.inv = l.t + 1.5;
     l.shake = 14;
@@ -890,7 +903,7 @@
       hz.cy = hz.y + (hz.ampY ? Math.sin(l.t * 1.5 + hz.phase) * hz.ampY : 0);
     }
 
-    if (l.t >= l.inv) {
+    if (!l.finished && l.t >= l.inv) {
       for (var h2 = 0; h2 < l.hazards.length; h2++) {
         var hz2 = l.hazards[h2];
         if (hitCircle(l.x, l.y, 24, hz2.cx, hz2.cy, hz2.r * .78)) {
@@ -903,7 +916,7 @@
 
     for (var s = l.stars.length - 1; s >= 0; s--) {
       var st = l.stars[s];
-      if (hitCircle(l.x, l.y, 28, st.x, st.y, 24)) {
+      if (!l.finished && hitCircle(l.x, l.y, 28, st.x, st.y, 24)) {
         l.stars.splice(s, 1);
         l.starCount++;
         l.score += 10;
@@ -1305,28 +1318,36 @@
     t._tm = setTimeout(function () { t.classList.remove("show"); }, 1800);
   }
 
+  var hudEls = {};
+  function hudEl(id) { return hudEls[id] || (hudEls[id] = document.getElementById(id)); }
+  function setHudText(id, text) {
+    var el = hudEl(id);
+    if (el && el._jellyText !== text) { el._jellyText = text; el.textContent = text; }
+  }
+
   function renderArcHearts(n) {
-    var box = document.getElementById("arcHearts");
-    if (box) box.title = "生命 " + n + "/100";
-    var num = document.getElementById("arcHeartNum");
-    if (num) num.textContent = n;
+    var box = hudEl("arcHearts");
+    if (box && box._jellyHp !== n) { box._jellyHp = n; box.title = "生命 " + n + "/100"; }
+    setHudText("arcHeartNum", n);
   }
 
   function renderHud(m, hearts, score, statText, progress, progText) {
     var level = m === "flight" ? FLIGHT_LEVELS[idx] : LANDING_LEVELS[idx];
-    var lv = document.getElementById("arcLevelText") || document.getElementById("arcLevel");
-    if (lv) lv.textContent = (m === "flight" ? "飞行 · " : "降落 · ") + level.name;
-    var lvi = document.getElementById("arcLevelIco");
-    if (lvi) lvi.src = "assets/svg/ui/mode-" + (m === "flight" ? "flight" : "landing") + ".svg";
+    var lv = hudEl("arcLevelText") || hudEl("arcLevel");
+    if (lv && lv._jellyText !== ((m === "flight" ? "飞行 · " : "降落 · ") + level.name)) {
+      lv.textContent = (m === "flight" ? "飞行 · " : "降落 · ") + level.name;
+      lv._jellyText = lv.textContent;
+    }
+    var lvi = hudEl("arcLevelIco");
+    var src = "assets/svg/ui/mode-" + (m === "flight" ? "flight" : "landing") + ".svg";
+    if (lvi && lvi._jellySrc !== src) { lvi._jellySrc = src; lvi.src = src; }
     renderArcHearts(hearts);
-    var st = document.getElementById("arcStat");
-    if (st) st.textContent = statText;
-    var sc = document.getElementById("arcScore");
-    if (sc) sc.textContent = score;
-    var fill = document.getElementById("arcProgFill");
-    if (fill) fill.style.width = (clamp(progress, 0, 1) * 100).toFixed(1) + "%";
-    var pt = document.getElementById("arcProgText");
-    if (pt) pt.textContent = progText;
+    setHudText("arcStat", statText);
+    setHudText("arcScore", score);
+    var fill = hudEl("arcProgFill");
+    var width = (clamp(progress, 0, 1) * 100).toFixed(1) + "%";
+    if (fill && fill._jellyWidth !== width) { fill._jellyWidth = width; fill.style.width = width; }
+    setHudText("arcProgText", progText);
   }
 
   function showControls(m) {
@@ -1584,8 +1605,9 @@
         var b = document.createElement("button");
         b.className = "arc-lvl" + (homeMode === "landing" ? " landing" : "");
         var bScore = getBest(homeMode, i2);
-        b.innerHTML = "<b>" + (i2 + 1) + "</b><span>" + levels[i2].name + "</span>" +
-          "<i>" + (bScore ? "最佳 " + bScore : "未挑战") + "</i>";
+        b.innerHTML = "<b>" + (i2 + 1) + "</b><span>" + levels[i2].name + "</span><i></i>";
+        var bestLabel = b.querySelector("i");
+        if (bestLabel) bestLabel.textContent = bScore ? "最佳 " + bScore : "未挑战";
         b.addEventListener("click", function () {
           start(homeMode, i2);
         });

@@ -52,6 +52,16 @@ jellysnake/
 
 另含暂停（HUD 暂停键 / P / Esc）、5 秒炸弹倒计时（棋盘环形读秒 + HUD 进度条 + 加速闪烁）与「玩法」面板。
 
+## v1.1.4 修复
+
+- 飞行/降落冲线后的 1 秒庆祝阶段不再判定伤害，避免“已经到终点却被判失败”
+- 未吃光苹果/未拿钥匙时踩出口改为挡住并提示，不再直接判负
+- 自定义关卡与街机最佳分增加校验，损坏存档不再导致“我的关卡”崩溃
+- 导出关卡 JSON 支持选中与“复制”按钮
+- 返回键在主页可退出；编辑器补旧 WebView 触摸/鼠标回退
+- 高清屏按 DPR 放大画布；中等高度窗口方向键自动压成单排
+- 移除未使用的 Compose 依赖，APK 体积显著减小
+
 ## 构建 / 运行
 
 ```bash
@@ -66,7 +76,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell am start -n com.timq.jellysnake/.MainActivity
 ```
 
-- 包名：`com.timq.jellysnake`，版本 `1.1.3`（versionCode 6）
+- 包名：`com.timq.jellysnake`，版本 `1.1.4`（versionCode 7）
 - 发布签名：`keystore/jellysnake-release.jks`，别名 `jellysnake`；口令在 `keystore.properties`，两者都不要删除或提交到公开仓库，否则后续无法覆盖升级
 - AGP 8.7.3 / Gradle 8.14.3 wrapper / JDK 17（kotlinOptions.jvmTarget=17 已对齐）
 - 兼容旧版 WebView：页面不使用 CSS `inset` 简写、flex `gap`、`display:grid`、`??`、对象展开等新特性（部分平板系统 WebView 较旧，曾导致主页只露出底部 logo 的白屏）

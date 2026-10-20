@@ -88,7 +88,7 @@
   #edOps { display: flex; flex-wrap: wrap; justify-content: center; }
   #edOps > * { margin: 4px; }
   #ioModal { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(70, 50, 30, .42); }
-  #ioModal textarea { width: 540px; height: 160px; background: #fffdf4; color: #6b5136; border: 1px solid #d8c3a0; border-radius: 10px; font-family: monospace; font-size: 11px; padding: 8px; }
+  #ioModal textarea { width: 540px; height: 160px; background: #fffdf4; color: #6b5136; border: 1px solid #d8c3a0; border-radius: 10px; font-family: monospace; font-size: 11px; padding: 8px; user-select: text; -webkit-user-select: text; touch-action: auto; }
   .brand { display: flex; align-items: center; margin-bottom: 2px; padding: 6px 12px; border-radius: 32px; background: rgba(255, 250, 240, .58); box-shadow: 0 8px 24px rgba(150, 110, 60, .1); }
   .brand .emblem { margin-right: 12px; }
   .brand .emblem { width: 78px; height: 78px; filter: drop-shadow(0 8px 20px rgba(120, 90, 50, .22)); }
@@ -121,6 +121,8 @@
   .hb1 { right: 9%; top: 38%; }
   .hb2 { left: 7%; top: 52%; transform: scale(.8); }
   .help-card { align-items: stretch; max-width: 590px; padding: 24px 34px; max-height: 540px; overflow-y: auto; }
+  /* 矮屏上关闭按钮可能落在首屏之外，滚动时保持可见 */
+  .help-card .row { position: sticky; bottom: -1px; background: #fffaf0; padding-top: 8px; }
   .help-card > * + * { margin-top: 11px; }
   .help-card h1 { text-align: center; font-size: 30px; margin-bottom: 2px; }
   .help-row { display: flex; align-items: center; color: #6b5136; font-size: 14px; line-height: 1.35; }
@@ -184,6 +186,16 @@
   .arc-stars { font-size: 38px; color: #ffcc4d; letter-spacing: 4px; line-height: 1; text-shadow: 0 3px 0 rgba(180, 130, 30, .18); }
   .arc-stars .off { color: #ded3c1; text-shadow: none; }
 
+  /* 中等高度窗口（平板/桌面）：两行方向键会压到棋盘底边，自动压成单行 */
+  #gameUI.compact-pads #pad1, #gameUI.compact-pads #pad2 { width: auto; bottom: 2px; flex-wrap: nowrap; }
+  #gameUI.compact-pads #pad1 > div, #gameUI.compact-pads #pad2 > div { display: none; }
+  #gameUI.compact-pads #pad1 .dbtn, #gameUI.compact-pads #pad2 .dbtn { width: 48px; height: 48px; margin: 3px; border-radius: 13px; }
+  #gameUI.compact-pads #pad1 .dbtn .ico, #gameUI.compact-pads #pad2 .dbtn .ico { width: 26px; height: 26px; }
+  #gameUI.compact-pads #pad1 .dbtn[data-dir="left"], #gameUI.compact-pads #pad2 .dbtn[data-dir="left"] { order: 1; }
+  #gameUI.compact-pads #pad1 .dbtn[data-dir="up"], #gameUI.compact-pads #pad2 .dbtn[data-dir="up"] { order: 2; }
+  #gameUI.compact-pads #pad1 .dbtn[data-dir="down"], #gameUI.compact-pads #pad2 .dbtn[data-dir="down"] { order: 3; }
+  #gameUI.compact-pads #pad1 .dbtn[data-dir="right"], #gameUI.compact-pads #pad2 .dbtn[data-dir="right"] { order: 4; }
+
   @media (max-width: 760px) {
     #hud { padding: 0 8px; }
     #hud > * + * { margin-left: 6px; }
@@ -234,6 +246,8 @@
     .arc-lvl i { font-size: 9px; margin-top: 1px; }
     .coins { font-size: 14px; }
     .coins .ico { width: 16px; height: 16px; margin-right: 5px; }
+    .help-card { padding: 14px 18px; }
+    .help-row { font-size: 12px; line-height: 1.28; }
     /* 矮屏经典模式：方向键压成底部一排，避免盖住棋盘和蛇头 */
     #pad1, #pad2 { width: auto; bottom: 2px; flex-wrap: nowrap; }
     #pad1 > div, #pad2 > div { display: none; }
@@ -432,7 +446,7 @@
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。咬到自己、180° 回头会直接失败。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会死。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺会扣 1 颗心。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺不能通过，撞上会扣 1 颗心。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-star.svg" alt=""><span><b>飞行模式</b>：小蛇自动前进，上下换道躲开乌云和小鸟，吃星星，飞进终点彩虹门。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt=""><span><b>降落模式</b>：撑着蒲公英伞下降，左右微调落点；踩中花心是完美着陆，最后落进花园门。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/dual.svg" alt=""><span>双头果会召来伙伴：玩家1 用 <b>WASD/左摇杆</b>，玩家2 用 <b>方向键/右摇杆</b>。</span></div>
@@ -447,6 +461,7 @@
       <div class="sub" id="ioTitle">导出关卡 JSON</div>
       <textarea id="ioText"></textarea>
       <div class="row">
+        <button class="btn small hidden" id="ioCopy"><img class="ico" src="assets/svg/ui/ic-check.svg" alt="">复制</button>
         <button class="btn ghost small" id="ioCancel"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">取消</button>
         <button class="btn small hidden" id="ioOk"><img class="ico" src="assets/svg/ui/ic-check.svg" alt="">导入</button>
       </div>
@@ -645,8 +660,19 @@ const LEVELS = [
 const SAVE_KEY = "jelly_v2", CUSTOM_KEY = "jelly_custom_v2";
 let save = { unlocked: 1, coins: 0, muted: false };
 try { const s = localStorage.getItem(SAVE_KEY); if (s) save = Object.assign(save, JSON.parse(s)); } catch (e) {}
+save.unlocked = Math.max(1, Math.min(LEVELS.length, Math.floor(Number(save.unlocked)) || 1));
+save.coins = Math.max(0, Math.floor(Number(save.coins)) || 0);
+save.muted = !!save.muted;
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
-function loadCustom() { try { const s = localStorage.getItem(CUSTOM_KEY); return s ? JSON.parse(s) : null; } catch (e) { return null; } }
+function loadCustom() {
+  try {
+    const s = localStorage.getItem(CUSTOM_KEY); if (!s) return null;
+    const lv = JSON.parse(s);
+    if (!lv || !Array.isArray(lv.map) || !lv.map.length || lv.map.length > ROWS) return null;
+    if (!lv.map.every(r => typeof r === "string")) return null;
+    return lv;
+  } catch (e) { return null; }
+}
 function saveCustom(lv) { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(lv)); } catch (e) {} }
 
 /* ---------- 音频 ---------- */
@@ -676,6 +702,10 @@ const sfx = {
 
 /* ---------- 状态 ---------- */
 const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+/* 高清屏放大位图，避免 1024x576 被明显拉伸；逻辑坐标仍是 W×H */
+const DPR = Math.min(window.devicePixelRatio || 1, 2);
+cv.width = W * DPR; cv.height = H * DPR;
+ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 let screen = "home";                  // home | game | editor
 let grid = null, level = null, levelIdx = -1;
 let snakes = [];                      // [{cells:[{x,y}], prev:[], dir, lastStepAt, pending}]
@@ -983,7 +1013,7 @@ function updateHUD() {
 function updateFuseHUD() {
   const el = document.getElementById("hudFuse");
   if (!el) return;
-  if (!bombFuse) { el.style.display = "none"; return; }
+  if (!bombFuse) { if (el.style.display !== "none") el.style.display = "none"; return; }
   const rem = Math.max(0, FUSE_MS - (gameNow - bombFuse.at));
   el.style.display = "";
   el.classList.toggle("hot", rem < 2000);
@@ -1152,16 +1182,17 @@ function fallStep(s) {
 }
 
 /* ---------- 步进（规格：TryMove 一步/输入，节流+缓冲） ---------- */
-function occupied(x, y, mover, willPop) {
+function occupiedSnake(x, y, mover, willPop) {
   for (let si = 0; si < snakes.length; si++) {
     const s = snakes[si], cells = s.cells, n = cells.length;
     for (let i = 0; i < n; i++) {
       if (s === mover && i === n - 1 && willPop) continue;   // 自己的尾巴即将让位
-      if (cells[i].x === x && cells[i].y === y) return true;
+      if (cells[i].x === x && cells[i].y === y) return si;
     }
   }
-  return false;
+  return -1;
 }
+function occupied(x, y, mover, willPop) { return occupiedSnake(x, y, mover, willPop) >= 0; }
 
 function enterTile(p, snake) {
   const t = grid[idx(p.x, p.y)];
@@ -1204,8 +1235,9 @@ function enterTile(p, snake) {
     return null;
   }
   if (t === "E") {
-    if (apples > 0) { die("先吃光所有苹果！"); return "dead"; }
-    if (levelHasKey && !hasKey) { die("门锁着——先找到钥匙！"); return "dead"; }
+    // 门没开时只挡路，不判负：避免玩家探索时被“正常踩门”秒杀
+    if (apples > 0) { toast("出口还没打开——先吃光所有苹果"); return "blocked"; }
+    if (levelHasKey && !hasKey) { toast("门锁着——先找到钥匙！"); return "blocked"; }
     win(); return "win";
   }
   return null;
@@ -1230,7 +1262,8 @@ function doStep(si, d) {
   const t = grid[idx(nx, ny)];
   const grow = t === "a";
   const willPop = !grow;
-  if (occupied(nx, ny, snake, willPop)) { die("咬到自己了！"); return; }
+  const hitSnake = occupiedSnake(nx, ny, snake, willPop);
+  if (hitSnake >= 0) { die(hitSnake === si ? "咬到自己了！" : "撞到伙伴了！"); return; }
   const pre = enterTile({ x: nx, y: ny }, snake);
   if (pre) return;
   snake.prev = snake.cells.map(copyCell);
@@ -1747,7 +1780,11 @@ document.getElementById("btnWinHome").addEventListener("click", () => showScreen
 document.getElementById("btnLoseRetry").addEventListener("click", restartLevel);
 document.getElementById("btnLoseHome").addEventListener("click", () => showScreen("home"));
 document.getElementById("btnMyLevel").addEventListener("click", () => {
-  const lv = loadCustom(); if (lv) startLevel(lv, -1);
+  const lv = loadCustom();
+  if (lv) { startLevel(lv, -1); return; }
+  try { localStorage.removeItem(CUSTOM_KEY); } catch (e) {}
+  document.getElementById("btnMyLevel").classList.add("hidden");
+  toast("自定义关卡存档已损坏，已清除");
 });
 
 /* ---------- 关卡编辑器（23×11） ---------- */
@@ -1811,17 +1848,21 @@ function edRender() {
   }
   apples = savedA; hasKey = savedK; levelHasKey = savedLHK; bombFuse = savedF;
 }
-edCv.addEventListener("pointerdown", e => {
+function edPaint(e) {
+  if (e && e.cancelable) e.preventDefault();
   const r = edCv.getBoundingClientRect();
+  const p = pointOf(e);
   const s = edCv.width / r.width;
-  const x = Math.floor((e.clientX - r.left) * s / ED_CELL);
-  const y = Math.floor((e.clientY - r.top) * s / ED_CELL);
+  const x = Math.floor((p.x - r.left) * s / ED_CELL);
+  const y = Math.floor((p.y - r.top) * s / ED_CELL);
   if (!inGrid(x, y)) return;
   if (edBrush === "S" || edBrush === "2")
     for (let i = 0; i < edGrid.length; i++) if (edGrid[i] === edBrush) edGrid[i] = ".";
   edGrid[idx(x, y)] = edBrush;
   edRender();
-});
+}
+/* 和经典模式共用 pointer/touch/mouse 回退，兼容旧 WebView */
+onDown(edCv, edPaint);
 document.getElementById("edClear").addEventListener("click", () => { edGrid.fill("."); edRender(); });
 document.getElementById("edBack").addEventListener("click", () => showScreen("home"));
 document.getElementById("btnEditor").addEventListener("click", () => showScreen("editor"));
@@ -1846,12 +1887,14 @@ document.getElementById("edExport").addEventListener("click", () => {
   for (let y = 0; y < ROWS; y++) map.push(edGrid.slice(y * COLS, y * COLS + COLS).join(""));
   document.getElementById("ioTitle").textContent = "导出关卡 JSON（复制给朋友）";
   document.getElementById("ioText").value = JSON.stringify({ name: "自定义关卡", reward: 5, map, gravity: edGravity });
+  document.getElementById("ioCopy").classList.remove("hidden");
   document.getElementById("ioOk").classList.add("hidden");
   document.getElementById("ioModal").classList.remove("hidden");
 });
 document.getElementById("edImport").addEventListener("click", () => {
   document.getElementById("ioTitle").textContent = "粘贴关卡 JSON 后点导入";
   document.getElementById("ioText").value = "";
+  document.getElementById("ioCopy").classList.add("hidden");
   document.getElementById("ioOk").classList.remove("hidden");
   document.getElementById("ioModal").classList.remove("hidden");
 });
@@ -1861,6 +1904,20 @@ document.getElementById("edGravityToggle").addEventListener("click", function ()
 });
 document.getElementById("ioCancel").addEventListener("click", () =>
   document.getElementById("ioModal").classList.add("hidden"));
+document.getElementById("ioCopy").addEventListener("click", () => {
+  const t = document.getElementById("ioText");
+  t.focus(); t.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  if (!ok && navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(t.value).then(
+      () => toast("已复制到剪贴板"),
+      () => toast("复制失败，请长按选择文本")
+    );
+    return;
+  }
+  toast(ok ? "已复制到剪贴板" : "复制失败，请长按选择文本");
+});
 document.getElementById("ioOk").addEventListener("click", () => {
   try {
     const lv = JSON.parse(document.getElementById("ioText").value);
@@ -1902,6 +1959,10 @@ function fit() {
   const wrap = document.getElementById("wrap");
   wrap.style.width = W * s + "px"; wrap.style.height = H * s + "px";
   cv.style.width = W * s + "px"; cv.style.height = H * s + "px";
+  // 两行方向键（约 152px）会压到棋盘底边时，自动压成单行
+  const boardBottom = (TOP + ROWS * CELL) * s;
+  const padTop = H * s - 154;
+  document.getElementById("gameUI").classList.toggle("compact-pads", padTop < boardBottom + 4);
 }
 function fitEditor() {
   const st = document.getElementById("stage");
