@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="樱桃转弯·下+右">
+<defs>
+  <linearGradient id="snk-cherry-corner-br-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#FFEDF4"/>
+    <stop offset=".36" stop-color="#FFC1D9"/>
+    <stop offset=".74" stop-color="#F27BA5"/>
+    <stop offset="1" stop-color="#D14E80"/>
+  </linearGradient>
+  <linearGradient id="snk-cherry-corner-br-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-cherry-corner-br-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M32 76 V32 H76" fill="none" stroke="#5C1030" stroke-width="54" stroke-linejoin="round"/>
+<path d="M32 76 V32 H76" fill="none" stroke="#F27BA5" stroke-width="49.5" stroke-linejoin="round"/>
+<g transform="rotate(270 32 32)">
+  <path d="M-6 22 H20 Q27 22 27 30 V52" fill="none" stroke="url(#snk-cherry-corner-br-gloss)" stroke-width="5.5" stroke-linecap="round" opacity=".5"/>
+  <ellipse cx="15" cy="18" rx="3.2" ry="1.8" fill="#ffffff" opacity=".4"/>
+  <ellipse cx="45" cy="45" rx="3.8" ry="2" fill="#ffffff" opacity=".22"/>
+</g>
+</svg>

@@ -2,9 +2,9 @@
 
 为现有《果冻蛇》（`jellysnake`）重绘的一套原创素材。全部素材为 SVG，透明底、可按项目需要改色，不含逆向目录中的原作贴图。
 
-- 素材总数：**79 个 SVG**
+- 素材总数：**135 个 SVG**
 - 基础网格：**64 × 64**（界面图标为 24 × 24）
-- 蛇身配色：薄荷 `mint` / 紫罗兰 `violet`
+- 蛇身配色：薄荷 `mint` / 樱桃 `cherry` / 向日葵 `sunflower` / 海盐 `ocean` / 落日 `sunset` / 紫罗兰 `violet`
 - 浏览入口：`index.html`
 
 ## 目录
@@ -12,7 +12,7 @@
 ```
 assets/
 ├─ svg/
-│  ├─ snake/      28 个：两套配色的头、身、转弯、尾巴
+│  ├─ snake/      84 个：六套配色的头、身、转弯、尾巴
 │  ├─ items/      11 个：苹果、钥匙、门、尖刺、炸弹、双人标记、出口光效
 │  ├─ terrain/     7 个：地板、墙块、角饰、气泡
 │  ├─ ui/         23 个：HUD 与操作图标
@@ -81,10 +81,10 @@ ctx.drawImage(img, x * CELL, y * CELL, CELL, CELL);
 
 ## 重新生成
 
-素材由 `tools/build-assets.mjs` 生成。修改色板或部件后运行：
+皮肤由 `tools/gen-skins.mjs` 生成（以薄荷部件为模板替换五色调色板）。新增色板后运行：
 
 ```bash
-node tools/build-assets.mjs
+node tools/gen-skins.mjs
 ```
 
 会同步更新 SVG、`snake-assets.svg`、`asset-manifest.json`、`manifest.js` 与 `snake-assets.js`。

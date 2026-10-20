@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="向日葵蛇头·下">
+<defs>
+  <linearGradient id="snk-sunflower-head-down-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#FFF8D9"/>
+    <stop offset=".36" stop-color="#FFE68A"/>
+    <stop offset=".74" stop-color="#FFC94F"/>
+    <stop offset="1" stop-color="#EFA32B"/>
+  </linearGradient>
+  <linearGradient id="snk-sunflower-head-down-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-sunflower-head-down-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<path d="M 57 -12 L 57 34 C 57 52 46 62 32 62 C 18 62 7 52 7 34 L 7 -12 Z" fill="#FFC94F" stroke="#6B440A" stroke-width="2.6"/>
+<g transform="rotate(90 32 32)">
+  <path d="M0 18 C16 11 36 12 47 19" fill="none" stroke="url(#snk-sunflower-head-down-gloss)" stroke-width="8" stroke-linecap="round"/>
+  <ellipse cx="18" cy="22" rx="3.1" ry="1.8" fill="#ffffff" opacity=".42"/>
+  <ellipse cx="22" cy="47" rx="4" ry="2" fill="#ffffff" opacity=".14"/>
+  <ellipse cx="30" cy="17" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".28"/>
+  <ellipse cx="30" cy="47" rx="6.4" ry="3.2" fill="#FF8F7E" opacity=".32"/>
+  <circle cx="40" cy="22" r="6.5" fill="#F8FFFB"/>
+  <circle cx="40" cy="42" r="6.5" fill="#F8FFFB"/>
+  <circle cx="42.4" cy="22" r="3" fill="#092A1C"/>
+  <circle cx="42.4" cy="42" r="3" fill="#092A1C"/>
+  <circle cx="43.4" cy="20.8" r="1.15" fill="#ffffff"/>
+  <circle cx="43.4" cy="40.8" r="1.15" fill="#ffffff"/>
+  <path d="M57 32 H62 M62 32 L59.5 29 M62 32 L59.5 35" fill="none" stroke="#FF6F61" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg>

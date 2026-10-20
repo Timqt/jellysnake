@@ -42,6 +42,23 @@
   function clamp(v, a, b) { return v < a ? a : v > b ? b : v; }
   function lerp(a, b, t) { return a + (b - a) * t; }
   function rand(a, b) { return a + Math.random() * (b - a); }
+
+  /* ---------- 皮肤：读取主页面选好的配色 ---------- */
+  function skin() {
+    var fallback = { hi: "#D8FFEC", light: "#8CF6C5", mid: "#45DE9B", deep: "#16A96B", edge: "#074532" };
+    try {
+      var reg = window.JELLY_SNAKE_SKINS;
+      if (reg && reg.byId && reg.byId[save.skin]) return reg.byId[save.skin];
+      if (reg && reg.get) return reg.get("mint");
+    } catch (e) {}
+    return fallback;
+  }
+  function rgba(hex, a) {
+    try {
+      if (window.JELLY_SNAKE_SKINS && window.JELLY_SNAKE_SKINS.rgba) return window.JELLY_SNAKE_SKINS.rgba(hex, a);
+    } catch (e) {}
+    return "rgba(20,110,70," + a + ")";
+  }
   function rr(g, x, y, w, h, r) {
     r = Math.min(r, Math.abs(w) / 2, Math.abs(h) / 2);
     g.beginPath();
@@ -181,18 +198,19 @@
     starPath(g, x, y, r, rot);
     g.stroke();
   }
-  function drawSnakeHead(g, x, y, s, angle, faceRight) {
+  function drawSnakeHead(g, x, y, s, angle, faceRight, skIn) {
+    var sk = skIn || skin();
     g.save();
     g.translate(x, y); g.rotate(angle || 0); g.scale(s || 1, s || 1);
-    g.fillStyle = "rgba(30,90,55,.16)";
+    g.fillStyle = rgba(sk.edge, .16);
     rr(g, -21, -15, 42, 32, 15); g.fill();
     var grad = g.createLinearGradient(0, -18, 0, 18);
-    grad.addColorStop(0, "#a9f7cb");
-    grad.addColorStop(.55, "#63d99a");
-    grad.addColorStop(1, "#2fb87a");
+    grad.addColorStop(0, sk.light);
+    grad.addColorStop(.55, sk.mid);
+    grad.addColorStop(1, sk.deep);
     g.fillStyle = grad;
     rr(g, -23, -18, 46, 36, 16); g.fill();
-    g.strokeStyle = "rgba(20,110,70,.35)"; g.lineWidth = 2; g.stroke();
+    g.strokeStyle = rgba(sk.edge, .35); g.lineWidth = 2; g.stroke();
     g.fillStyle = "rgba(255,255,255,.32)";
     rr(g, -18, -13, 30, 9, 4.5); g.fill();
     var ex1 = faceRight ? 4 : -8, ex2 = faceRight ? 16 : 7;
@@ -638,6 +656,7 @@
 
   function drawFlightSnake(f, t) {
     var g = ctx;
+    var sk = skin();
     var headY = laneY(f.lane) + Math.sin(t * 4) * 1.4;
     if (f.bump > 0) headY += Math.sin((1 - f.bump / .18) * Math.PI) * f.bumpDir * -5;
     var prevY = sampleFlightHist(f.t - .13);
@@ -649,11 +668,11 @@
       g.fillStyle = "rgba(40,100,60,.12)";
       g.beginPath(); g.arc(bx + 2, by + 3, r, 0, TAU); g.fill();
       var grad = g.createLinearGradient(bx, by - r, bx, by + r);
-      grad.addColorStop(0, i % 2 ? "#9af2c3" : "#8feeaf");
-      grad.addColorStop(1, "#3fbd83");
+      grad.addColorStop(0, i % 2 ? sk.light : sk.hi);
+      grad.addColorStop(1, sk.mid);
       g.fillStyle = grad;
       g.beginPath(); g.arc(bx, by, r, 0, TAU); g.fill();
-      g.strokeStyle = "rgba(22,110,70,.18)"; g.lineWidth = 1.5; g.stroke();
+      g.strokeStyle = rgba(sk.edge, .18); g.lineWidth = 1.5; g.stroke();
       g.fillStyle = "rgba(255,255,255,.35)";
       g.beginPath(); g.arc(bx - r * .3, by - r * .35, r * .32, 0, TAU); g.fill();
     }
@@ -662,7 +681,7 @@
     g.save();
     g.translate(tailX, tailY);
     g.rotate(-.4 + Math.sin(t * 5) * .15);
-    g.fillStyle = "#5fdca0";
+    g.fillStyle = sk.mid;
     g.beginPath(); g.ellipse(-10, 0, 13, 6, 0, 0, TAU); g.fill();
     g.fillStyle = "rgba(255,255,255,.4)";
     g.beginPath(); g.ellipse(-12, -1, 7, 2.5, 0, 0, TAU); g.fill();
@@ -672,7 +691,7 @@
     if (f.t < f.inv && Math.floor(f.t * 12) % 2 === 0) alpha = .45;
     g.save();
     g.globalAlpha = alpha;
-    drawSnakeHead(g, F_HEAD_X, headY, 1.06, tilt, true);
+    drawSnakeHead(g, F_HEAD_X, headY, 1.06, tilt, true, sk);
     g.restore();
   }
 
@@ -1179,6 +1198,7 @@
 
   function drawLandingSnake(l, t) {
     var g = ctx;
+    var sk = skin();
     var sx = l.x, sy = l.y - l.cam;
     var tilt = clamp(l.vx / 700, -.32, .32) + Math.sin(t * 1.6) * .035;
     var sway = Math.sin(t * 2.2) * 5;
@@ -1240,16 +1260,16 @@
       var bx = sx - 14 - b * 9 + Math.sin(t * 3 - b * .7) * 3;
       var by = sy + 4 + b * 3 + Math.sin(t * 2.4 - b * .5) * 4;
       var r = Math.max(3, 9 - b * .9);
-      g.fillStyle = b % 2 ? "#8febba" : "#6fdfa7";
+      g.fillStyle = b % 2 ? sk.light : sk.mid;
       g.beginPath(); g.arc(bx, by, r, 0, TAU); g.fill();
-      g.strokeStyle = "rgba(22,110,70,.15)"; g.lineWidth = 1; g.stroke();
+      g.strokeStyle = rgba(sk.edge, .15); g.lineWidth = 1; g.stroke();
     }
 
     var alpha = 1;
     if (l.t < l.inv && Math.floor(l.t * 12) % 2 === 0) alpha = .45;
     g.save();
     g.globalAlpha = alpha;
-    drawSnakeHead(g, sx, sy, 1.12, tilt, false);
+    drawSnakeHead(g, sx, sy, 1.12, tilt, false, sk);
     g.restore();
 
     if (landed) drawSparkStar(g, sx + 36, sy - 10, 7, t * 3, "#fff3b0");

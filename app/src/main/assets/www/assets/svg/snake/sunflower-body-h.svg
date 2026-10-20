@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="向日葵蛇身·横向">
+<defs>
+  <linearGradient id="snk-sunflower-body-h-body" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="59">
+    <stop offset="0" stop-color="#FFF8D9"/>
+    <stop offset=".36" stop-color="#FFE68A"/>
+    <stop offset=".74" stop-color="#FFC94F"/>
+    <stop offset="1" stop-color="#EFA32B"/>
+  </linearGradient>
+  <linearGradient id="snk-sunflower-body-h-gloss" gradientUnits="userSpaceOnUse" x1="0" y1="8" x2="0" y2="30">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="snk-sunflower-body-h-gloss-v" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="30" y2="0">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".62"/>
+    <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+<rect x="-12" y="5" width="88" height="54" fill="#6B440A"/>
+<rect x="-12" y="7" width="88" height="50" fill="#FFC94F"/>
+<rect x="-12" y="12" width="88" height="9" fill="url(#snk-sunflower-body-h-gloss)" opacity=".62"/>
+<ellipse cx="16" cy="19" rx="3.4" ry="1.9" fill="#ffffff" opacity=".45"/>
+<ellipse cx="45" cy="18" rx="2.1" ry="1.2" fill="#ffffff" opacity=".32"/>
+<ellipse cx="30" cy="50" rx="10" ry="2.4" fill="#ffffff" opacity=".08"/>
+</svg>

@@ -27,7 +27,7 @@
 ## 与原版的差异（声明）
 
 - 美术/音效/关卡布局为原创设计（原作关卡布局属于其创作表达，不复刻）
-- 未实现原版的冒险模式（英雄系统）、皮肤/体力/签到等运营层、联机（应需求移除）
+- 未实现原版的冒险模式（英雄系统）、体力/签到等运营层、联机（应需求移除）；皮肤为本作自研系统
 
 ## 工程
 
@@ -35,7 +35,8 @@
 jellysnake/
 ├─ app/src/main/assets/www/index.html   # 游戏本体（经典模式 + 首页模式切换）
 ├─ app/src/main/assets/www/arcade.js    # 新玩法：飞行模式 / 降落模式（独立引擎）
-├─ app/src/main/assets/www/assets/      # 果冻蛇视觉素材包（83 个 SVG + 加载器/清单，含 3 枚模式徽章）
+├─ app/src/main/assets/www/assets/      # 视觉素材包（SVG + 加载器/清单/皮肤注册表，6 套蛇皮肤）
+├─ tools/gen-skins.mjs                  # 皮肤生成器：替换调色板批量产出新皮肤 SVG
 ├─ app/src/main/java/.../MainActivity.kt # WebView 全屏壳（沉浸式横屏，返回键接游戏）
 └─ app/src/main/AndroidManifest.xml
 ```
@@ -51,6 +52,14 @@ jellysnake/
 - 素材包 `www/assets/svg/` 完整保留；蛇身、苹果、钥匙、尖刺、炸弹、双头果、UI 图标、特效和品牌继续使用，旧的深色地板/墙/门/气泡/角饰由花园场景取代
 
 另含暂停（HUD 暂停键 / P / Esc）、5 秒炸弹倒计时（棋盘环形读秒 + HUD 进度条 + 加速闪烁）与「玩法」面板。
+
+## v1.1.7 新增
+
+- 皮肤系统：薄荷 / 樱桃 / 向日葵 / 海盐 / 落日 / 紫罗兰 共 6 套配色，主页新增「皮肤」界面（真实蛇身预览、点击换装）
+- 皮肤选择持久化保存（存档 `jelly_v2` 的 `skin` 字段，损坏时回退薄荷）
+- 玩家 1 使用所选皮肤；双人模式伙伴自动用另一套配色
+- 飞行 / 降落模式的小蛇同步使用所选皮肤配色
+- 新增 `tools/gen-skins.mjs`：以薄荷部件为模板替换五色调色板，批量生成新皮肤 SVG 并注册到素材加载器
 
 ## v1.1.6 修复
 
@@ -88,7 +97,7 @@ adb install -r app/build/outputs/apk/release/app-release.apk
 adb shell am start -n com.timq.jellysnake/.MainActivity
 ```
 
-- 包名：`com.timq.jellysnake`，版本 `1.1.6`（versionCode 9）
+- 包名：`com.timq.jellysnake`，版本 `1.1.7`（versionCode 10）
 - 发布签名：`keystore/jellysnake-release.jks`，别名 `jellysnake`；口令在 `keystore.properties`，两者都不要删除或提交到公开仓库，否则后续无法覆盖升级
 - AGP 8.7.3 / Gradle 8.14.3 wrapper / JDK 17（kotlinOptions.jvmTarget=17 已对齐）
 - 兼容旧版 WebView：页面不使用 CSS `inset` 简写、flex `gap`、`display:grid`、`??`、对象展开等新特性（部分平板系统 WebView 较旧，曾导致主页只露出底部 logo 的白屏）

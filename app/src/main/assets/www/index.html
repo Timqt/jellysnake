@@ -186,6 +186,15 @@
   .arc-stars { font-size: 38px; color: #ffcc4d; letter-spacing: 4px; line-height: 1; text-shadow: 0 3px 0 rgba(180, 130, 30, .18); }
   .arc-stars .off { color: #ded3c1; text-shadow: none; }
 
+  /* ---------- 皮肤选择 ---------- */
+  #skinGrid { display: flex; flex-wrap: wrap; justify-content: center; width: 468px; }
+  .skin-opt { width: 142px; margin: 5px; border: 2px solid transparent; border-radius: 16px; background: #fffdf4; box-shadow: 0 4px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; cursor: pointer; font-family: inherit; padding: 8px 6px 6px; display: flex; flex-direction: column; align-items: center; }
+  .skin-opt:active { transform: translateY(2px); }
+  .skin-opt.sel { border-color: #5f8f52; background: #eef7df; }
+  .skin-opt canvas { width: 126px; height: 40px; border-radius: 8px; }
+  .skin-opt span { font-size: 13px; font-weight: bold; color: #6b5136; margin-top: 4px; }
+  .skin-opt i { font-style: normal; font-size: 10px; color: #a08868; }
+
   /* 中等高度窗口（平板/桌面）：两行方向键会压到棋盘底边，自动压成单行 */
   #gameUI.compact-pads #pad1, #gameUI.compact-pads #pad2 { width: auto; bottom: 2px; flex-wrap: nowrap; }
   #gameUI.compact-pads #pad1 > div, #gameUI.compact-pads #pad2 > div { display: none; }
@@ -244,6 +253,9 @@
     .arc-lvl b { font-size: 17px; }
     .arc-lvl span { font-size: 11px; margin-top: 2px; }
     .arc-lvl i { font-size: 9px; margin-top: 1px; }
+    #skinGrid { width: 100%; max-width: 400px; }
+    .skin-opt { width: 120px; }
+    .skin-opt canvas { width: 106px; height: 34px; }
     .coins { font-size: 14px; }
     .coins .ico { width: 16px; height: 16px; margin-right: 5px; }
     .help-card { padding: 14px 18px; }
@@ -377,6 +389,7 @@
       <button class="btn" id="btnPlay"><img class="ico" id="btnPlayIco" src="assets/svg/ui/mode-classic.svg" alt=""><span id="btnPlayText">开始游戏</span><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="" style="opacity:.85"></button>
       <button class="btn ghost" id="btnEditor"><img class="ico" src="assets/svg/ui/ic-grid.svg" alt="">关卡编辑器</button>
       <button class="btn ghost hidden" id="btnMyLevel"><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="">我的关卡</button>
+      <button class="btn ghost" id="btnSkin"><img class="ico" src="assets/svg/ui/ic-palette.svg" alt="">皮肤</button>
       <button class="btn ghost" id="btnHelp"><img class="ico" src="assets/svg/ui/ic-info.svg" alt="">玩法</button>
     </div>
     <div class="lvlgrid" id="lvlGrid"></div>
@@ -399,6 +412,17 @@
       <button class="btn small ghost" id="edBack"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">返回</button>
     </div>
     <div class="sub">「起」= 玩家1 · 「伴」= 玩家2（双头关）</div>
+    </div>
+  </div>
+
+  <div id="skinScreen" class="screen hidden">
+    <div class="overlay-card">
+      <h1 style="font-size:30px"><img class="ico" src="assets/svg/ui/ic-palette.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 皮肤</h1>
+      <div class="sub">给玩家 1 挑一套小蛇；双人模式伙伴自动用另一套配色</div>
+      <div id="skinGrid"></div>
+      <div class="row">
+        <button class="btn ghost" id="btnSkinBack"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">返回</button>
+      </div>
     </div>
   </div>
 
@@ -470,6 +494,7 @@
 </div></div>
 
 <script src="assets/snake-assets.js"></script>
+<script src="assets/skins.js"></script>
 <script>
 "use strict";
 /* ============ 果冻蛇 v2 · 步进制网格解谜（规格对齐原版经典模式） ============
@@ -661,11 +686,12 @@ const LEVELS = [
 
 /* ---------- 存档 ---------- */
 const SAVE_KEY = "jelly_v2", CUSTOM_KEY = "jelly_custom_v2";
-let save = { unlocked: 1, coins: 0, muted: false };
+let save = { unlocked: 1, coins: 0, muted: false, skin: "mint" };
 try { const s = localStorage.getItem(SAVE_KEY); if (s) save = Object.assign(save, JSON.parse(s)); } catch (e) {}
 save.unlocked = Math.max(1, Math.min(LEVELS.length, Math.floor(Number(save.unlocked)) || 1));
 save.coins = Math.max(0, Math.floor(Number(save.coins)) || 0);
 save.muted = !!save.muted;
+save.skin = (window.JELLY_SNAKE_SKINS && JELLY_SNAKE_SKINS.byId[save.skin]) ? save.skin : "mint";
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 function loadCustom() {
   try {
@@ -1000,6 +1026,7 @@ function showScreen(name) {
   document.getElementById("homeScreen").classList.toggle("hidden", name !== "home");
   document.getElementById("gameUI").classList.toggle("hidden", name !== "game");
   document.getElementById("editorUI").classList.toggle("hidden", name !== "editor");
+  document.getElementById("skinScreen").classList.toggle("hidden", name !== "skin");
   document.getElementById("winScreen").classList.add("hidden");
   document.getElementById("loseScreen").classList.add("hidden");
   document.getElementById("pauseScreen").classList.add("hidden");
@@ -1007,6 +1034,7 @@ function showScreen(name) {
   document.getElementById("ioModal").classList.add("hidden");
   if (name === "home") buildHome();
   if (name === "editor") { edRender(); fitEditor(); }
+  if (name === "skin") buildSkinScreen();
 }
 
 function updateHUD() {
@@ -1466,10 +1494,21 @@ const SNAKE_COLORS = [
   { a: "#8df5bd", b: "#2fc47e", ba: "#5fe8a5", bb: "#22a867" },
   { a: "#d9b3ff", b: "#8a4fd6", ba: "#c99bf5", bb: "#7a3fc4" },
 ];
-function drawHead(g, px, py, d, ci) {
+function snakePal(si) {
+  if (!window.JELLY_SNAKE_SKINS) return si === 0 ? "mint" : "violet";
+  const id = JELLY_SNAKE_SKINS.get(save.skin).id;
+  return si === 0 ? id : JELLY_SNAKE_SKINS.partnerOf(id);
+}
+function snakeFallback(palId) {
+  const sk = window.JELLY_SNAKE_SKINS ? JELLY_SNAKE_SKINS.get(palId) : null;
+  if (!sk) return SNAKE_COLORS[0];
+  return { a: sk.light, b: sk.mid, ba: sk.light, bb: sk.deep };
+}
+function drawHead(g, px, py, d, palId) {
+  const fb = snakeFallback(palId);
   const sz = CELL - 8, off = (CELL - sz) / 2;
   const grad = g.createLinearGradient(px, py, px, py + CELL);
-  grad.addColorStop(0, SNAKE_COLORS[ci].a); grad.addColorStop(1, SNAKE_COLORS[ci].b);
+  grad.addColorStop(0, fb.a); grad.addColorStop(1, fb.b);
   g.fillStyle = grad;
   rr(g, px + off, py + off, sz, sz, 12); g.fill();
   const ex = px + CELL / 2, ey = py + CELL / 2;
@@ -1522,7 +1561,7 @@ function drawGardenLife(g, now) {
   drawButterfly(g, 545 + Math.sin(t * .5 + 1.4) * 22, H - 34 + Math.cos(t * .9) * 6, t, .68, "#ffe4ef");
 }
 function drawSnake(g, s, si, now) {
-  const pal = si === 0 ? "mint" : "violet";
+  const pal = snakePal(si);
   const t = Math.min(1, Math.max(0, (now - s.animAt) / (s.animDur || STEP_MS)));
   const cells = s.cells, prev = s.prev;
   const pos = i => {
@@ -1534,8 +1573,9 @@ function drawSnake(g, s, si, now) {
     const p = pos(i);
     if (!blit(g, segName(pal, cells, i), OX + p.x, TOP + p.y, CELL, CELL)) {
       const sz = CELL - 8 - i * .6, off = (CELL - sz) / 2;
+      const fb = snakeFallback(pal);
       const grad = g.createLinearGradient(OX + p.x, TOP + p.y, OX + p.x, TOP + p.y + CELL);
-      grad.addColorStop(0, SNAKE_COLORS[si].ba); grad.addColorStop(1, SNAKE_COLORS[si].bb);
+      grad.addColorStop(0, fb.ba); grad.addColorStop(1, fb.bb);
       g.fillStyle = grad;
       rr(g, OX + p.x + off, TOP + p.y + off, sz, sz, 12); g.fill();
     }
@@ -1543,7 +1583,7 @@ function drawSnake(g, s, si, now) {
   const hp = pos(0);
   const headName = pal + "-head-" + dirName(s.dir);
   if (!blit(g, headName, OX + hp.x, TOP + hp.y, CELL, CELL)) {
-    drawHead(g, OX + hp.x, TOP + hp.y, s.dir, si);
+    drawHead(g, OX + hp.x, TOP + hp.y, s.dir, pal);
   }
 }
 function drawFuseCountdown(g, now) {
@@ -1748,7 +1788,7 @@ window.addEventListener("keydown", e => {
 window.onBackKey = () => {
   if (!document.getElementById("helpScreen").classList.contains("hidden")) { hideHelp(); return "handled"; }
   if (paused) { togglePause(false); return "handled"; }
-  if (screen === "game" || screen === "editor") { showScreen("home"); return "handled"; }
+  if (screen === "game" || screen === "editor" || screen === "skin") { showScreen("home"); return "handled"; }
   return "";
 };
 function restartLevel() {
@@ -1973,6 +2013,50 @@ buildGardenScene();
 })();
 preloadAssets();
 buildHome();
+
+/* ---------- 皮肤选择 ---------- */
+function drawSkinPreview(cv, palId) {
+  const g = cv.getContext("2d");
+  const sk = JELLY_SNAKE_SKINS.get(palId);
+  const names = [palId + "-head-right", palId + "-body-h", palId + "-body-h", palId + "-tail-left"];
+  function paint() {
+    g.clearRect(0, 0, cv.width, cv.height);
+    names.forEach((n, i) => {
+      const x = 4 + i * 42, y = 8;
+      const im = IMG[n];
+      if (im) { g.drawImage(im, x, y, 40, 40); return; }
+      g.fillStyle = i === 0 ? sk.mid : i === 3 ? sk.deep : sk.light;
+      g.fillRect(x + 4, y + 4, 32, 32);
+    });
+  }
+  paint();
+  Promise.all(names.map(n => JellySnakeAssets.load(n).catch(() => null))).then(paint).catch(() => {});
+}
+function buildSkinScreen() {
+  const grid = document.getElementById("skinGrid");
+  if (!grid || !window.JELLY_SNAKE_SKINS) return;
+  grid.innerHTML = "";
+  JELLY_SNAKE_SKINS.list.forEach(sk => {
+    const b = document.createElement("button");
+    b.className = "skin-opt" + (save.skin === sk.id ? " sel" : "");
+    const cv = document.createElement("canvas");
+    cv.width = 176; cv.height = 56;
+    const label = document.createElement("span");
+    label.textContent = sk.name;
+    const tag = document.createElement("i");
+    tag.textContent = save.skin === sk.id ? "使用中" : "点击换上";
+    b.appendChild(cv); b.appendChild(label); b.appendChild(tag);
+    b.addEventListener("click", () => {
+      if (save.skin !== sk.id) { save.skin = sk.id; persist(); sfx.key(); }
+      buildSkinScreen();
+      toast("已换上「" + sk.name + "」皮肤");
+    });
+    drawSkinPreview(cv, sk.id);
+    grid.appendChild(b);
+  });
+}
+document.getElementById("btnSkin").addEventListener("click", () => showScreen("skin"));
+document.getElementById("btnSkinBack").addEventListener("click", () => showScreen("home"));
 
 /* ---------- 自适应缩放 ---------- */
 function fit() {
