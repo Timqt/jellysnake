@@ -442,8 +442,8 @@
     <div class="overlay-card help-card">
       <h1><img class="ico" src="assets/svg/ui/ic-info.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 玩法</h1>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="" style="background:#5f8f52;border-radius:50%;padding:3px;box-sizing:content-box"><span>滑动屏幕、点方向键或按 <b>WASD / 方向键</b>：点一下走一格，长按也只走一格，不输入就不动。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>100 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗；咬到自己、撞到伙伴、站在炸弹爆点或坠出场地各扣 <b>10 颗</b>（坠出场地会回到起点），心用完才失败（双人共用）。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。180° 回头是不允许的，会被挡住。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>100 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗；撞到伙伴、站在炸弹爆点或坠出场地各扣 <b>10 颗</b>（坠出场地会回到起点），心用完才失败（双人共用）。</span></div>
+      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。180° 回头和走进自己的身体（含尾巴）都是不允许的，转向会被忽略。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会扣 10 颗心。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
       <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺不能通过，撞上会扣 1 颗心。</span></div>
@@ -484,7 +484,7 @@ const FALL_MS = 90;                         // 重力下落动画步长（原版
 const FUSE_MS = 5000;                       // 炸弹引信：5 秒倒计时
 const MAX_HEARTS = 100;                     // 生命上限
 const HURT_IMMUNE_MS = 900;                 // 受伤后的无敌时间，防止长按连扣
-const HEARTS_BITE = 10;                     // 咬到自己 / 撞到伙伴
+const HEARTS_BITE = 10;                     // 撞到伙伴（自己的身体是挡住的，不扣心）
 const HEARTS_BOMB = 10;                     // 引信结束时站在炸弹爆点上
 const HEARTS_FALL = 10;                     // 重力关坠出场地（并回到起点）
 
@@ -716,13 +716,13 @@ let apples = 0, hasKey = false, levelHasKey = false;
 let bombFuse = null;
 let alive = true, won = false, gameNow = 0, paused = false;
 let hearts = MAX_HEARTS, hurtAt = -Infinity;
-let particles = [], explosions = [], smoke = [], shake = 0, flash = 0, doorPulse = 0;
+let particles = [], explosions = [], smoke = [], shake = 0, flash = 0;
 
 /* 生命：100 颗心，HUD 用红心 + 数字显示 */
 
 /* ---------- 素材加载 ---------- */
 const IMG = {};
-let assetsReady = false, gardenBg = null, wallSprites = [];
+let gardenBg = null, wallSprites = [];
 function blit(g, name, x, y, w, h, alpha) {
   const im = IMG[name];
   if (!im) return false;
@@ -734,15 +734,8 @@ function blit(g, name, x, y, w, h, alpha) {
 }
 function preloadAssets() {
   if (!window.JellySnakeAssets) return;
-  const names = Object.keys(JellySnakeAssets.assets);
-  let left = names.length;
-  names.forEach(n => {
-    JellySnakeAssets.load(n)
-      .then(im => { IMG[n] = im; })
-      .catch(() => {})
-      .then(() => {
-        if (--left === 0) assetsReady = true;
-      });
+  Object.keys(JellySnakeAssets.assets).forEach(n => {
+    JellySnakeAssets.load(n).then(im => { IMG[n] = im; }).catch(() => {});
   });
 }
 /* ---------- 花园童话场景 ---------- */
@@ -1122,11 +1115,15 @@ function updateBombFuse() {
   }
   const cells = bombFuse.cells;
   bombFuse = null;
-  let caught = null;
+  let caughtCell = null;
   for (const c of cells) {
-    for (let si = 0; si < snakes.length; si++) {
-      const h = snakes[si].cells[0];
-      if (h.x === c.x && h.y === c.y) caught = si;
+    if (!caughtCell) {
+      for (const s of snakes) {
+        for (const cell of s.cells) {
+          if (cell.x === c.x && cell.y === c.y) { caughtCell = c; break; }
+        }
+        if (caughtCell) break;
+      }
     }
     grid[idx(c.x, c.y)] = ".";
     burst(c.x, c.y, 12, "burst");
@@ -1137,10 +1134,8 @@ function updateBombFuse() {
     }
   }
   sfx.boom(); shake = 14;
-  if (alive && !won && caught !== null) {
-    const bh = snakes[caught].cells[0];
-    hurt("被炸弹炸飞了！", bh.x, bh.y, HEARTS_BOMB);
-  }
+  // 站在爆点上（蛇身任意一节）都扣心，一次爆炸只扣一次
+  if (alive && !won && caughtCell) hurt("被炸弹炸飞了！", caughtCell.x, caughtCell.y, HEARTS_BOMB);
   if (level.gravity && alive && !won) applyGravity();   // 炸开的洞可能让蛇继续下坠
 }
 
@@ -1230,7 +1225,6 @@ function enterTile(p, snake) {
   if (t === "a") {
     grid[idx(p.x, p.y)] = "."; apples--; sfx.eat();
     burst(p.x, p.y, 7, "spark");
-    snake.grow = true;
     updateHUD();
     if (apples === 0) toast(levelHasKey && !hasKey ? "去找钥匙！" : "门开了！去出口");
     return null;
@@ -1258,6 +1252,8 @@ function enterTile(p, snake) {
         sfx.pair(); toast("伙伴加入！副蛇用方向键（或右侧摇杆）控制");
         document.getElementById("pad2").classList.remove("hidden");
         updateHUD();
+      } else {
+        toast("周围没有空位，伙伴没有出现");
       }
     }
     return null;
@@ -1283,19 +1279,16 @@ function tryStep(si, dirName) {
 function doStep(si, d) {
   const snake = snakes[si];
   if (snake.cells.length > 1 && d.dx === -snake.dir.dx && d.dy === -snake.dir.dy) return;  // 禁止 180° 回头
-  snake.dir = d;
   const head = snake.cells[0];
   const nx = head.x + d.dx, ny = head.y + d.dy;
   if (!inGrid(nx, ny)) { hurt("撞到边上了！"); return; }
+  // 自己的身体不允许进入（含尾巴让位前的那格）：转向被忽略，不转头、不移动、不扣心
+  for (const c of snake.cells) if (c.x === nx && c.y === ny) return;
+  snake.dir = d;
   const t = grid[idx(nx, ny)];
   const grow = t === "a";
   const willPop = !grow;
-  const hitSnake = occupiedSnake(nx, ny, snake, willPop);
-  if (hitSnake >= 0) {
-    // 不再秒死：撞到蛇身挡路并扣心
-    hurt(hitSnake === si ? "咬到自己了！" : "撞到伙伴了！", nx, ny, HEARTS_BITE);
-    return;
-  }
+  if (occupied(nx, ny, snake, willPop)) { hurt("撞到伙伴了！", nx, ny, HEARTS_BITE); return; }
   const pre = enterTile({ x: nx, y: ny }, snake);
   if (pre) return;
   snake.prev = snake.cells.map(copyCell);
@@ -1442,7 +1435,6 @@ function drawTile(g, c, px, py, now, gx, gy) {
     g.fillText("🔑", px + CELL / 2, py + CELL / 2 + 1);
   } else if (c === "E") {
     const open = apples === 0 && (!levelHasKey || hasKey);
-    doorPulse += .05;
     drawGardenDoor(g, px, py, open, now);
   } else if (c === "B") {
     const fused = bombFuse && bombFuse.cells.some(b => b.x === gx && b.y === gy);
