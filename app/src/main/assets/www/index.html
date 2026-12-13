@@ -229,8 +229,8 @@
     .arc-lvl { width: 120px; height: 78px; }
   }
 
-  /* 矮屏（如 640x360dp 的模拟器/横屏手机）：首页整体缩小，避免上下被裁切 */
-  @media (max-height: 430px) {
+  /* 矮屏（如 640x360dp 的模拟器/横屏手机，800x450 这类宽而矮的窗口同理）：首页整体缩小，避免上下被裁切 */
+  @media (max-height: 500px) {
     #homeScreen > * + * { margin-top: 4px; }
     .brand { padding: 4px 10px; margin-bottom: 0; }
     .brand .emblem { width: 50px; height: 50px; margin-right: 8px; }
@@ -254,6 +254,8 @@
     .arc-lvl span { font-size: 11px; margin-top: 2px; }
     .arc-lvl i { font-size: 9px; margin-top: 1px; }
     #skinGrid { width: 100%; max-width: 400px; }
+    #skinScreen .overlay-card { padding: 16px 32px; }
+    #skinScreen .overlay-card > * + * { margin-top: 8px; }
     .skin-opt { width: 120px; }
     .skin-opt canvas { width: 106px; height: 34px; }
     .coins { font-size: 14px; }
@@ -603,12 +605,12 @@ const LEVELS = [
     "#..........#..........#",
     "#.S...a....#....a.....#",
     "#..........#..........#",
-    "#....#######......#####",
-    "#....#..............E.#",
-    "#....#######......#####",
+    "#....#######..........#",
+    "#...................E.#",
+    "#....#######..........#",
     "#.2...a....#....a.....#",
     "#..........#..........#",
-    "#......................",
+    "#.....................#",
     "#######################"]},
   { name: "炸弹迷宫", reward: 30, map: [
     "#######################",
@@ -631,8 +633,8 @@ const LEVELS = [
     "#.....##############..#",
     "#............#.....#..#",
     "#..^^^^......#..B..#..#",
-    "#..^^^^..a...#.....#.E#",
-    "#............#.....#..#",
+    "#..^^^^..a...#.....##E#",
+    "#............#.....####",
     "#######################"]},
   { name: "花园回廊", reward: 25, map: [
     "#######################",
@@ -644,19 +646,19 @@ const LEVELS = [
     "#..........#..........#",
     "#...####...#...####...#",
     "#.....................#",
-    "#.a........#....a...E.#",
+    "#.a........#....a...E##",
     "#######################"]},
   { name: "竖井尖刺", reward: 30, map: [
     "#######################",
     "#.....S....a..........#",
-    "##########....#########",
+    "#.....................#",
     "#..........aa.........#",
     "#..^^^^^^^^#..^^^^^^..#",
     "#............a........#",
     "############..#########",
-    "#......#....a....#....#",
-    "#..^^^^#.........#..^^#",
-    "#.a.................E.#",
+    "#......#....a....#...##",
+    "#......#.........#...##",
+    "#.a.................E##",
     "#######################"]},
   { name: "双头回廊", reward: 35, map: [
     "#######################",
@@ -680,18 +682,19 @@ const LEVELS = [
     "#..........#..........#",
     "#...####...#...####...#",
     "#.....................#",
-    "#.a...a....#....a...E.#",
+    "#.a...a....#....a...E##",
     "#######################"]},
 ];
 
 /* ---------- 存档 ---------- */
 const SAVE_KEY = "jelly_v2", CUSTOM_KEY = "jelly_custom_v2";
-let save = { unlocked: 1, coins: 0, muted: false, skin: "mint" };
+let save = { unlocked: 1, coins: 0, muted: false, skin: "mint", complete: false };
 try { const s = localStorage.getItem(SAVE_KEY); if (s) save = Object.assign(save, JSON.parse(s)); } catch (e) {}
 save.unlocked = Math.max(1, Math.min(LEVELS.length, Math.floor(Number(save.unlocked)) || 1));
 save.coins = Math.max(0, Math.floor(Number(save.coins)) || 0);
 save.muted = !!save.muted;
 save.skin = (window.JELLY_SNAKE_SKINS && JELLY_SNAKE_SKINS.byId[save.skin]) ? save.skin : "mint";
+save.complete = !!save.complete;
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 function loadCustom() {
   try {
@@ -965,10 +968,11 @@ function normalizeMap(map) {
 }
 
 function makeSnake(x, y) {
-  return { cells: [{ x, y }], prev: [{ x, y }], dir: { dx: 1, dy: 0 }, lastStepAt: -9999, pending: null, dropRemaining: 0, dropLast: 0, animAt: -9999, animDur: STEP_MS, home: { x, y } };
+  return { cells: [{ x, y }], prev: [{ x, y }], dir: { dx: 1, dy: 0 }, lastStepAt: -9999, pending: null, pendingEnter: false, dropRemaining: 0, dropLast: 0, animAt: -9999, animDur: STEP_MS, home: { x, y } };
 }
 /* 坠出场地后回到出生点（保留长度，身体暂时叠在起点上） */
 function respawnSnake(s) {
+  if (s.pendingEnter) s.pendingEnter = false;
   const len = Math.max(1, s.cells.length);
   let spot = { x: s.home.x, y: s.home.y };
   if (occupied(spot.x, spot.y, s, false)) {
@@ -1071,9 +1075,10 @@ function toast(msg) {
 /* ---------- 死亡/受伤/胜利 ---------- */
 function hurt(reason, gx, gy, amount) {
   if (!alive || won) return false;
-  if (gameNow - hurtAt < HURT_IMMUNE_MS) return false;   // 无敌帧：长按撞墙不会瞬间掉光
+  const dmg = amount || 1;
+  if (dmg <= 1 && gameNow - hurtAt < HURT_IMMUNE_MS) return false;   // 无敌帧只挡小伤害：长按撞墙不会瞬间掉光，大伤害（炸弹/伙伴/坠场）不能被吞
   hurtAt = gameNow;
-  hearts = Math.max(0, hearts - (amount || 1));
+  hearts = Math.max(0, hearts - dmg);
   updateHUD();
   sfx.hurt(); shake = Math.max(shake, 8); flash = Math.max(flash, .32);
   if (gx !== undefined && gy !== undefined) burst(gx, gy, 7, "burst");
@@ -1099,6 +1104,7 @@ function win() {
   save.coins += level.reward;
   if (levelIdx >= 0 && levelIdx + 2 > save.unlocked)
     save.unlocked = Math.min(LEVELS.length, levelIdx + 2);
+  if (levelIdx === LEVELS.length - 1) save.complete = true;
   persist();
   const h = snakes[0].cells[0];
   const clearedLevel = level;
@@ -1223,13 +1229,40 @@ function fallStep(s) {
   else if (t === "k") { grid[idx(h.x, h.y)] = "."; hasKey = true; sfx.key(); updateHUD(); }
   else if (t === "^") { s.dropRemaining = 0; hurt("摔在尖刺上了！", h.x, h.y); return; }
   else if (t === "B") { triggerBomb(h.x, h.y); }
-  else if (t === "E" && apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; win(); return; }
+  else if (t === "E" && apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; win(); return; }   // fallStep 已把头移入出口格
   s.dropRemaining--;
   if (s.dropRemaining <= 0 && s.fallOut) {
     s.fallOut = false;
     hurt("坠出场地了！", undefined, undefined, HEARTS_FALL);
     if (alive) respawnSnake(s);   // 扣心后回到起点；心扣光则由 hurt 判负
   }
+}
+
+/* ---------- 卡死检测：无任何合法移动时判负并提示重玩（1 格宽死胡同等场景） ---------- */
+function dirBlocked(s, dx, dy) {
+  const h = s.cells[0], nx = h.x + dx, ny = h.y + dy;
+  if (!inGrid(nx, ny)) return true;
+  const t = grid[idx(nx, ny)];
+  if (t === "#" || t === "^") return true;
+  if (t === "E" && !(apples === 0 && (!levelHasKey || hasKey))) return true;
+  for (const c of s.cells) if (c.x === nx && c.y === ny) return true;
+  for (const o of snakes) { if (o === s) continue; for (const c of o.cells) if (c.x === nx && c.y === ny) return true; }
+  return false;
+}
+function snakeHasMove(s) {
+  if (s.cells.length > 1 && s.pendingEnter) return true;
+  for (const name of ["up", "down", "left", "right"]) {
+    const d = DIRS[name];
+    if (s.cells.length > 1 && d.dx === -s.dir.dx && d.dy === -s.dir.dy) continue;
+    if (!dirBlocked(s, d.dx, d.dy)) return true;
+  }
+  return false;
+}
+function checkStuck() {
+  if (!alive || won || paused || !snakes.length || bombFuse) return;
+  if (snakes.some(s => s.dropRemaining > 0)) return;
+  for (const s of snakes) if (snakeHasMove(s)) return;
+  die("被堵死了！点「再来一次」重新开始");
 }
 
 /* ---------- 步进（规格：TryMove 一步/输入，节流+缓冲） ---------- */
@@ -1266,23 +1299,31 @@ function enterTile(p, snake) {
     return null;
   }
   if (t === "D") {
-    grid[idx(p.x, p.y)] = ".";
     if (snakes.length < 2) {
-      // 找蛇1身后 3 格的空位生成伙伴；不行就找任意空格
-      const h = snake.cells[0];
+      // 在蛇头身后（头离开方向的反侧）找空位生成伙伴；找不到则双头果保留，不消耗。
+      // 候选顺序：身后 → 身后两侧 → 身后两格 → 任意邻格（不挑双头果本格）
+      const h = snake.cells[0], hd = snake.dir;
+      const bx = -hd.dx, by = -hd.dy;                    // 身后方向
+      const sx = by !== 0 ? 1 : 0, sy = bx !== 0 ? 1 : 0; // 侧向单位
+      const offs = [[bx, by],
+        [bx + sx, by + sy], [bx - sx, by - sy],
+        [bx * 2, by * 2], [bx * 2 + sx, by * 2 + sy], [bx * 2 - sx, by * 2 - sy],
+        [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, 1], [1, -1], [-1, -1]];
       let spot = null;
-      for (const d of [[-1, 0], [1, 0], [0, 1], [0, -1], [-2, 0], [0, -2], [0, 2]]) {
+      for (const d of offs) {
         const nx = h.x + d[0], ny = h.y + d[1];
-        if (inGrid(nx, ny) && grid[idx(nx, ny)] === "." && !occupied(nx, ny, snake, true)) { spot = { x: nx, y: ny }; break; }
+        if (!inGrid(nx, ny) || (nx === p.x && ny === p.y)) continue;
+        if (grid[idx(nx, ny)] !== "." || occupied(nx, ny, snake, true)) continue;
+        spot = { x: nx, y: ny }; break;
       }
-      if (spot) {
-        snakes.push(makeSnake(spot.x, spot.y));
-        sfx.pair(); toast("伙伴加入！副蛇用方向键（或右侧摇杆）控制");
-        document.getElementById("pad2").classList.remove("hidden");
-        updateHUD();
-      } else {
-        toast("周围没有空位，伙伴没有出现");
-      }
+      if (!spot) { toast("周围没有空位，伙伴没有出现"); return "blocked"; }
+      grid[idx(p.x, p.y)] = ".";
+      snakes.push(makeSnake(spot.x, spot.y));
+      sfx.pair(); toast("伙伴加入！副蛇用方向键（或右侧摇杆）控制");
+      document.getElementById("pad2").classList.remove("hidden");
+      updateHUD();
+    } else {
+      grid[idx(p.x, p.y)] = ".";
     }
     return null;
   }
@@ -1290,7 +1331,9 @@ function enterTile(p, snake) {
     // 门没开时只挡路，不判负：避免玩家探索时被“正常踩门”秒杀
     if (apples > 0) { toast("出口还没打开——先吃光所有苹果"); return "blocked"; }
     if (levelHasKey && !hasKey) { toast("门锁着——先找到钥匙！"); return "blocked"; }
-    win(); return "win";
+    // 门已打开：先让蛇走进门里，落地后由 doStep 触发结算（否则蛇头会停在门外）
+    snake.pendingEnter = true;
+    return null;
   }
   return null;
 }
@@ -1301,7 +1344,7 @@ function tryStep(si, dirName) {
   const snake = snakes[si]; if (!snake) return;
   const d = DIRS[dirName]; if (!d) return;
   const now = gameNow;
-  if (now - snake.lastStepAt < INPUT_MS) { snake.pending = dirName; return; }  // 节流+缓冲
+  if (now - snake.lastStepAt < INPUT_MS) { if (!snake.pending) snake.pending = []; snake.pending.push(dirName); return; }  // 节流+缓冲（队列：多个方向依次执行）
   doStep(si, d);
 }
 function doStep(si, d) {
@@ -1325,6 +1368,7 @@ function doStep(si, d) {
   snake.lastStepAt = gameNow;
   snake.animAt = gameNow; snake.animDur = STEP_MS;
   sfx.step();
+  if (snake.pendingEnter) { snake.pendingEnter = false; win(); return; }
   if (level.gravity && alive && !won) applyGravity();
 }
 
@@ -1704,9 +1748,14 @@ function frame(now) {
       // 冲刷被节流缓冲的输入（坠落实毕才允许）
       if (!snakes.some(x => x.dropRemaining > 0)) {
         for (const s of snakes) {
-          if (s.pending && gameNow - s.lastStepAt >= INPUT_MS) { const d = s.pending; s.pending = null; tryStepByIdx(s, d); }
+          if (s.pending && gameNow - s.lastStepAt >= INPUT_MS) {
+            const d = Array.isArray(s.pending) ? s.pending.shift() : s.pending;
+            if (!Array.isArray(s.pending) || !s.pending.length) s.pending = null;
+            tryStepByIdx(s, d);
+          }
         }
       }
+      if (snakes.every(s => !s.pending) && !snakes.some(s => s.dropRemaining > 0)) checkStuck();
     }
     if (screen === "game") { updateFuseHUD(); draw(gameNow); }
   }
@@ -1714,7 +1763,11 @@ function frame(now) {
 }
 function tryStepByIdx(s, dirName) {
   const d = DIRS[dirName]; if (!d) return;
-  if (gameNow - s.lastStepAt < INPUT_MS) { s.pending = dirName; return; }
+  if (gameNow - s.lastStepAt < INPUT_MS) {
+    if (!Array.isArray(s.pending)) s.pending = [s.pending].filter(Boolean);
+    if (s.pending[s.pending.length - 1] !== dirName) s.pending.push(dirName);
+    return;
+  }
   doStep(snakes.indexOf(s), d);
 }
 requestAnimationFrame(frame);
@@ -1811,7 +1864,8 @@ function buildHome() {
   LEVELS.forEach((lv, i) => {
     const b = document.createElement("button");
     const locked = i + 1 > save.unlocked;
-    const done = !locked && i + 1 < save.unlocked;
+    // 末关单独用奖杯：unlocked 的上限就是关卡数，无法用它区分“已解锁末关”和“已通过末关”，故末关看 complete 标记
+    const done = !locked && (i === LEVELS.length - 1 ? save.complete : i + 1 < save.unlocked);
     b.className = "lvl" + (locked ? " locked" : done ? " done" : "");
     if (locked) b.innerHTML = '<img class="ico" src="assets/svg/ui/ic-lock.svg" alt="锁">';
     else if (done) b.innerHTML = i === LEVELS.length - 1
@@ -2067,10 +2121,16 @@ function fit() {
   const wrap = document.getElementById("wrap");
   wrap.style.width = W * s + "px"; wrap.style.height = H * s + "px";
   cv.style.width = W * s + "px"; cv.style.height = H * s + "px";
-  // 两行方向键（约 152px）会压到棋盘底边时，自动压成单行
+  // 大屏时画布放大了但 HTML 界面不跟随：用 zoom 让 HUD/按钮/首页按同比例放大（上限 2 倍）
+  const u = Math.min(2, Math.max(1, s));
+  // 两行方向键（约 152px，zoom 后更高）会压到棋盘底边时，自动压成单行
   const boardBottom = (TOP + ROWS * CELL) * s;
-  const padTop = H * s - 154;
+  const padTop = H * s - 154 * u;
   document.getElementById("gameUI").classList.toggle("compact-pads", padTop < boardBottom + 4);
+  for (const id of ["homeScreen", "winScreen", "loseScreen", "helpScreen", "skinScreen", "gameUI", "arcadeUI"]) {
+    const el = document.getElementById(id);
+    if (el) el.style.zoom = u;
+  }
 }
 function fitEditor() {
   const st = document.getElementById("stage");

@@ -869,7 +869,7 @@
     asfx.hit();
     burst(h.cx, h.cy - l.cam, 14, "#ffb35a", 220);
     if (l.hearts <= 0) { endLanding(false, "生命耗尽了…"); return; }
-    showArcToast("小心乌云！还剩 " + l.hearts + " 颗心");
+    showArcToast((h.kind === "bird" ? "小心小鸟！还剩 " : "小心乌云！还剩 ") + l.hearts + " 颗心");
   }
 
   function updateLanding(dt) {
@@ -1510,16 +1510,17 @@
       held[dir] = false;
       b.classList.remove("act");
     }
-    b.addEventListener("pointerdown", down);
-    b.addEventListener("pointerup", up);
-    b.addEventListener("pointercancel", up);
+    b.addEventListener("pointerdown", function (e) { b._down = true; down(e); });
+    b.addEventListener("pointerup", function () { b._down = false; up(); });
+    b.addEventListener("pointercancel", function () { b._down = false; up(); });
+    // 点击兜底：只有没有走过 pointer 按压路径时（旧 WebView 无 Pointer Events）才合成一次按压
     b.addEventListener("click", function () {
-      if (Date.now() - (b._lastDown || 0) < 500) return;
+      if (b._down || b._pointerUsed) return;
       down();
       setTimeout(up, 80);
     });
-    b._lastDown = 0;
-    b.addEventListener("pointerdown", function () { b._lastDown = Date.now(); });
+    b._down = false; b._pointerUsed = false;
+    b.addEventListener("pointerdown", function () { b._pointerUsed = true; });
   }
 
   function logicalPoint(e) {
