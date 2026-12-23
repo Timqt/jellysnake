@@ -63,7 +63,7 @@
   #pad2 .dbtn { background: rgba(138, 90, 134, .9); box-shadow: 0 8px 0 rgba(90, 50, 88, .42), inset 0 0 0 1px rgba(255,255,255,.2); }
   .dbtn:active { background: rgba(134, 201, 111, .95); }
   #pad2 .dbtn:active { background: rgba(190, 130, 186, .95); }
-  #toast { position: absolute; top: 62px; left: 50%; transform: translateX(-50%); background: rgba(255, 250, 240, .97); color: #7a5a2f; font-size: 16px; padding: 7px 18px; border-radius: 999px; z-index: 8; opacity: 0; transition: opacity .25s; pointer-events: none; box-shadow: 0 3px 0 rgba(150, 110, 60, .18), inset 0 0 0 1.5px #ead7b6; }
+  #toast { position: absolute; top: 58px; left: 50%; transform: translateX(-50%); background: rgba(255, 250, 240, .97); color: #7a5a2f; font-size: 16px; padding: 7px 18px; border-radius: 999px; z-index: 50; opacity: 0; transition: opacity .25s; pointer-events: none; box-shadow: 0 3px 0 rgba(150, 110, 60, .18), inset 0 0 0 1.5px #ead7b6; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis; }
   .coins { color: #a8761f; font-size: 19px; display: inline-flex; align-items: center; }
   .coins .ico { margin-right: 7px; }
   .coins .ico { width: 22px; height: 22px; }
@@ -120,7 +120,7 @@
   .hg-butterfly::after { right: 0; transform: rotate(18deg); }
   .hb1 { right: 9%; top: 38%; }
   .hb2 { left: 7%; top: 52%; transform: scale(.8); }
-  .help-card { align-items: stretch; max-width: 590px; padding: 24px 34px; max-height: 540px; overflow-y: auto; }
+  .help-card { align-items: stretch; max-width: 590px; padding: 24px 34px; max-height: 540px; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
   /* 矮屏上关闭按钮可能落在首屏之外，滚动时保持可见 */
   .help-card .row { position: sticky; bottom: -1px; background: #fffaf0; padding-top: 8px; }
   .help-card > * + * { margin-top: 11px; }
@@ -205,14 +205,14 @@
   #gameUI.compact-pads #pad1 .dbtn[data-dir="down"], #gameUI.compact-pads #pad2 .dbtn[data-dir="down"] { order: 3; }
   #gameUI.compact-pads #pad1 .dbtn[data-dir="right"], #gameUI.compact-pads #pad2 .dbtn[data-dir="right"] { order: 4; }
 
-  @media (max-width: 760px) {
-    #hud { padding: 0 8px; }
-    #hud > * + * { margin-left: 6px; }
-    #hud .pill { font-size: 12px; padding: 4px 8px; gap: 4px; }
-    #hud .pill .ico { width: 15px; height: 15px; }
-    #hud .fuse-bar { width: 34px; }
+  @media (max-width: 860px) {
+    #hud { padding: 0 6px; height: 48px; }
+    #hud > * + * { margin-left: 4px; }
+    #hud .pill { font-size: 11px; padding: 4px 6px; gap: 3px; }
+    #hud .pill .ico { width: 13px; height: 13px; }
+    #hud .fuse-bar { width: 24px; }
     #hud .hpbar .hpip { width: 9px; height: 9px; margin-left: 1px; }
-    #hudLevel { max-width: 118px; overflow: hidden; text-overflow: ellipsis; }
+    #hudLevel { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
     .icobtn { width: 34px; height: 34px; border-radius: 10px; }
     .icobtn .ico { width: 20px; height: 20px; }
     #toast { font-size: 13px; padding: 6px 14px; }
@@ -319,8 +319,8 @@
       <div></div><button class="dbtn" data-s="1" data-dir="up"><img class="ico" src="assets/svg/ui/ic-arrow-up.svg" alt="上"></button><div></div>
       <button class="dbtn" data-s="1" data-dir="left"><img class="ico" src="assets/svg/ui/ic-arrow-left.svg" alt="左"></button><button class="dbtn" data-s="1" data-dir="down"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt="下"></button><button class="dbtn" data-s="1" data-dir="right"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="右"></button>
     </div>
-    <div id="toast"></div>
   </div>
+  <div id="toast"></div>
 
   <div id="arcadeUI" class="hidden">
     <div id="arcHud">
@@ -406,6 +406,7 @@
     <div id="edCvWrap"><canvas id="edCv" width="552" height="264"></canvas></div>
     <div id="edOps">
       <button class="btn small ghost" id="edClear"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">清空</button>
+      <button class="btn small ghost" id="edLoadMine"><img class="ico" src="assets/svg/ui/ic-download.svg" alt="" style="transform:rotate(180deg)">载入已存</button>
       <button class="btn small" id="edTest"><img class="ico" src="assets/svg/ui/ic-play.svg" alt="">试玩</button>
       <button class="btn small" id="edSave"><img class="ico" src="assets/svg/ui/ic-check.svg" alt="">保存</button>
       <button class="btn small ghost" id="edExport"><img class="ico" src="assets/svg/ui/ic-download.svg" alt="">导出</button>
@@ -413,7 +414,7 @@
       <button class="btn small ghost" id="edGravityToggle"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt=""><span id="edGravityLabel">重力:关</span></button>
       <button class="btn small ghost" id="edBack"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">返回</button>
     </div>
-    <div class="sub">「起」= 玩家1 · 「伴」= 玩家2（双头关）</div>
+    <div class="sub">按住拖动可连续画格 · 「起」= 玩家1 · 「伴」= 玩家2（双头关）</div>
     </div>
   </div>
 
@@ -693,16 +694,34 @@ try { const s = localStorage.getItem(SAVE_KEY); if (s) save = Object.assign(save
 save.unlocked = Math.max(1, Math.min(LEVELS.length, Math.floor(Number(save.unlocked)) || 1));
 save.coins = Math.max(0, Math.floor(Number(save.coins)) || 0);
 save.muted = !!save.muted;
-save.skin = (window.JELLY_SNAKE_SKINS && JELLY_SNAKE_SKINS.byId[save.skin]) ? save.skin : "mint";
+save.skin = (window.JELLY_SNAKE_SKINS && Object.prototype.hasOwnProperty.call(JELLY_SNAKE_SKINS.byId, save.skin)) ? save.skin : "mint";
 save.complete = !!save.complete;
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+const VALID_TILES = ".#^akEBDS2";
+function sanitizeMap(map) {
+  const rows = new Array(ROWS);
+  for (let y = 0; y < ROWS; y++) {
+    const raw = map && typeof map[y] === "string" ? map[y] : "";
+    let r = "";
+    for (let x = 0; x < COLS; x++) {
+      const ch = raw[x] || ".";
+      r += VALID_TILES.includes(ch) ? ch : ".";
+    }
+    rows[y] = r;
+  }
+  return rows;
+}
+function sanitizeLevel(raw, defaultName) {
+  if (!raw || typeof raw !== "object" || !Array.isArray(raw.map)) return null;
+  const map = sanitizeMap(raw.map);
+  const name = typeof raw.name === "string" && raw.name.trim() ? raw.name.trim().slice(0, 24) : (defaultName || "自定义");
+  const reward = Math.max(0, Math.min(999, Math.floor(Number(raw.reward) || 0)));
+  return { name: name, reward: reward, map: map, gravity: !!raw.gravity };
+}
 function loadCustom() {
   try {
     const s = localStorage.getItem(CUSTOM_KEY); if (!s) return null;
-    const lv = JSON.parse(s);
-    if (!lv || !Array.isArray(lv.map) || !lv.map.length || lv.map.length > ROWS) return null;
-    if (!lv.map.every(r => typeof r === "string")) return null;
-    return lv;
+    return sanitizeLevel(JSON.parse(s), "我的关卡");
   } catch (e) { return null; }
 }
 function saveCustom(lv) { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(lv)); } catch (e) {} }
@@ -742,10 +761,11 @@ let screen = "home";                  // home | game | editor
 let grid = null, level = null, levelIdx = -1;
 let snakes = [];                      // [{cells:[{x,y}], prev:[], dir, lastStepAt, pending}]
 let apples = 0, hasKey = false, levelHasKey = false;
-let bombFuse = null;
+let bombFuses = [];                   // 多簇炸弹各自独立倒计时 [{ cells, at, tick }]
 let alive = true, won = false, gameNow = 0, paused = false;
 let hearts = MAX_HEARTS, hurtAt = -Infinity;
 let particles = [], explosions = [], smoke = [], shake = 0, flash = 0;
+let sessionId = 0;                    // 每次开关卡/换界面递增，使旧的胜负延迟回调失效
 
 /* 生命：100 颗心，HUD 用红心 + 数字显示 */
 
@@ -991,28 +1011,36 @@ function respawnSnake(s) {
 }
 
 function startLevel(lv, i) {
-  level = { name: lv.name || "自定义", reward: lv.reward || 5, map: normalizeMap(lv.map), gravity: !!lv.gravity };
+  const clean = sanitizeLevel(lv, "自定义");
+  if (!clean) return;
+  level = { name: clean.name, reward: clean.reward, map: clean.map, gravity: clean.gravity };
   levelIdx = i;
+  sessionId++;
+  if (window.Arcade && Arcade.isActive()) Arcade.stop();
   grid = new Array(COLS * ROWS).fill(".");
   snakes = [];
   let p1 = null, p2 = null;
   level.map.forEach((row, y) => {
     for (let x = 0; x < COLS; x++) {
       const c = row[x] || ".";
-      if (c === "S") { p1 = { x, y }; grid[idx(x, y)] = "."; }
-      else if (c === "2") { p2 = { x, y }; grid[idx(x, y)] = "."; }
+      if (c === "S") { if (!p1) p1 = { x, y }; }
+      else if (c === "2") { if (!p2) p2 = { x, y }; }
       else grid[idx(x, y)] = c;
     }
   });
   if (!p1) p1 = { x: 2, y: 5 };
+  grid[idx(p1.x, p1.y)] = ".";
+  if (p2) grid[idx(p2.x, p2.y)] = ".";
   snakes.push(makeSnake(p1.x, p1.y));
-  if (p2) snakes.push(makeSnake(p2.x, p2.y));
+  if (p2 && !(p2.x === p1.x && p2.y === p1.y)) snakes.push(makeSnake(p2.x, p2.y));
   apples = grid.filter(c => c === "a").length;
   levelHasKey = grid.includes("k");
-  hasKey = false; bombFuse = null;
+  hasKey = false; bombFuses = [];
   alive = true; won = false; paused = false;
   hearts = MAX_HEARTS; hurtAt = -Infinity;
   particles = []; explosions = []; smoke = []; shake = 0; flash = 0;
+  clearTimeout(document.getElementById("toast")._tm);
+  document.getElementById("toast").style.opacity = 0;
   const hudLevel = document.getElementById("hudLevel");
   hudLevel.textContent = i >= 0 ? `第 ${i + 1} 关 · ${level.name}` : level.name;
   hudLevel.title = hudLevel.textContent;
@@ -1021,9 +1049,10 @@ function startLevel(lv, i) {
   showScreen("game");
   if (level.gravity) applyGravity();
 }
-function loadLevel(i) { startLevel(LEVELS[i], i); }
+function loadLevel(i) { if (i >= 0 && i < LEVELS.length) startLevel(LEVELS[i], i); }
 
 function showScreen(name) {
+  if (name !== "game") { sessionId++; paused = false; }
   screen = name;
   if (name !== "game") paused = false;
   if (window.Arcade) Arcade.onScreenChange(name);
@@ -1056,11 +1085,20 @@ function updateHUD() {
   if (hc) hc.textContent = save.coins;
   updateFuseHUD();
 }
+function nextFuse(now) {
+  let best = null, bestRem = Infinity;
+  for (const f of bombFuses) {
+    const rem = Math.max(0, FUSE_MS - (now - f.at));
+    if (rem < bestRem) { bestRem = rem; best = f; }
+  }
+  return best ? { f: best, rem: bestRem } : null;
+}
 function updateFuseHUD() {
   const el = document.getElementById("hudFuse");
   if (!el) return;
-  if (!bombFuse) { if (el.style.display !== "none") el.style.display = "none"; return; }
-  const rem = Math.max(0, FUSE_MS - (gameNow - bombFuse.at));
+  const nf = nextFuse(gameNow);
+  if (!nf) { if (el.style.display !== "none") el.style.display = "none"; return; }
+  const rem = nf.rem;
   el.style.display = "";
   el.classList.toggle("hot", rem < 2000);
   document.getElementById("hudFuseNum").textContent = Math.max(1, Math.ceil(rem / 1000)) + "s";
@@ -1089,29 +1127,29 @@ function hurt(reason, gx, gy, amount) {
 function die(reason) {
   if (!alive || won) return;
   alive = false; sfx.die(); shake = 12; flash = .6;
-  bombFuse = null; updateFuseHUD();
-  const dyingLevel = level;
+  bombFuses = []; updateFuseHUD();
+  const token = sessionId;
   setTimeout(() => {
-    if (screen !== "game" || level !== dyingLevel) return;
+    if (token !== sessionId || screen !== "game" || alive || won) return;
     document.getElementById("loseReason").textContent = reason;
     document.getElementById("loseScreen").classList.remove("hidden");
   }, 550);
 }
 function win() {
-  if (won) return;
+  if (won || !alive) return;
   won = true; sfx.win();
-  bombFuse = null; updateFuseHUD();
+  bombFuses = []; updateFuseHUD();
   save.coins += level.reward;
   if (levelIdx >= 0 && levelIdx + 2 > save.unlocked)
     save.unlocked = Math.min(LEVELS.length, levelIdx + 2);
   if (levelIdx === LEVELS.length - 1) save.complete = true;
   persist();
   const h = snakes[0].cells[0];
-  const clearedLevel = level;
+  const token = sessionId;
   burst(h.x, h.y, 26, "confetti", 1.15);
   burst(h.x, h.y, 14, "spark", 1.1);
   setTimeout(() => {
-    if (screen !== "game" || level !== clearedLevel) return;
+    if (token !== sessionId || screen !== "game" || !won || !alive) return;
     document.getElementById("winCoinsNum").textContent = "+" + level.reward;
     document.getElementById("btnWinNext").style.display =
       (levelIdx >= 0 && levelIdx + 1 < LEVELS.length) ? "" : "none";
@@ -1121,42 +1159,47 @@ function win() {
 
 /* ---------- 炸弹 ---------- */
 function triggerBomb(x, y) {
+  if (!inGrid(x, y) || grid[idx(x, y)] !== "B") return;
+  // 已被某簇引信覆盖的炸弹不重复点燃
+  if (bombFuses.some(f => f.cells.some(c => c.x === x && c.y === y))) return;
   const seen = new Set(), cells = [], st = [[x, y]];
   while (st.length) {
     const [cx, cy] = st.pop(); const k = idx(cx, cy);
     if (seen.has(k) || !inGrid(cx, cy) || grid[k] !== "B") continue;
+    if (bombFuses.some(f => f.cells.some(c => c.x === cx && c.y === cy))) continue;
     seen.add(k); cells.push({ x: cx, y: cy });
     st.push([cx + 1, cy], [cx - 1, cy], [cx, cy + 1], [cx, cy - 1]);
   }
-  if (bombFuse) {
-    for (const c of cells) if (!bombFuse.cells.some(b => b.x === c.x && b.y === c.y)) bombFuse.cells.push(c);
+  if (!cells.length) return;
+  // 与正在燃烧的相邻簇合并引信（沿用先点燃簇的剩余时间，避免新贴上的炸弹延长或瞬爆）
+  const touching = [];
+  const keep = [];
+  for (const f of bombFuses) {
+    const adj = f.cells.some(fc => cells.some(c => Math.abs(fc.x - c.x) + Math.abs(fc.y - c.y) === 1));
+    if (adj) touching.push(f); else keep.push(f);
+  }
+  if (touching.length) {
+    touching.sort((a, b) => a.at - b.at);
+    const main = touching[0];
+    for (let i = 1; i < touching.length; i++) {
+      for (const c of touching[i].cells) if (!main.cells.some(b => b.x === c.x && b.y === c.y)) main.cells.push(c);
+    }
+    for (const c of cells) if (!main.cells.some(b => b.x === c.x && b.y === c.y)) main.cells.push(c);
+    bombFuses = keep.concat([main]);
   } else {
-    bombFuse = { cells, at: gameNow, tick: 5 };
+    bombFuses.push({ cells, at: gameNow, tick: 5 });
     beep(520, .1, "square", .09);
     toast("炸弹点燃了——5 秒后爆炸，快离开！");
   }
 }
-function updateBombFuse() {
-  if (!bombFuse) return;
-  const rem = FUSE_MS - (gameNow - bombFuse.at);
-  if (rem > 0) {
-    const sec = Math.ceil(rem / 1000);
-    if (sec !== bombFuse.tick && sec > 0) {
-      bombFuse.tick = sec;
-      beep(300 + (5 - sec) * 85, .06, "square", .07);
-    }
-    return;
-  }
-  const cells = bombFuse.cells;
-  bombFuse = null;
+function explodeCluster(cells) {
+  const exploded = new Set(cells.map(c => idx(c.x, c.y)));
   let caughtCell = null;
   for (const c of cells) {
-    if (!caughtCell) {
-      for (const s of snakes) {
-        for (const cell of s.cells) {
-          if (cell.x === c.x && cell.y === c.y) { caughtCell = c; break; }
-        }
-        if (caughtCell) break;
+    if (grid[idx(c.x, c.y)] !== "B") continue;
+    for (const s of snakes) {
+      for (const cell of s.cells) {
+        if (cell.x === c.x && cell.y === c.y) { if (!caughtCell) caughtCell = c; break; }
       }
     }
     grid[idx(c.x, c.y)] = ".";
@@ -1164,17 +1207,39 @@ function updateBombFuse() {
     explodeAt(c.x, c.y);
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = c.x + dx, ny = c.y + dy;
-      if (inGrid(nx, ny) && grid[idx(nx, ny)] === "#") grid[idx(nx, ny)] = ".";
+      if (!inGrid(nx, ny)) continue;
+      const k = idx(nx, ny);
+      if (grid[k] === "#") grid[k] = ".";
+      // 相邻炸弹被波及一并引爆（但不把炸毁的苹果/钥匙误判为还在）
+      else if (grid[k] === "B" && !exploded.has(k)) { exploded.add(k); cells.push({ x: nx, y: ny }); }
     }
   }
   sfx.boom(); shake = 14;
-  // 站在爆点上（蛇身任意一节）都扣心，一次爆炸只扣一次
+  // 站在爆点上（蛇身任意一节）都扣心，一次爆炸结算只扣一次
   if (alive && !won && caughtCell) hurt("被炸弹炸飞了！", caughtCell.x, caughtCell.y, HEARTS_BOMB);
   if (level.gravity && alive && !won) applyGravity();   // 炸开的洞可能让蛇继续下坠
 }
+function updateBombFuse() {
+  if (!bombFuses.length) return;
+  for (let i = bombFuses.length - 1; i >= 0; i--) {
+    const f = bombFuses[i];
+    const rem = FUSE_MS - (gameNow - f.at);
+    if (rem > 0) {
+      const sec = Math.ceil(rem / 1000);
+      if (sec !== f.tick && sec > 0) {
+        f.tick = sec;
+        beep(300 + (5 - sec) * 85, .06, "square", .07);
+      }
+      continue;
+    }
+    bombFuses.splice(i, 1);
+    explodeCluster(f.cells.slice());
+  }
+}
 
 /* ---------- 重力（规格：步后/初始下坠至支撑面，坠落中锁输入，≈90ms/格） ---------- */
-const SOLID = "#^BE";
+// 只有实心墙能托住下落；尖刺/炸弹/门/苹果/钥匙都可以落上去触发（修好之前把这些当成地板导致悬空的问题）
+const SOLID = "#";
 function fallDistance(s) {
   const lowest = {};
   for (const c of s.cells) {
@@ -1187,14 +1252,12 @@ function fallDistance(s) {
     for (let yy = lowest[x] + 1; yy < ROWS; yy++) {
       const c = grid[idx(Number(x), yy)];
       let onSnake = false;
-      if (!SOLID.includes(c)) {
-        for (const o of snakes) {
-          if (o === s) continue;
-          for (const oc of o.cells) if (oc.x === Number(x) && oc.y === yy) { onSnake = true; break; }
-          if (onSnake) break;
-        }
+      for (const o of snakes) {
+        if (o === s || o.dropRemaining > 0) continue;
+        for (const oc of o.cells) if (oc.x === Number(x) && oc.y === yy) { onSnake = true; break; }
+        if (onSnake) break;
       }
-      if (SOLID.includes(c) || onSnake) { dd = yy - lowest[x] - 1; break; }
+      if (c === "#" || c === "^" || onSnake) { dd = yy - lowest[x] - 1; break; }
     }
     if (dd === -1) return -1;              // 该列直通底边 → 坠出场地
     d = Math.min(d, dd);
@@ -1202,10 +1265,12 @@ function fallDistance(s) {
   return d;
 }
 function applyGravity() {
-  if (!level.gravity || !alive || won) return;
+  if (!level || !level.gravity || !alive || won) return;
+  // 先处理的先落，后落的把先落的当支撑，避免同一帧两条蛇下坠重叠；正在下落的不清 fallOut 标记
   for (const s of snakes) {
     if (s.dropRemaining > 0) continue;
     const d = fallDistance(s);
+    s.fallOut = false;
     if (d === -1) { s.fallOut = true; beginFall(s, ROWS); }
     else if (d > 0) beginFall(s, d);
   }
@@ -1213,24 +1278,41 @@ function applyGravity() {
 function beginFall(s, d) { s.dropRemaining = d; s.dropLast = gameNow; }
 function copyCell(c) { return { x: c.x, y: c.y }; }
 function snakeGrow(s) { s.cells.push(copyCell(s.cells[s.cells.length - 1])); }
-function fallStep(s) {
-  const head = s.cells[0], below = head.y + 1;
-  if (below < ROWS && grid[idx(head.x, below)] === "^") {
-    s.dropRemaining = 0;
-    hurt("摔在尖刺上了！", head.x, below);
-    return;
+function hitsOtherSnake(s) {
+  for (const o of snakes) {
+    if (o === s) continue;
+    for (const oc of o.cells) for (const c of s.cells) if (oc.x === c.x && oc.y === c.y) return true;
   }
-  s.prev = s.cells.map(copyCell);
+  return false;
+}
+function fallStep(s) {
+  if (s.dropRemaining <= 0) return;
+  const prevPos = s.cells.map(copyCell);
+  s.prev = prevPos.map(copyCell);
   s.animAt = gameNow; s.animDur = FALL_MS;
   for (const c of s.cells) c.y += 1;
   const h = s.cells[0];
   const t = grid[idx(h.x, h.y)];
+  // 尖刺、伙伴、下坠途中的其它蛇所在格都不能直接落进去（尖刺在落前拦截）
+  if (t === "^" || hitsOtherSnake(s)) {
+    s.cells.forEach((c, i) => { c.y = prevPos[i].y; });
+    s.dropRemaining = 0;
+    if (t === "^") { hurt("摔在尖刺上了！", h.x, h.y + 1); s.fallOut = false; }
+    return;
+  }
+  s.dropRemaining--;
+  if (s.dropRemaining <= 0 && inGrid(h.x, h.y + 1) && grid[idx(h.x, h.y + 1)] === "^") {
+    s.fallOut = false;
+    hurt("摔在尖刺上了！", h.x, h.y + 1);
+    return;
+  }
   if (t === "a") { grid[idx(h.x, h.y)] = "."; apples--; snakeGrow(s); sfx.eat(); burst(h.x, h.y, 7, "spark"); updateHUD(); }
   else if (t === "k") { grid[idx(h.x, h.y)] = "."; hasKey = true; sfx.key(); updateHUD(); }
-  else if (t === "^") { s.dropRemaining = 0; hurt("摔在尖刺上了！", h.x, h.y); return; }
   else if (t === "B") { triggerBomb(h.x, h.y); }
-  else if (t === "E" && apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; win(); return; }   // fallStep 已把头移入出口格
-  s.dropRemaining--;
+  else if (t === "E") {
+    if (apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; s.fallOut = false; win(); return; }
+    toast(apples > 0 ? "出口还没打开——先吃光所有苹果" : "门锁着——先找到钥匙！");
+  }
   if (s.dropRemaining <= 0 && s.fallOut) {
     s.fallOut = false;
     hurt("坠出场地了！", undefined, undefined, HEARTS_FALL);
@@ -1238,28 +1320,50 @@ function fallStep(s) {
   }
 }
 
-/* ---------- 卡死检测：无任何合法移动时判负并提示重玩（1 格宽死胡同等场景） ---------- */
+/* ---------- 卡死检测：无任何合法移动且无引信在燃烧时判负（1 格宽死胡同等场景） ---------- */
+// 用真实脖子位置（cells[1]）判断朝向，绝不用可能因撞墙而被改动的缓存 dir，避免误判 180° 回头
+function isReverseOf(s, d) {
+  if (s.cells.length < 2) return false;
+  const h = s.cells[0], n = s.cells[1];
+  // 同格叠放（重生后短暂叠身）时不限制反向
+  if (h.x === n.x && h.y === n.y) return false;
+  const vx = h.x - n.x, vy = h.y - n.y;
+  return d.dx === -vx && d.dy === -vy;
+}
+function dualSpotFor(s) {
+  const h = s.cells[0], hd = s.dir || DIRS.right;
+  const bx = -hd.dx, by = -hd.dy;
+  const sx = by !== 0 ? 1 : 0, sy = bx !== 0 ? 1 : 0;
+  // 只在蛇头紧邻的空格生成（身后优先、两侧次之），绝不隔两格穿墙把伙伴生到隔壁房间
+  const offs = [[bx, by], [bx + sx, by + sy], [bx - sx, by - sy], [hd.dx, hd.dy], [sx, sy], [-sx, -sy], [0, 1], [0, -1], [1, 0], [-1, 0]];
+  for (const d of offs) {
+    const nx = h.x + d[0], ny = h.y + d[1];
+    if (!inGrid(nx, ny) || grid[idx(nx, ny)] !== "." || occupied(nx, ny, s, true)) continue;
+    return { x: nx, y: ny };
+  }
+  return null;
+}
 function dirBlocked(s, dx, dy) {
   const h = s.cells[0], nx = h.x + dx, ny = h.y + dy;
   if (!inGrid(nx, ny)) return true;
   const t = grid[idx(nx, ny)];
   if (t === "#" || t === "^") return true;
   if (t === "E" && !(apples === 0 && (!levelHasKey || hasKey))) return true;
+  if (t === "D" && snakes.length < 2 && !dualSpotFor(s)) return true;   // 周围放不下伙伴的双头果不可走
   for (const c of s.cells) if (c.x === nx && c.y === ny) return true;
   for (const o of snakes) { if (o === s) continue; for (const c of o.cells) if (c.x === nx && c.y === ny) return true; }
   return false;
 }
 function snakeHasMove(s) {
-  if (s.cells.length > 1 && s.pendingEnter) return true;
   for (const name of ["up", "down", "left", "right"]) {
     const d = DIRS[name];
-    if (s.cells.length > 1 && d.dx === -s.dir.dx && d.dy === -s.dir.dy) continue;
+    if (isReverseOf(s, d)) continue;
     if (!dirBlocked(s, d.dx, d.dy)) return true;
   }
   return false;
 }
 function checkStuck() {
-  if (!alive || won || paused || !snakes.length || bombFuse) return;
+  if (!alive || won || paused || !snakes.length || bombFuses.length) return;
   if (snakes.some(s => s.dropRemaining > 0)) return;
   for (const s of snakes) if (snakeHasMove(s)) return;
   die("被堵死了！点「再来一次」重新开始");
@@ -1300,25 +1404,12 @@ function enterTile(p, snake) {
   }
   if (t === "D") {
     if (snakes.length < 2) {
-      // 在蛇头身后（头离开方向的反侧）找空位生成伙伴；找不到则双头果保留，不消耗。
-      // 候选顺序：身后 → 身后两侧 → 身后两格 → 任意邻格（不挑双头果本格）
-      const h = snake.cells[0], hd = snake.dir;
-      const bx = -hd.dx, by = -hd.dy;                    // 身后方向
-      const sx = by !== 0 ? 1 : 0, sy = bx !== 0 ? 1 : 0; // 侧向单位
-      const offs = [[bx, by],
-        [bx + sx, by + sy], [bx - sx, by - sy],
-        [bx * 2, by * 2], [bx * 2 + sx, by * 2 + sy], [bx * 2 - sx, by * 2 - sy],
-        [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2], [1, 1], [-1, 1], [1, -1], [-1, -1]];
-      let spot = null;
-      for (const d of offs) {
-        const nx = h.x + d[0], ny = h.y + d[1];
-        if (!inGrid(nx, ny) || (nx === p.x && ny === p.y)) continue;
-        if (grid[idx(nx, ny)] !== "." || occupied(nx, ny, snake, true)) continue;
-        spot = { x: nx, y: ny }; break;
-      }
+      const spot = dualSpotFor(snake);
       if (!spot) { toast("周围没有空位，伙伴没有出现"); return "blocked"; }
       grid[idx(p.x, p.y)] = ".";
-      snakes.push(makeSnake(spot.x, spot.y));
+      const partner = makeSnake(spot.x, spot.y);
+      partner.dir = DIRS.right;
+      snakes.push(partner);
       sfx.pair(); toast("伙伴加入！副蛇用方向键（或右侧摇杆）控制");
       document.getElementById("pad2").classList.remove("hidden");
       updateHUD();
@@ -1344,24 +1435,36 @@ function tryStep(si, dirName) {
   const snake = snakes[si]; if (!snake) return;
   const d = DIRS[dirName]; if (!d) return;
   const now = gameNow;
-  if (now - snake.lastStepAt < INPUT_MS) { if (!snake.pending) snake.pending = []; snake.pending.push(dirName); return; }  // 节流+缓冲（队列：多个方向依次执行）
+  if (now - snake.lastStepAt < INPUT_MS) {
+    if (!Array.isArray(snake.pending)) snake.pending = [];
+    // 队列上限 3：防止一次连发/注入大量输入后松手还自动走很久；首尾同向去重
+    if (snake.pending.length < 3 && snake.pending[snake.pending.length - 1] !== dirName) snake.pending.push(dirName);
+    return;
+  }
   doStep(si, d);
 }
 function doStep(si, d) {
   const snake = snakes[si];
-  if (snake.cells.length > 1 && d.dx === -snake.dir.dx && d.dy === -snake.dir.dy) return;  // 禁止 180° 回头
+  if (!snake || !alive || won) return;
+  if (isReverseOf(snake, d)) return;  // 禁止 180° 回头（按真实脖子格判定）
   const head = snake.cells[0];
   const nx = head.x + d.dx, ny = head.y + d.dy;
-  if (!inGrid(nx, ny)) { hurt("撞到边上了！"); return; }
+  if (!inGrid(nx, ny)) { snake.pending = null; hurt("撞到边上了！"); return; }
   // 自己的身体不允许进入（含尾巴让位前的那格）：转向被忽略，不转头、不移动、不扣心
   for (const c of snake.cells) if (c.x === nx && c.y === ny) return;
-  snake.dir = d;
   const t = grid[idx(nx, ny)];
   const grow = t === "a";
   const willPop = !grow;
   if (occupied(nx, ny, snake, willPop)) { hurt("撞到伙伴了！", nx, ny, HEARTS_BITE); return; }
+  const prevDir = snake.dir;
+  snake.dir = d;
   const pre = enterTile({ x: nx, y: ny }, snake);
-  if (pre) return;
+  if (pre) {
+    // 移动未发生（撞墙/尖刺/门关/无空位双头果）：朝向保持原样，避免撞墙后反方向被当成回头禁掉
+    snake.dir = prevDir;
+    if (pre === "hurt") snake.pending = null;
+    return;
+  }
   snake.prev = snake.cells.map(copyCell);
   snake.cells.unshift({ x: nx, y: ny });
   if (willPop) snake.cells.pop();
@@ -1509,10 +1612,12 @@ function drawTile(g, c, px, py, now, gx, gy) {
     const open = apples === 0 && (!levelHasKey || hasKey);
     drawGardenDoor(g, px, py, open, now);
   } else if (c === "B") {
-    const fused = bombFuse && bombFuse.cells.some(b => b.x === gx && b.y === gy);
+    let bf = null;
+    for (const f of bombFuses) if (f.cells.some(b => b.x === gx && b.y === gy)) { bf = f; break; }
+    const fused = !!bf;
     let rem = 0;
     if (fused) {
-      rem = Math.max(0, FUSE_MS - (now - bombFuse.at));
+      rem = Math.max(0, FUSE_MS - (now - bf.at));
       const glow = .5 + .5 * Math.sin(now / (rem < 1500 ? 65 : 120));
       g.fillStyle = `rgba(255,107,87,${.10 + .13 * glow})`;
       g.beginPath(); g.arc(px + CELL / 2, py + CELL / 2, CELL * (.58 + .08 * glow), 0, 7); g.fill();
@@ -1631,11 +1736,12 @@ function drawSnake(g, s, si, now) {
   }
 }
 function drawFuseCountdown(g, now) {
-  if (!bombFuse) return;
-  const rem = Math.max(0, FUSE_MS - (now - bombFuse.at));
+  if (!bombFuses.length) return;
+  for (const f of bombFuses) {
+  const rem = Math.max(0, FUSE_MS - (now - f.at));
   const sec = Math.max(1, Math.ceil(rem / 1000));
   let minX = COLS, maxX = -1, minY = ROWS, maxY = -1;
-  for (const c of bombFuse.cells) {
+  for (const c of f.cells) {
     minX = Math.min(minX, c.x); maxX = Math.max(maxX, c.x);
     minY = Math.min(minY, c.y); maxY = Math.max(maxY, c.y);
   }
@@ -1660,11 +1766,13 @@ function drawFuseCountdown(g, now) {
   g.shadowColor = col; g.shadowBlur = 12;
   g.fillText(String(sec), 0, 1);
   g.restore();
+  }
 }
-function draw(now) {
+function draw(now, dt) {
+  const fScale = dt !== undefined ? dt / (1000 / 60) : 1;
   ctx.save();
   ctx.clearRect(0, 0, W, H);
-  if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= .85; if (shake < .4) shake = 0; }
+  if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= Math.pow(.85, fScale); if (shake < .4) shake = 0; }
   ctx.fillStyle = "#fff8e9"; ctx.fillRect(0, 0, W, H);
   if (gardenBg) ctx.drawImage(gardenBg, 0, 0);
   else for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
@@ -1681,8 +1789,8 @@ function draw(now) {
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
     if (!paused) {
-      p.x += p.vx / 60; p.y += p.vy / 60; p.vy += 5; p.life -= 1 / 60;
-      p.rot += p.vr / 60;
+      p.x += p.vx / 60 * fScale; p.y += p.vy / 60 * fScale; p.vy += 5 * fScale; p.life -= fScale / 60;
+      p.rot += p.vr / 60 * fScale;
     }
     if (p.life <= 0) { if (!paused) particles.splice(i, 1); continue; }
     const alpha = Math.min(1, p.life * 2);
@@ -1716,26 +1824,35 @@ function draw(now) {
     const s = smoke[i], age = now - s.at;
     if (age < 0) continue;
     if (age > 900) { smoke.splice(i, 1); continue; }
-    s.x += s.vx / 60; s.y += s.vy / 60; s.vy *= .992;
+    if (!paused) { s.x += s.vx / 60 * fScale; s.y += s.vy / 60 * fScale; s.vy *= Math.pow(.992, fScale); }
     const size = s.size * (1 + age / 700);
     blit(ctx, "smoke", s.x - size / 2, s.y - size / 2, size, size, .6 * (1 - age / 900));
   }
 
   drawFuseCountdown(ctx, now);
-  if (flash > 0) { ctx.fillStyle = `rgba(255,80,60,${flash})`; ctx.fillRect(0, 0, W, H); flash -= .04; }
+  if (flash > 0) { ctx.fillStyle = `rgba(255,80,60,${flash})`; ctx.fillRect(0, 0, W, H); if (!paused) flash = Math.max(0, flash - .04 * fScale); }
   ctx.restore();
 }
 
 /* ---------- 主循环 ---------- */
 let lastT = performance.now();
+let lastPaint = -Infinity;
 function frame(now) {
-  const dt = Math.min(now - lastT, 100); lastT = now;
+  try { frameBody(now); } catch (err) { try { console.error(err); } catch (_) {} }
+  requestAnimationFrame(frame);   // 任何单次绘制异常都不允许杀死 rAF 主循环
+}
+function frameBody(now) {
+  const dt = Math.min(Math.max(0, now - lastT), 100); lastT = now;
+  if (screen !== "game" || document.hidden) return;  // 非对局/后台不重绘画布，省电
   if (!paused) gameNow += dt;              // 暂停时冻结游戏时间（引信/坠落/动画一并暂停）
-  if (screen === "game" && window.Arcade && Arcade.isActive()) {
+  if (window.Arcade && Arcade.isActive()) {
     Arcade.step(dt / 1000);
-    Arcade.render();
+    // 结算/暂停弹窗后画面静止，每 250ms 重绘一次背景即可
+    if (now - lastPaint >= 250 || (!Arcade.isResultShown || !Arcade.isResultShown()) && !paused) {
+      Arcade.render(); lastPaint = now;
+    }
   } else {
-    if (screen === "game" && alive && !won && !paused) {
+    if (alive && !won && !paused) {
       updateBombFuse();
       // 重力下落步进
       for (const s of snakes) {
@@ -1751,24 +1868,16 @@ function frame(now) {
           if (s.pending && gameNow - s.lastStepAt >= INPUT_MS) {
             const d = Array.isArray(s.pending) ? s.pending.shift() : s.pending;
             if (!Array.isArray(s.pending) || !s.pending.length) s.pending = null;
-            tryStepByIdx(s, d);
+            if (DIRS[d]) doStep(snakes.indexOf(s), DIRS[d]);
           }
         }
       }
       if (snakes.every(s => !s.pending) && !snakes.some(s => s.dropRemaining > 0)) checkStuck();
     }
-    if (screen === "game") { updateFuseHUD(); draw(gameNow); }
+    if (!paused && !(alive === false || won) || now - lastPaint >= 250) {
+      updateFuseHUD(); draw(gameNow, paused ? 0 : dt); lastPaint = now;
+    }
   }
-  requestAnimationFrame(frame);
-}
-function tryStepByIdx(s, dirName) {
-  const d = DIRS[dirName]; if (!d) return;
-  if (gameNow - s.lastStepAt < INPUT_MS) {
-    if (!Array.isArray(s.pending)) s.pending = [s.pending].filter(Boolean);
-    if (s.pending[s.pending.length - 1] !== dirName) s.pending.push(dirName);
-    return;
-  }
-  doStep(snakes.indexOf(s), d);
 }
 requestAnimationFrame(frame);
 
@@ -1789,41 +1898,61 @@ function onDown(el, fn) {
 function onUp(el, fn) {
   if (HAS_POINTER) {
     el.addEventListener("pointerup", fn);
-    el.addEventListener("pointerleave", fn);
     el.addEventListener("pointercancel", fn);
     return;
   }
   el.addEventListener("mouseup", fn);
-  el.addEventListener("mouseleave", fn);
   el.addEventListener("touchend", fn);
   el.addEventListener("touchcancel", fn);
 }
-function pointOf(e) {
-  const t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
-  return { x: t.clientX, y: t.clientY };
+function pointOf(e, pid) {
+  if (e.changedTouches && e.changedTouches.length) {
+    for (let i = 0; i < e.changedTouches.length; i++) {
+      const t = e.changedTouches[i];
+      if (pid === undefined || t.identifier === pid) return { x: t.clientX, y: t.clientY, pid: t.identifier };
+    }
+    const t0 = e.changedTouches[0];
+    return { x: t0.clientX, y: t0.clientY, pid: t0.identifier };
+  }
+  if (e.touches && e.touches.length) {
+    const t = e.touches[0];
+    return { x: t.clientX, y: t.clientY, pid: t.identifier };
+  }
+  return { x: e.clientX, y: e.clientY, pid: e.pointerId !== undefined ? e.pointerId : "mouse" };
 }
+window.addEventListener("contextmenu", e => { if (e.target && e.target.closest("#wrap")) e.preventDefault(); });
 
 document.querySelectorAll(".dbtn").forEach(b => {
   const si = Number(b.dataset.s), dir = b.dataset.dir;
-  onDown(b, e => { e.preventDefault(); pressDir(si, dir); });
+  onDown(b, e => { if (e.cancelable) e.preventDefault(); pressDir(si, dir); });
 });
 
 let swipe = null;
 onDown(cv, e => {
   if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.pointerDown(e); return; }
-  const p = pointOf(e); swipe = { x: p.x, y: p.y };
+  if (swipe) return;   // 只跟踪第一根手指
+  const p = pointOf(e);
+  swipe = { x: p.x, y: p.y, pid: p.pid };
 });
 onUp(cv, e => {
   if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.pointerUp(e); return; }
   if (!swipe) return;
-  const p = pointOf(e);
-  const dx = p.x - swipe.x, dy = p.y - swipe.y; swipe = null;
-  if (Math.abs(dx) < 24 && Math.abs(dy) < 24) return;
+  const p = pointOf(e, swipe.pid);
+  // 非跟踪手指抬起时忽略；触屏 touchend 未匹配到本指则不清除
+  if (p.pid !== swipe.pid) return;
+  const dx = (p.x - swipe.x) * (W / Math.max(1, cv.getBoundingClientRect().width));
+  const dy = (p.y - swipe.y) * (H / Math.max(1, cv.getBoundingClientRect().height));
+  swipe = null;
+  if (Math.abs(dx) < 18 && Math.abs(dy) < 18) return;
   const dir = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : (dy > 0 ? "down" : "up");
   pressDir(0, dir);
 });
 
 window.addEventListener("keydown", e => {
+  if (e.target && (e.target.tagName === "TEXTAREA" || e.target.tagName === "INPUT")) {
+    if (e.key === "Escape") { document.getElementById("ioModal").classList.add("hidden"); e.target.blur(); }
+    return;
+  }
   if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.onKey(e); return; }
   if (screen === "game" && (e.key === "p" || e.key === "P" || e.key === "Escape")) { e.preventDefault(); togglePause(); return; }
   if (screen !== "game" || paused) return;
@@ -1835,12 +1964,19 @@ window.addEventListener("keydown", e => {
     if (!e.repeat) pressDir(snakes.length > 1 ? 1 : 0, arrows[e.key]);
   }
   else if (e.key === "r" || e.key === "R") restartLevel();
-  else if (e.key === "n" || e.key === "N") { if (won && levelIdx >= 0) loadLevel(Math.min(levelIdx + 1, LEVELS.length - 1)); }
+  else if (e.key === "n" || e.key === "N") { if (won && levelIdx >= 0 && levelIdx + 1 < LEVELS.length) loadLevel(levelIdx + 1); }
 });
 
 window.onBackKey = () => {
+  if (!document.getElementById("ioModal").classList.contains("hidden")) { document.getElementById("ioModal").classList.add("hidden"); return "handled"; }
   if (!document.getElementById("helpScreen").classList.contains("hidden")) { hideHelp(); return "handled"; }
+  if (window.Arcade && Arcade.isActive()) {
+    if (Arcade.isResultShown && Arcade.isResultShown()) { showScreen("home"); return "handled"; }
+    if (paused) { togglePause(false); return "handled"; }
+    togglePause(true); return "handled";
+  }
   if (paused) { togglePause(false); return "handled"; }
+  if (screen === "game" && (alive || won)) { togglePause(true); return "handled"; }
   if (screen === "game" || screen === "editor" || screen === "skin") { showScreen("home"); return "handled"; }
   return "";
 };
@@ -1883,8 +2019,16 @@ document.getElementById("btnPlay").addEventListener("click", () => {
   if (window.Arcade && Arcade.getHomeMode() !== "classic") { Arcade.playSelected(); return; }
   loadLevel(Math.min(save.unlocked, LEVELS.length) - 1);
 });
-document.getElementById("btnRetry").addEventListener("click", restartLevel);
-document.getElementById("btnHome").addEventListener("click", () => showScreen("home"));
+// 轻量两步确认：避免移动端误触小图标直接丢关，不用原生 confirm 弹窗
+const confirmArmed = {};
+function confirmTwice(key, hint, fn) {
+  const now = Date.now();
+  if (confirmArmed[key] && now - confirmArmed[key] < 2000) { confirmArmed[key] = 0; fn(); return; }
+  confirmArmed[key] = now;
+  toast(hint);
+}
+document.getElementById("btnRetry").addEventListener("click", () => confirmTwice("retry", "再点一次「重玩」将重新开始本关", restartLevel));
+document.getElementById("btnHome").addEventListener("click", () => confirmTwice("home", "再点一次「主页」返回（本关进度不保留）", () => showScreen("home")));
 document.getElementById("btnPause").addEventListener("click", () => togglePause());
 document.getElementById("btnResume").addEventListener("click", () => togglePause(false));
 document.getElementById("btnPauseRetry").addEventListener("click", () => { paused = false; restartLevel(); });
@@ -1939,8 +2083,13 @@ const ED_CELL = 24;
   });
 })();
 function edRender() {
-  edCtx.fillStyle = GARDEN.floorA; edCtx.fillRect(0, 0, edCv.width, edCv.height);
-  const savedA = apples, savedK = hasKey, savedLHK = levelHasKey, savedF = bombFuse;
+  edCtx.save();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (edCv.width !== Math.round(552 * dpr)) { edCv.width = Math.round(552 * dpr); edCv.height = Math.round(264 * dpr); }
+  edCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  edCtx.fillStyle = GARDEN.floorA; edCtx.fillRect(0, 0, 552, 264);
+  const savedA = apples, savedK = hasKey, savedLHK = levelHasKey, savedF = bombFuses;
+  const edApples = edGrid.filter(c => c === "a").length, edKey = edGrid.includes("k");
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
     edCtx.fillStyle = (x + y) % 2 ? GARDEN.floorB : GARDEN.floorA;
     edCtx.fillRect(x * ED_CELL, y * ED_CELL, ED_CELL, ED_CELL);
@@ -1950,7 +2099,7 @@ function edRender() {
     if (c === "." ) continue;
     if (c === "S" || c === "2") {
       edCtx.fillStyle = c === "S" ? "#5f8f52" : "#8a5a86";
-      edCtx.fillRect(x * ED_CELL + 3, y * ED_CELL + 3, ED_CELL - 6, ED_CELL - 6);
+      rr(edCtx, x * ED_CELL + 3, y * ED_CELL + 3, ED_CELL - 6, ED_CELL - 6, 5); edCtx.fill();
       edCtx.fillStyle = "#fffdf4"; edCtx.font = "bold 13px sans-serif";
       edCtx.textAlign = "center"; edCtx.textBaseline = "middle";
       edCtx.fillText(c === "S" ? "起" : "伴", x * ED_CELL + ED_CELL / 2, y * ED_CELL + ED_CELL / 2);
@@ -1958,47 +2107,150 @@ function edRender() {
       edCtx.save();
       edCtx.translate(x * ED_CELL, y * ED_CELL);
       edCtx.scale(ED_CELL / CELL, ED_CELL / CELL);
-      apples = edGrid.filter(c2 => c2 === "a").length;
-      hasKey = false; levelHasKey = edGrid.includes("k"); bombFuse = null;
+      apples = edApples; hasKey = false; levelHasKey = edKey; bombFuses = [];
       drawTile(edCtx, c, 0, 0, 0, x, y);
       edCtx.restore();
     }
   }
-  apples = savedA; hasKey = savedK; levelHasKey = savedLHK; bombFuse = savedF;
+  apples = savedA; hasKey = savedK; levelHasKey = savedLHK; bombFuses = savedF;
+  edCtx.restore();
 }
-function edPaint(e) {
-  if (e && e.cancelable) e.preventDefault();
+let edPainting = false;
+function edCellAt(e, pid) {
   const r = edCv.getBoundingClientRect();
-  const p = pointOf(e);
-  const s = edCv.width / r.width;
-  const x = Math.floor((p.x - r.left) * s / ED_CELL);
-  const y = Math.floor((p.y - r.top) * s / ED_CELL);
-  if (!inGrid(x, y)) return;
-  if (edBrush === "S" || edBrush === "2")
-    for (let i = 0; i < edGrid.length; i++) if (edGrid[i] === edBrush) edGrid[i] = ".";
-  edGrid[idx(x, y)] = edBrush;
+  const p = pointOf(e, pid);
+  const s = 552 / Math.max(1, r.width);   // 统一按逻辑 552x264 换算，与 DPR 无关
+  return {
+    x: Math.floor((p.x - r.left) * s / ED_CELL),
+    y: Math.floor((p.y - r.top) * s / ED_CELL),
+    pid: p.pid
+  };
+}
+function edPaintCell(c) {
+  if (!c || !inGrid(c.x, c.y)) return;
+  if (edBrush === "S" || edBrush === "2") {
+    for (let i = 0; i < edGrid.length; i++) if (edGrid[i] === edBrush && i !== idx(c.x, c.y)) edGrid[i] = ".";
+  }
+  edGrid[idx(c.x, c.y)] = edBrush;
   edRender();
 }
-/* 和经典模式共用 pointer/touch/mouse 回退，兼容旧 WebView */
-onDown(edCv, edPaint);
-document.getElementById("edClear").addEventListener("click", () => { edGrid.fill("."); edRender(); });
+onDown(edCv, e => {
+  if (e && e.cancelable) e.preventDefault();
+  edPainting = true;
+  edPaintCell(edCellAt(e));
+});
+if (HAS_POINTER) {
+  edCv.addEventListener("pointermove", e => { if (edPainting) { if (e.cancelable) e.preventDefault(); edPaintCell(edCellAt(e)); } });
+  window.addEventListener("pointerup", () => { edPainting = false; });
+  window.addEventListener("pointercancel", () => { edPainting = false; });
+} else {
+  edCv.addEventListener("touchmove", e => { if (edPainting && e.cancelable) e.preventDefault(); if (edPainting) edPaintCell(edCellAt(e)); });
+  edCv.addEventListener("mousemove", e => { if (edPainting) edPaintCell(edCellAt(e)); });
+  window.addEventListener("mouseup", () => { edPainting = false; });
+  window.addEventListener("touchend", () => { edPainting = false; });
+}
+document.getElementById("edClear").addEventListener("click", () => confirmTwice("edClear", "再点一次「清空」确认清空画布", () => { edGrid = new Array(COLS * ROWS).fill("."); edRender(); toast("画布已清空"); }));
 document.getElementById("edBack").addEventListener("click", () => showScreen("home"));
-document.getElementById("btnEditor").addEventListener("click", () => showScreen("editor"));
+document.getElementById("btnEditor").addEventListener("click", () => {
+  // 空白画布且已有存档时自动带出上次关卡，方便继续编辑；也可点「载入已存」
+  const mine = loadCustom();
+  if (mine && !edGrid.includes("S") && !edGrid.includes("E") && !edGrid.includes("a")) {
+    edGrid = mine.map.join("").split("");
+    edGravity = mine.gravity;
+    document.getElementById("edGravityLabel").textContent = "重力:" + (edGravity ? "开" : "关");
+  }
+  showScreen("editor");
+});
+document.getElementById("edLoadMine").addEventListener("click", () => {
+  const mine = loadCustom();
+  if (!mine) { toast("还没有保存过「我的关卡」"); return; }
+  edGrid = mine.map.join("").split("");
+  edGravity = mine.gravity;
+  document.getElementById("edGravityLabel").textContent = "重力:" + (edGravity ? "开" : "关");
+  edRender(); toast("已载入「我的关卡」");
+});
 
+function edRows() {
+  const rows = [];
+  for (let y = 0; y < ROWS; y++) rows.push(edGrid.slice(y * COLS, y * COLS + COLS).join(""));
+  return rows;
+}
+/* 轻量可达性校验：墙#阻挡（紧贴炸弹 B 的墙可被炸开视为可通过），检查出口/苹果/钥匙可达；重力关禁止出生点直接坠场 */
+function edValidate() {
+  if (!edGrid.includes("E")) return "至少要放一个出口 E！";
+  let sx = -1, sy = -1;
+  for (let i = 0; i < edGrid.length; i++) if (edGrid[i] === "S") { sx = i % COLS; sy = Math.floor(i / COLS); break; }
+  if (sx < 0) {
+    for (let i = 0; i < edGrid.length; i++) if (edGrid[i] === ".") { sx = i % COLS; sy = Math.floor(i / COLS); edGrid[i] = "S"; edRender(); break; }
+  }
+  if (edGravity) {
+    // 出生点所在列下方若一路通到底边，出生即坠场循环扣心
+    let grounded = false;
+    for (let yy = sy + 1; yy < ROWS; yy++) {
+      const t = edGrid[idx(sx, yy)];
+      if (t === "#") { grounded = true; break; }
+    }
+    if (!grounded) return "重力模式下起点下方没有墙支撑，出生会直接坠场！请垫墙";
+  }
+  const appleTotal = edGrid.filter(c => c === "a").length;
+  const hasKeyTile = edGrid.includes("k");
+  function walk(allowBombs, doorOpen) {
+    const seen = new Uint8Array(COLS * ROWS);
+    const q = [[sx, sy]]; seen[idx(sx, sy)] = 1;
+    while (q.length) {
+      const [cx, cy] = q.shift();
+      for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const nx = cx + dx, ny = cy + dy;
+        if (!inGrid(nx, ny) || seen[idx(nx, ny)]) continue;
+        const t = edGrid[idx(nx, ny)];
+        if (t === "^") continue;
+        if (t === "E" && !doorOpen) continue;   // 门没开不能穿过门去够门后的苹果/钥匙
+        if (t === "#") {
+          if (!allowBombs) continue;
+          // 炸弹须可达才能被点燃，墙贴着该炸弹才可被炸开
+          let nearLitBomb = false;
+          for (const [bdx, bdy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            if (inGrid(nx + bdx, ny + bdy) && edGrid[idx(nx + bdx, ny + bdy)] === "B" && reachableBombs.has(idx(nx + bdx, ny + bdy))) { nearLitBomb = true; break; }
+          }
+          if (!nearLitBomb) continue;
+        }
+        seen[idx(nx, ny)] = 1; q.push([nx, ny]);
+      }
+    }
+    return seen;
+  }
+  const baseSeen = walk(false, false);
+  const reachableBombs = new Set();
+  baseSeen.forEach((v, i) => { if (v && edGrid[i] === "B") reachableBombs.add(i); });
+  // 第一轮：不开门（炸弹可达则可炸墙），看苹果/钥匙是否够得齐
+  let preSeen = reachableBombs.size ? walk(true, false) : baseSeen;
+  let missingItems = 0, sCount = 0;
+  for (let i = 0; i < edGrid.length; i++) {
+    if (edGrid[i] === "S") sCount++;
+    if ((edGrid[i] === "a" || edGrid[i] === "k") && !preSeen[i]) missingItems++;
+  }
+  // 第二轮：假设所有苹果/钥匙都拿齐、门已打开，出口格本身必须可达
+  const openSeen = walk(true, true);
+  let exitReach = false;
+  for (let i = 0; i < edGrid.length; i++) if (edGrid[i] === "E" && openSeen[i]) exitReach = true;
+  if (sCount > 1) return "起点「起」只能有一个（多余的可擦掉）";
+  if (!exitReach) return "出口走不到！请清理挡路墙或尖刺";
+  if (missingItems > 0) return "有 " + missingItems + " 个苹果/钥匙被墙封死吃不到（需与起点连通或可靠近可达炸弹炸开墙）";
+  return null;
+}
 function edToLevel() {
-  let map = [];
-  for (let y = 0; y < ROWS; y++) map.push(edGrid.slice(y * COLS, y * COLS + COLS).join(""));
-  if (!edGrid.includes("E")) { toast("至少要放一个出口！"); return null; }
-  if (!edGrid.includes("S")) map = map.map((r, y) => y === 5 ? r.slice(0, 2) + "S" + r.slice(3) : r);
-  return { name: "自定义试玩", reward: 5, map, gravity: edGravity };
+  const err = edValidate();
+  if (err) { toast(err); return null; }
+  return { name: "自定义试玩", reward: 5, map: edRows(), gravity: edGravity };
 }
 document.getElementById("edTest").addEventListener("click", () => {
   const lv = edToLevel(); if (lv) startLevel(lv, -1);
 });
 document.getElementById("edSave").addEventListener("click", () => {
   const lv = edToLevel(); if (!lv) return;
-  lv.name = "我的关卡";
-  saveCustom(lv); toast("已保存到「我的关卡」");
+  const doSave = () => { lv.name = "我的关卡"; saveCustom(lv); toast("已保存到「我的关卡」"); };
+  if (loadCustom()) confirmTwice("edSave", "已有我的关卡，再点一次「保存」覆盖", doSave);
+  else doSave();
 });
 document.getElementById("edExport").addEventListener("click", () => {
   let map = [];
@@ -2037,18 +2289,26 @@ document.getElementById("ioCopy").addEventListener("click", () => {
   toast(ok ? "已复制到剪贴板" : "复制失败，请长按选择文本");
 });
 document.getElementById("ioOk").addEventListener("click", () => {
+  let lv = null;
   try {
-    const lv = JSON.parse(document.getElementById("ioText").value);
-    if (!Array.isArray(lv.map) || !lv.map.length) throw new Error("bad map");
-    edGrid.fill(".");
-    normalizeMap(lv.map).forEach((row, y) => {
-      for (let x = 0; x < COLS; x++) edGrid[idx(x, y)] = row[x] || ".";
-    });
+    const raw = JSON.parse(document.getElementById("ioText").value);
+    if (!raw || typeof raw !== "object" || !Array.isArray(raw.map)) throw new Error("bad map");
+    if (raw.map.length > ROWS * 2) throw new Error("too many rows");
+    lv = sanitizeLevel(raw, "自定义关卡");
+    if (!lv) throw new Error("bad map");
+  } catch (e) {
     document.getElementById("ioModal").classList.add("hidden");
-    edGravity = !!lv.gravity;
-    document.getElementById("edGravityLabel").textContent = "重力:" + (edGravity ? "开" : "关");
-    edRender(); toast("导入成功！");
-  } catch (e) { toast("JSON 解析失败"); }
+    toast("导入失败：JSON 格式不正确（原有画布未改动）");
+    return;
+  }
+  // 先完整校验并构造新数组，成功后再一次性替换画布，绝不半途改坏
+  const next = lv.map.join("").split("");
+  edGrid = next;
+  document.getElementById("ioModal").classList.add("hidden");
+  document.getElementById("ioText").blur();
+  edGravity = lv.gravity;
+  document.getElementById("edGravityLabel").textContent = "重力:" + (edGravity ? "开" : "关");
+  edRender(); toast("导入成功！点「试玩」或「保存」");
 });
 
 buildGardenScene();
@@ -2113,23 +2373,31 @@ document.getElementById("btnSkin").addEventListener("click", () => showScreen("s
 document.getElementById("btnSkinBack").addEventListener("click", () => showScreen("home"));
 
 /* ---------- 自适应缩放 ---------- */
+let curScale = 1;
 function fit() {
   const st = document.getElementById("stage");
   const vw = st.clientWidth || window.innerWidth || W;
   const vh = st.clientHeight || window.innerHeight || H;
   const s = Math.min(vw / W, vh / H) || 1;
+  curScale = s;
   const wrap = document.getElementById("wrap");
   wrap.style.width = W * s + "px"; wrap.style.height = H * s + "px";
   cv.style.width = W * s + "px"; cv.style.height = H * s + "px";
-  // 大屏时画布放大了但 HTML 界面不跟随：用 zoom 让 HUD/按钮/首页按同比例放大（上限 2 倍）
-  const u = Math.min(2, Math.max(1, s));
+  // 后备像素跟随实际 CSS 显示尺寸与 DPR（上限 2560px 宽，兼顾清晰度与填充率/发热）
+  const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+  const bw = Math.min(2560, Math.round(W * s * dpr)), bh = Math.round(bw * H / W);
+  if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+  ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
+  // 大屏时画布放大了 HTML 界面用 zoom 跟随（上限 2.4 倍）；窄窗口时首页靠矮屏 media query 适配，HUD 单独跟随 s 防横向溢出
+  const u = Math.min(2.4, Math.max(1, s));
+  const uHud = s < 1 ? Math.max(0.6, s) : u;
   // 两行方向键（约 152px，zoom 后更高）会压到棋盘底边时，自动压成单行
   const boardBottom = (TOP + ROWS * CELL) * s;
-  const padTop = H * s - 154 * u;
+  const padTop = H * s - 154 * uHud;
   document.getElementById("gameUI").classList.toggle("compact-pads", padTop < boardBottom + 4);
   for (const id of ["homeScreen", "winScreen", "loseScreen", "helpScreen", "skinScreen", "gameUI", "arcadeUI"]) {
     const el = document.getElementById(id);
-    if (el) el.style.zoom = u;
+    if (el) el.style.zoom = id === "gameUI" ? uHud : u;
   }
 }
 function fitEditor() {
@@ -2145,7 +2413,20 @@ function fitEditor() {
   inner.style.transform = "scale(" + k + ")";
 }
 window.addEventListener("resize", () => { fit(); fitEditor(); }); fit();
-document.addEventListener("visibilitychange", () => { lastT = performance.now(); });
+document.addEventListener("visibilitychange", () => {
+  lastT = performance.now();
+  if (document.hidden) {
+    // 切后台自动暂停并挂起音频，回前台不会白白掉引信/撞墙
+    if (screen === "game" && alive && !won && !paused) togglePause(true);
+    try { if (actx && actx.state === "running") actx.suspend(); } catch (e) {}
+  }
+});
+window.addEventListener("blur", () => {
+  if (screen === "game" && !(window.Arcade && Arcade.isActive()) && alive && !won && !paused) togglePause(true);
+  swipe = null;
+});
+window.addEventListener("pointerup", () => { swipe = null; });
+window.addEventListener("mouseup", () => { swipe = null; });
 </script>
 <script src="arcade.js"></script>
 </body>

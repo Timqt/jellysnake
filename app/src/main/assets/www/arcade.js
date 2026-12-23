@@ -20,6 +20,12 @@
   var pointerSteer = null;
   var flight = null, landing = null;
 
+  var HAS_PTR = "PointerEvent" in window;
+  function pointerIdOf(e) {
+    if (e.changedTouches && e.changedTouches.length) return "t" + e.changedTouches[0].identifier;
+    return e.pointerId !== undefined ? e.pointerId : "mouse";
+  }
+
   var BEST_KEY = "jelly_arcade_v1";
   var best = {};
   try {
@@ -48,8 +54,8 @@
     var fallback = { hi: "#D8FFEC", light: "#8CF6C5", mid: "#45DE9B", deep: "#16A96B", edge: "#074532" };
     try {
       var reg = window.JELLY_SNAKE_SKINS;
-      if (reg && reg.byId && reg.byId[save.skin]) return reg.byId[save.skin];
-      if (reg && reg.get) return reg.get("mint");
+      if (reg && reg.get) { var g = reg.get(save.skin); if (g && g.light && g.mid) return g; }
+      if (reg && reg.byId && Object.prototype.hasOwnProperty.call(reg.byId, save.skin)) return reg.byId[save.skin];
     } catch (e) {}
     return fallback;
   }
@@ -374,6 +380,17 @@
   ];
   function laneY(i) { return FLIGHT_TOP + i * FLIGHT_LANE_H; }
 
+  function flightScore(f) {
+    return Math.floor(f.dist / 10) * 2 + f.starCount * 10 + 100 + f.hearts;
+  }
+  function flightStars(f) {
+    var starGoal = Math.ceil(f.L.target / 700);
+    var stars = 1;
+    if (f.hearts >= 80) stars++;
+    if (f.starCount >= starGoal) stars++;
+    return stars;
+  }
+
   function startFlight(i) {
     var L = FLIGHT_LEVELS[i];
     var f = {
@@ -382,6 +399,7 @@
       hist: [], obs: [], stars: [], parts: [], floats: [],
       hearts: 100, score: 0, starCount: 0, inv: 0, shake: 0, flash: 0,
       waveAt: 1.1, freeLane: 2, lastLaneAt: -1, finishAt: -1, bodyLen: 10,
+      lockedScore: -1, lockedStars: 0,
       bump: 0, bumpDir: 0
     };
     for (var k = 0; k < 120; k++) {
@@ -525,6 +543,10 @@
 
     if (f.dist >= f.L.target && f.finishAt < 0) {
       f.finishAt = f.t;
+      // 冲线瞬间就锁定并保存成绩：即使 1 秒庆祝期退出也不会丢最佳分
+      f.lockedScore = flightScore(f);
+      f.lockedStars = flightStars(f);
+      setBest("flight", idx, f.lockedScore);
       for (var k = 0; k < 5; k++) {
         burst(F_HEAD_X + rand(0, 90), headY + rand(-60, 60), 14, "#ffd34e", 260);
       }
@@ -720,14 +742,8 @@
   function endFlight(won) {
     if (resultShown) return;
     var f = flight;
-    var starGoal = Math.ceil(f.L.target / 700);
-    var stars = 0;
-    if (won) {
-      stars = 1;
-      if (f.hearts >= 80) stars++;
-      if (f.starCount >= starGoal) stars++;
-    }
-    var score = Math.floor(f.dist / 10) * 2 + f.starCount * 10 + (won ? 100 : 0) + f.hearts;
+    var stars = won ? (f.lockedStars || flightStars(f)) : 0;
+    var score = won && f.lockedScore >= 0 ? f.lockedScore : (Math.floor(f.dist / 10) * 2 + f.starCount * 10 + (won ? 100 : 0) + f.hearts);
     if (won) setBest("flight", idx, score);
     var prevBest = Math.max(getBest("flight", idx), won ? score : 0);
     showArcResult({
@@ -738,7 +754,7 @@
       line: "得分 " + score + " · 星星 " + f.starCount + " · 生命 " + f.hearts + "/100",
       best: "最佳 " + prevBest,
       canNext: won && idx < FLIGHT_LEVELS.length - 1,
-      hint: won ? "多收集星星、少受伤，可以拿到 3 颗星！" : "别灰心，再来一次！",
+      hint: won ? "多收集星星、保持生命 80 以上，可以拿到 3 颗星！" : "别灰心，再来一次！",
       nextMode: "flight",
       nextIdx: idx + 1
     });
@@ -770,7 +786,8 @@
     }
 
     var finalY = y + L.finalGap;
-    pads.push({ x: 512, y: finalY, w: 560, hit: false, idx: pads.length, final: true });
+    // 最终地面画满全屏，碰撞也按全宽算：落在两侧草地上同样算安全着陆（靠近花园门中心有额外奖励）
+    pads.push({ x: 512, y: finalY, w: W + 40, gateW: 560, hit: false, idx: pads.length, final: true });
     var segCount = pads.length - 1;
 
     for (var h = 0; h < L.hazards; h++) {
@@ -810,7 +827,7 @@
       state: "falling", landedAt: 0, landPad: null,
       inv: 0, shake: 0, flash: 0, parts: [], floats: [],
       pads: pads, hazards: hazards, stars: stars, winds: winds,
-      finalY: finalY, finishAt: -1, finished: false
+      finalY: finalY, finishAt: -1, finished: false, lockedScore: -1, lockedStars: 0
     };
     renderHud("landing", 100, 0, "着陆 0/" + L.pads, 0, "下降 0%");
   }
@@ -828,8 +845,8 @@
     var off = Math.abs(l.x - p.x);
     var bonus = 10, label = "着陆 +10", color = "#5f8f52";
     if (p.final) {
-      bonus = 150;
-      label = "安全着陆！";
+      bonus = off <= 280 ? 150 : 120;
+      label = off <= 280 ? "安全着陆！" : "草地着陆！";
       color = "#4f8a3f";
       l.finished = true;
       l.finishAt = l.t;
@@ -855,6 +872,12 @@
       l.shake = 4;
     }
     l.score += bonus;
+    if (p.final) {
+      // 落地瞬间锁定并保存最佳分与星级
+      l.lockedScore = l.score + l.hearts + 150;
+      l.lockedStars = landingStars(l);
+      setBest("landing", idx, l.lockedScore);
+    }
     burst(l.x, p.y - l.cam - 6, 16, p.final ? "#ffd34e" : "#d8f7c0", 220);
     floatText(clamp(l.x + 100, 110, W - 110), p.y - l.cam - 40, label, color);
   }
@@ -1301,16 +1324,18 @@
     }
   }
 
+  function landingStars(l) {
+    var stars = 1;
+    if (l.padsLanded >= Math.ceil(l.L.pads * .6)) stars++;
+    if (l.padsLanded >= l.L.pads) stars++;
+    return stars;
+  }
+
   function endLanding(won, reason) {
     if (resultShown) return;
     var l = landing;
-    var score = l.score + l.hearts + (won ? 150 : 0);
-    var stars = 0;
-    if (won) {
-      stars = 1;
-      if (l.padsLanded >= Math.ceil(l.L.pads * .6)) stars++;
-      if (l.padsLanded >= l.L.pads) stars++;
-    }
+    var score = won && l.lockedScore >= 0 ? l.lockedScore : (l.score + l.hearts + (won ? 150 : 0));
+    var stars = won ? (l.lockedStars || landingStars(l)) : 0;
     if (won) setBest("landing", idx, score);
     var prevBest = Math.max(getBest("landing", idx), won ? score : 0);
     showArcResult({
@@ -1321,7 +1346,7 @@
       line: "得分 " + score + " · 着陆 " + l.padsLanded + "/" + l.L.pads + " · 完美 " + l.perfect,
       best: "最佳 " + prevBest,
       canNext: won && idx < LANDING_LEVELS.length - 1,
-      hint: won ? "每个花台都踩到花心，可以拿到 3 颗星！" : "按住左右，对准花台再落下去～",
+      hint: won ? "尽量踩到沿途所有花台，可以拿到 3 颗星！" : "按住左右，对准花台再落下去～",
       nextMode: "landing",
       nextIdx: idx + 1
     });
@@ -1489,9 +1514,19 @@
   /* ---------- 输入 ---------- */
   function clearAllHeld() {
     held.up = held.down = held.left = held.right = false;
+    for (var k in dirPointers) dirPointers[k] = {};
     pointerSteer = null;
+    steerPid = null;
     var acts = document.querySelectorAll("#arcControls .act");
     for (var i = 0; i < acts.length; i++) acts[i].classList.remove("act");
+  }
+
+  // 每个方向记录按住它的指针 ID，多指同时按多个键或按住 A 键松 B 指都不会互相打断
+  var dirPointers = { up: {}, down: {}, left: {}, right: {} };
+  function syncHeld() {
+    for (var k in dirPointers) {
+      held[k] = Object.keys(dirPointers[k]).length > 0;
+    }
   }
 
   function bindCtrl(id, dir) {
@@ -1499,54 +1534,84 @@
     if (!b) return;
     function down(e) {
       if (e && e.cancelable) e.preventDefault();
-      held[dir] = true;
-      if (mode === "flight") {
+      var pid = e ? pointerIdOf(e) : ("k" + dir);
+      if (dirPointers[dir][pid]) return;
+      dirPointers[dir][pid] = true;
+      syncHeld();
+      if (mode === "flight" && active && !resultShown && !paused) {
         if (dir === "up") moveFlight(-1);
         if (dir === "down") moveFlight(1);
       }
       b.classList.add("act");
     }
-    function up() {
-      held[dir] = false;
-      b.classList.remove("act");
+    function up(e) {
+      var pid = e ? pointerIdOf(e) : ("k" + dir);
+      delete dirPointers[dir][pid];
+      syncHeld();
+      if (!held[dir]) b.classList.remove("act");
     }
-    b.addEventListener("pointerdown", function (e) { b._down = true; down(e); });
-    b.addEventListener("pointerup", function () { b._down = false; up(); });
-    b.addEventListener("pointercancel", function () { b._down = false; up(); });
-    // 点击兜底：只有没有走过 pointer 按压路径时（旧 WebView 无 Pointer Events）才合成一次按压
-    b.addEventListener("click", function () {
-      if (b._down || b._pointerUsed) return;
-      down();
-      setTimeout(up, 80);
-    });
-    b._down = false; b._pointerUsed = false;
-    b.addEventListener("pointerdown", function () { b._pointerUsed = true; });
+    if (HAS_PTR) {
+      b.addEventListener("pointerdown", function (e) {
+        try { if (b.setPointerCapture) b.setPointerCapture(e.pointerId); } catch (_) {}
+        down(e);
+      });
+      b.addEventListener("pointerup", function (e) {
+        up(e);
+        try { if (b.releasePointerCapture && b.hasPointerCapture(e.pointerId)) b.releasePointerCapture(e.pointerId); } catch (_) {}
+      });
+      b.addEventListener("pointercancel", up);
+      b.addEventListener("lostpointercapture", up);   // 仅捕获丢失（如弹窗/切后台）时兜底释放，滑出按钮不松手
+    } else {
+      b.addEventListener("touchstart", down, { passive: false });
+      b.addEventListener("touchend", up);
+      b.addEventListener("touchcancel", up);
+      b.addEventListener("mousedown", down);
+      b.addEventListener("mouseup", up);
+      b.addEventListener("mouseleave", up);
+    }
   }
 
-  function logicalPoint(e) {
-    var t = (e.touches && e.touches[0]) || (e.changedTouches && e.changedTouches[0]) || e;
+  function logicalPoint(e, pid) {
+    var t = null;
+    if (e.changedTouches && e.changedTouches.length) {
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        if (pid === undefined || "t" + e.changedTouches[i].identifier === pid) { t = e.changedTouches[i]; break; }
+      }
+      if (!t) return null;
+    } else {
+      t = e;
+    }
     var r = cv.getBoundingClientRect();
     return {
-      x: (t.clientX - r.left) / r.width * W,
-      y: (t.clientY - r.top) / r.height * H
+      x: (t.clientX - r.left) / Math.max(1, r.width) * W,
+      y: (t.clientY - r.top) / Math.max(1, r.height) * H
     };
   }
 
+  var steerPid = null;
   function pointerDown(e) {
     if (!active || resultShown || paused) return;
-    var p = logicalPoint(e);
+    if (steerPid !== null) return;   // 画布只跟踪第一根操作手指
+    var pid = pointerIdOf(e);
+    var p = logicalPoint(e, pid);
+    if (!p) return;
+    steerPid = pid;
     if (mode === "flight") {
       moveFlight(p.y < H * .5 ? -1 : 1);
     } else if (mode === "landing") {
       pointerSteer = p.x;
     }
   }
-  function pointerUp() {
+  function pointerUp(e) {
+    if (steerPid === null) return;
+    if (pointerIdOf(e) !== steerPid) return;
+    steerPid = null;
     pointerSteer = null;
   }
   function pointerMove(e) {
-    if (!active || mode !== "landing" || pointerSteer === null) return;
-    pointerSteer = logicalPoint(e).x;
+    if (!active || mode !== "landing" || steerPid === null || resultShown || paused) return;
+    var p = logicalPoint(e, steerPid);
+    if (p) pointerSteer = p.x;
   }
 
   function onKey(e) {
@@ -1561,6 +1626,12 @@
       restart();
       return;
     }
+    if (k === "Enter" && resultShown) {
+      e.preventDefault();
+      if (document.getElementById("arcResNext") && !document.getElementById("arcResNext").classList.contains("hidden")) start(mode, idx + 1);
+      else restart();
+      return;
+    }
     if (k === "m" || k === "M") {
       toggleMuteArc();
       return;
@@ -1570,29 +1641,29 @@
       if (k === "ArrowUp" || k === "w" || k === "W") {
         e.preventDefault();
         if (!e.repeat) moveFlight(-1);
-        held.up = true;
+        dirPointers.up.kb = true; syncHeld();
       } else if (k === "ArrowDown" || k === "s" || k === "S") {
         e.preventDefault();
         if (!e.repeat) moveFlight(1);
-        held.down = true;
+        dirPointers.down.kb = true; syncHeld();
       }
     } else {
       if (k === "ArrowLeft" || k === "a" || k === "A") {
         e.preventDefault();
-        held.left = true;
+        dirPointers.left.kb = true; syncHeld();
       } else if (k === "ArrowRight" || k === "d" || k === "D") {
         e.preventDefault();
-        held.right = true;
+        dirPointers.right.kb = true; syncHeld();
       }
     }
   }
   function onKeyUp(e) {
     if (!active) return;
     var k = e.key;
-    if (k === "ArrowUp" || k === "w" || k === "W") held.up = false;
-    if (k === "ArrowDown" || k === "s" || k === "S") held.down = false;
-    if (k === "ArrowLeft" || k === "a" || k === "A") held.left = false;
-    if (k === "ArrowRight" || k === "d" || k === "D") held.right = false;
+    if (k === "ArrowUp" || k === "w" || k === "W") { delete dirPointers.up.kb; syncHeld(); }
+    if (k === "ArrowDown" || k === "s" || k === "S") { delete dirPointers.down.kb; syncHeld(); }
+    if (k === "ArrowLeft" || k === "a" || k === "A") { delete dirPointers.left.kb; syncHeld(); }
+    if (k === "ArrowRight" || k === "d" || k === "D") { delete dirPointers.right.kb; syncHeld(); }
   }
 
   /* ---------- 首页模式切换 ---------- */
@@ -1702,10 +1773,18 @@
       });
     }
 
-    cv.addEventListener("pointermove", pointerMove);
+    if (HAS_PTR) {
+      cv.addEventListener("pointermove", pointerMove);
+      window.addEventListener("pointerup", pointerUp);
+      window.addEventListener("pointercancel", pointerUp);
+    } else {
+      cv.addEventListener("touchmove", function (e) { if (active && mode === "landing" && e.cancelable) e.preventDefault(); pointerMove(e); }, { passive: false });
+      cv.addEventListener("mousemove", pointerMove);
+      window.addEventListener("touchend", pointerUp);
+      window.addEventListener("touchcancel", pointerUp);
+      window.addEventListener("mouseup", pointerUp);
+    }
     window.addEventListener("keyup", onKeyUp);
-    window.addEventListener("pointerup", clearAllHeld);
-    window.addEventListener("pointercancel", clearAllHeld);
     window.addEventListener("blur", clearAllHeld);
     document.addEventListener("visibilitychange", function () {
       if (document.hidden && active && !paused && !resultShown) togglePause();
@@ -1730,6 +1809,8 @@
       playSelected: playSelected,
       refreshHome: refreshHome,
       getBest: getBest,
+      isResultShown: function () { return resultShown; },
+      isPaused: function () { return paused; },
       debug: function () {
         return { mode: mode, idx: idx, active: active, paused: paused, homeMode: homeMode, flight: flight, landing: landing };
       }

@@ -12,7 +12,7 @@
   ];
   var byId = {};
   for (var i = 0; i < list.length; i++) byId[list[i].id] = list[i];
-  function get(id) { return byId[id] || byId.mint; }
+  function get(id) { return (Object.prototype.hasOwnProperty.call(byId, id) && byId[id]) ? byId[id] : byId.mint; }
   /* 双人模式：伙伴固定用另一套配色 */
   function partnerOf(id) { return get(id).id === "violet" ? "mint" : "violet"; }
   function hexRgb(hex) {
