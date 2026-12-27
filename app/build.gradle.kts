@@ -20,8 +20,8 @@ android {
         applicationId = "com.timq.jellysnake"
         minSdk = 24
         targetSdk = 35
-        versionCode = 12
-        versionName = "1.2.0"
+        versionCode = 16
+        versionName = "1.5.1"
     }
 
     signingConfigs {

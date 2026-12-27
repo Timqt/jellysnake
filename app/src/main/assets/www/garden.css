@@ -1,0 +1,60 @@
+/* 1024 x 576 design surface. All hit areas use the same transform as the board. */
+#stage {background:linear-gradient(#9fe9f0,#f8f6c9 65%,#a6d861)}
+#stage:before {content:"";position:absolute;left:0;right:0;top:0;bottom:0;background:url(assets/garden/orchard.webp) center/cover;filter:blur(16px);opacity:.42}
+#wrap {border-radius:16px;box-shadow:0 8px 38px #3456354d}
+#gardenShell {position:absolute;left:0;top:0;width:1024px;height:576px;transform-origin:0 0;pointer-events:none;z-index:12;color:#385b34}
+#gardenShell button,#gardenShell .cover {pointer-events:auto}
+#gardenShell button,#moreBack {cursor:pointer;border:0;font-family:inherit;font-weight:900;transition:transform .1s;touch-action:manipulation}
+#gardenShell button:active,#moreBack:active {transform:translateY(4px) scale(.96)}
+#gardenShell button:focus-visible {outline:5px solid #08559f}
+.cover {position:absolute;top:0;left:0;right:0;bottom:0;border-radius:14px;overflow:hidden}
+#welcome {background:#d2f4d1 url(assets/garden/welcome.webp) center/cover}
+#gardenTitle {position:absolute;width:413px;top:107px;left:538px;filter:drop-shadow(0 7px 5px rgba(33,106,64,.16))}
+.goGarden {display:flex;align-items:center;justify-content:center;color:white;font-size:37px;letter-spacing:2px;
+background:linear-gradient(#91df37,#47b71d 65%,#3daa18);border-radius:64px;text-shadow:0 3px 1px #30830d;
+box-shadow:0 0 0 6px #ffffec,0 9px 0 5px #288451,0 15px 13px 4px #28653166,inset 0 5px 2px #dfff8e,inset 0 -5px 2px #339e1d}
+#gardenPlay {position:absolute;left:587px;top:300px;width:310px;height:90px}
+.playMark {display:block;width:0;height:0;border-top:21px solid transparent;border-bottom:21px solid transparent;border-left:33px solid #fffbd6;filter:drop-shadow(0 3px 0 #2d9320);margin-right:15px}
+#gardenShell .pillBtn,#moreBack {background:linear-gradient(#fffef3,#ffedb3);box-shadow:inset 0 0 0 4px white,0 6px 0 #b27b37,0 10px 8px #45532e42;border-radius:44px;color:#754319;display:flex;justify-content:center;align-items:center;font-size:23px;height:72px;padding:0 22px}
+.pillBtn img {height:40px;width:40px;margin-right:8px}
+#gardenShell .roundBtn {padding:0;width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(#4fc9ed,#248ccc);box-shadow:inset 0 4px 0 #a6eaff,0 0 0 4px white,0 7px 0 3px #18659e,0 12px 10px #10598966}
+.roundBtn img {width:43px;height:43px;pointer-events:none}
+#gardenShell .orange {background:linear-gradient(#ffbd40,#fa8129);box-shadow:inset 0 4px 0 #ffe597,0 0 0 4px white,0 7px 0 3px #ca5718,0 12px 10px #93440066}
+#gardenSound,#gardenPause {position:absolute;right:26px;top:22px;z-index:3}
+#gardenPause {right:121px}
+#gardenLinks {position:absolute;display:flex;align-items:center;top:443px;left:495px}
+#gardenLinks button {margin:0 8px}
+#gardenShell #gardenWardrobe {background:linear-gradient(#fd95bd,#dc599d);box-shadow:inset 0 4px 0 #ffc4ee,0 0 0 4px white,0 7px 0 3px #ad397b,0 12px 10px #8e196044}
+#gardenWardrobe img {filter:brightness(0) invert(1)}
+#gardenShell #gardenAlbum {padding:0 17px}
+#albumFlower {width:46px;height:46px;margin-right:8px;box-shadow:none}
+#gardenPad {position:absolute;left:694px;top:177px;width:312px;height:316px}
+#gardenPad button {position:absolute;width:94px;height:94px;display:flex;align-items:center;justify-content:center;border-radius:31px;background:linear-gradient(#83d534,#40a820);box-shadow:inset 0 5px 0 #d0f478,0 0 0 4px #fff,0 7px 0 4px #227845,0 11px 10px #32521555}
+#gardenPad button img {width:63px;height:63px;pointer-events:none;filter:drop-shadow(0 3px 0 #227841)}
+#gardenPad [data-go=up] {top:0;left:109px}
+#gardenPad [data-go=left] {top:111px;left:0}
+#gardenPad [data-go=right] {top:111px;right:0}
+#gardenPad [data-go=down] {top:222px;left:109px}
+#gardenPad button.hint {background:linear-gradient(#ffc943,#ff8420);box-shadow:inset 0 5px 0 #fffaa2,0 0 0 5px #fff,0 7px 0 5px #c25c1d,0 0 27px 9px #ffe76a}
+#gardenPad .hint img {animation:nudge 1.35s ease-in-out infinite}
+@keyframes nudge {50% {transform:scale(1.18)}}
+#gardenShell #gardenUndo {position:absolute;top:120px;left:117px;width:78px;height:78px}
+#gardenUndo:disabled {opacity:.48}
+#gardenModal {display:flex;align-items:center;justify-content:center;background:rgba(42,65,35,.38);z-index:6}
+.gardenCard {padding:29px 42px 40px;background:linear-gradient(#fffef2,#fff2cf);border:7px solid white;border-radius:52px;box-shadow:0 10px 0 #d19a51,0 23px 32px #50532e66;text-align:center;min-width:460px}
+.gardenCard h2 {font-size:42px;color:#438438;text-shadow:0 3px #c6e28d;margin-bottom:21px}
+#gardenAward {width:150px;height:110px;box-shadow:none;margin:-7px auto 0}
+#gardenActions,#gardenLevels {display:flex;align-items:center;justify-content:center}
+#gardenActions button {margin:0 13px}
+#gardenActions .goGarden {height:78px;font-size:30px;padding:0 33px}
+#gardenLevels {width:555px;flex-wrap:wrap;margin:0 auto 22px}
+#gardenLevels button {margin:8px 10px;font-size:31px;color:white;border-radius:26px;width:156px;height:76px;background:#69b947;box-shadow:0 6px 0 #3f862f;display:flex;align-items:center;justify-content:center}
+#gardenLevels button:disabled {background:#d6cbae;box-shadow:0 6px 0 #b5a888}
+#gardenLevels img {width:41px;height:41px}
+#gardenLevels .cleared {background:#ffad24;box-shadow:0 6px 0 #e27d19}
+#gardenLevels .cleared canvas {width:51px;height:51px;margin-left:9px;box-shadow:none}
+#gardenShell .glint {position:absolute;color:white;text-shadow:0 0 9px #ffdf31;font-size:42px;animation:glint 3s ease-in-out infinite;pointer-events:none}
+@keyframes glint {0%,65%,100% {opacity:0;transform:scale(.25)} 80% {opacity:1;transform:scale(1)}}
+#skinScreen {background:#f6eacd url(assets/garden/orchard.webp) center/cover}
+.overlay-card .btn {background:linear-gradient(#568c3d,#387832)}
+@media(prefers-reduced-motion:reduce){#gardenPad .hint img,#gardenShell .glint {animation:none}}

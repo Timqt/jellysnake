@@ -106,7 +106,7 @@
   }
   var asfx = {
     star: function () { tone(880, .12, "triangle", .07); setTimeout(function () { tone(1320, .1, "triangle", .05); }, 60); },
-    hit: function () { tone(160, .18, "sawtooth", .09); setTimeout(function () { tone(110, .2, "sawtooth", .07); }, 80); },
+    hit: function () { tone(235, .15, "sine", .08); },
     land: function () { tone(520, .1, "sine", .07); setTimeout(function () { tone(780, .14, "sine", .06); }, 80); },
     perfect: function () { [660, 880, 1180].forEach(function (f, i) { setTimeout(function () { tone(f, .12, "triangle", .06); }, i * 70); }); },
     win: function () { [523, 659, 784, 1046].forEach(function (f, i) { setTimeout(function () { tone(f, .16, "triangle", .07); }, i * 100); }); },
@@ -125,29 +125,6 @@
     });
     g.restore();
   }
-  function drawSun(g, x, y, r, t) {
-    g.save();
-    g.fillStyle = "rgba(255,225,130,.18)";
-    g.beginPath(); g.arc(x, y, r * 2.3, 0, TAU); g.fill();
-    g.strokeStyle = "rgba(240,180,60,.62)"; g.lineWidth = 2; g.lineCap = "round";
-    for (var i = 0; i < 12; i++) {
-      var a = i / 12 * TAU + (t || 0) * .05;
-      g.beginPath();
-      g.moveTo(x + Math.cos(a) * (r + 6), y + Math.sin(a) * (r + 6));
-      g.lineTo(x + Math.cos(a) * (r + 15), y + Math.sin(a) * (r + 15));
-      g.stroke();
-    }
-    var grad = g.createRadialGradient(x - r * .3, y - r * .35, r * .15, x, y, r);
-    grad.addColorStop(0, "#fff9d2"); grad.addColorStop(.7, "#ffe17d"); grad.addColorStop(1, "#ffc94f");
-    g.fillStyle = grad;
-    g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill();
-    g.fillStyle = "#c98a1f";
-    g.beginPath(); g.arc(x - r * .32, y - r * .12, r * .09, 0, TAU); g.fill();
-    g.beginPath(); g.arc(x + r * .32, y - r * .12, r * .09, 0, TAU); g.fill();
-    g.strokeStyle = "#c98a1f"; g.lineWidth = 2;
-    g.beginPath(); g.arc(x, y + r * .08, r * .4, .25, Math.PI - .25); g.stroke();
-    g.restore();
-  }
   function drawFlower(g, x, y, s, petal, center) {
     g.save();
     g.translate(x, y); g.scale(s, s);
@@ -164,34 +141,6 @@
     g.beginPath(); g.arc(0, 0, 3.2, 0, TAU); g.fill();
     g.restore();
   }
-  function drawButterfly(g, x, y, t, s, color) {
-    var flap = .5 + .5 * Math.abs(Math.sin(t * 6));
-    g.save();
-    g.translate(x, y); g.rotate(Math.sin(t * .7) * .12); g.scale(s, s * flap);
-    g.fillStyle = color;
-    g.beginPath(); g.ellipse(-5, 0, 5, 7, -.35, 0, TAU); g.fill();
-    g.beginPath(); g.ellipse(5, 0, 5, 7, .35, 0, TAU); g.fill();
-    g.fillStyle = "rgba(255,255,255,.55)";
-    g.beginPath(); g.arc(-5, -1.5, 1.8, 0, TAU); g.fill();
-    g.beginPath(); g.arc(5, -1.5, 1.8, 0, TAU); g.fill();
-    g.fillStyle = "#6b4a32";
-    g.beginPath(); g.ellipse(0, 0, 1.2, 5, 0, 0, TAU); g.fill();
-    g.restore();
-  }
-  function drawHills(g, baseY, t) {
-    g.fillStyle = "#d3eba9";
-    g.beginPath(); g.ellipse(W * .2, baseY + 70, W * .38, 150, 0, 0, TAU); g.fill();
-    g.fillStyle = "#c3e49b";
-    g.beginPath(); g.ellipse(W * .82, baseY + 90, W * .42, 170, 0, 0, TAU); g.fill();
-    g.fillStyle = "#b4d98c";
-    g.beginPath(); g.ellipse(W * .5, baseY + 110, W * .34, 140, 0, 0, TAU); g.fill();
-    var flowers = [[80, baseY - 20, .8, "#fffdf4"], [160, baseY - 10, .6, "#ffe4ef"],
-      [W - 90, baseY - 16, .75, "#fffdf4"], [W - 170, baseY - 8, .55, "#ffe4ef"]];
-    for (var i = 0; i < flowers.length; i++) {
-      var f = flowers[i];
-      drawFlower(g, f[0], f[1], f[2], f[3], "#ffcf5c");
-    }
-  }
   function drawSparkStar(g, x, y, r, rot, fill, glow) {
     g.save();
     if (glow) { g.shadowColor = glow; g.shadowBlur = 16; }
@@ -204,100 +153,40 @@
     starPath(g, x, y, r, rot);
     g.stroke();
   }
-  function drawSnakeHead(g, x, y, s, angle, faceRight, skIn) {
-    var sk = skIn || skin();
-    g.save();
-    g.translate(x, y); g.rotate(angle || 0); g.scale(s || 1, s || 1);
-    g.fillStyle = rgba(sk.edge, .16);
-    rr(g, -21, -15, 42, 32, 15); g.fill();
-    var grad = g.createLinearGradient(0, -18, 0, 18);
-    grad.addColorStop(0, sk.light);
-    grad.addColorStop(.55, sk.mid);
-    grad.addColorStop(1, sk.deep);
-    g.fillStyle = grad;
-    rr(g, -23, -18, 46, 36, 16); g.fill();
-    g.strokeStyle = rgba(sk.edge, .35); g.lineWidth = 2; g.stroke();
-    g.fillStyle = "rgba(255,255,255,.32)";
-    rr(g, -18, -13, 30, 9, 4.5); g.fill();
-    var ex1 = faceRight ? 4 : -8, ex2 = faceRight ? 16 : 7;
-    g.fillStyle = "#fff";
-    g.beginPath(); g.arc(ex1, -5, 7, 0, TAU); g.fill();
-    g.beginPath(); g.arc(ex2, -5, 6.2, 0, TAU); g.fill();
-    g.fillStyle = "#173a2a";
-    g.beginPath(); g.arc(ex1 + 1.5, -5, 3.1, 0, TAU); g.fill();
-    g.beginPath(); g.arc(ex2 + 1, -5, 2.8, 0, TAU); g.fill();
-    g.fillStyle = "rgba(255,255,255,.92)";
-    g.beginPath(); g.arc(ex1 - .4, -6.8, 1.1, 0, TAU); g.fill();
-    g.beginPath(); g.arc(ex2 - .6, -6.6, 1, 0, TAU); g.fill();
-    g.fillStyle = "rgba(255,140,170,.55)";
-    g.beginPath(); g.ellipse(-14, 6, 5, 3, 0, 0, TAU); g.fill();
-    g.beginPath(); g.ellipse(18, 6, 4.5, 2.8, 0, 0, TAU); g.fill();
-    g.strokeStyle = "#173a2a"; g.lineWidth = 2.2; g.lineCap = "round";
-    g.beginPath(); g.arc(3, 4, 6, .25, Math.PI - .3); g.stroke();
-    if (faceRight) {
-      g.strokeStyle = "#ff7a8a"; g.lineWidth = 2;
-      g.beginPath(); g.moveTo(24, 5); g.lineTo(31, 5); g.stroke();
-      g.beginPath(); g.moveTo(31, 5); g.lineTo(34, 2); g.stroke();
-      g.beginPath(); g.moveTo(31, 5); g.lineTo(34, 8); g.stroke();
+  function drawSnakeHead(g, x, y, s, angle, faceRight, sk) {
+    const obj=fxObj();
+    const age=obj.t-obj.cheerAt;
+    const joy=age>=0 && age<.42 ? Math.sin(age/.42*Math.PI) : 0;
+    Jelly.head(g,x,y,42*s,sk,faceRight?1:clamp(obj.vx/300,-1,1),0,obj.t*1000,joy,angle);
+  }
+  function drawStorm(g,x,y,r,t) {
+    if (y < -70 || y > H+70) return;
+    if (idx===2) {
+      const h=g.createRadialGradient(x,y,r*.45,x,y,r*1.34);
+      h.addColorStop(0,"#fff6fcbd");h.addColorStop(1,"#e8dbff00");
+      Jelly.oval(g,x,y,r*1.34,r*1.34,h);
     }
+    if (!Worlds.item(g,"storm",x,y,r*2.18)) Jelly.oval(g,x,y,r,r*.8,"#794694");
+    if (Math.sin(t*4)>.35) Worlds.sparkle(g,x-6,y+r*.86,5,"#fff7a1");
+  }
+  function drawBird(g,x,y,t) {
+    if (y < -60 || y > H+60) return;
+    g.save();g.translate(x,y);g.scale(-1,1);
+    for(let i=0;i<2;i++) {
+      Worlds.box(g,-43+5*i,-5+i*9+Math.cos(t*9)*2,15,2,1,"#fffafaab");
+    }
+    if (!Worlds.item(g,"bird",0,0,50)) Jelly.oval(g,0,0,23,18,"#f57d9f");
     g.restore();
   }
-  function drawStorm(g, x, y, r, t) {
-    g.save();
-    var glow = g.createRadialGradient(x, y, r * .2, x, y, r * 1.3);
-    glow.addColorStop(0, "rgba(90,110,170,.22)");
-    glow.addColorStop(1, "rgba(90,110,170,0)");
-    g.fillStyle = glow;
-    g.beginPath(); g.arc(x, y, r * 1.3, 0, TAU); g.fill();
-    g.fillStyle = "#7b8bb5";
-    [[0, 0, 1.15, .8], [-.62, -.18, .62, .52], [.6, -.16, .6, .5], [-.3, .35, .55, .45], [.34, .34, .55, .44]].forEach(function (p) {
-      g.beginPath(); g.ellipse(x + p[0] * r, y + p[1] * r, p[2] * r, p[3] * r, 0, 0, TAU); g.fill();
-    });
-    g.fillStyle = "#5b6b96";
-    [[-.34, .34, .46, .3], [.2, .38, .5, .3]].forEach(function (p) {
-      g.beginPath(); g.ellipse(x + p[0] * r, y + p[1] * r, p[2] * r, p[3] * r, 0, 0, TAU); g.fill();
-    });
-    g.fillStyle = "#ffd37a";
-    g.beginPath(); g.ellipse(x - r * .24, y - r * .06, r * .11, r * .13, .2, 0, TAU); g.fill();
-    g.beginPath(); g.ellipse(x + r * .24, y - r * .06, r * .11, r * .13, -.2, 0, TAU); g.fill();
-    g.fillStyle = "#3a3550";
-    g.beginPath(); g.arc(x - r * .21, y - r * .04, r * .05, 0, TAU); g.fill();
-    g.beginPath(); g.arc(x + r * .27, y - r * .04, r * .05, 0, TAU); g.fill();
-    g.strokeStyle = "#3a3550"; g.lineWidth = 3; g.lineCap = "round";
-    g.beginPath(); g.moveTo(x - r * .36, y - r * .24); g.lineTo(x - r * .12, y - r * .16); g.stroke();
-    g.beginPath(); g.moveTo(x + r * .36, y - r * .24); g.lineTo(x + r * .12, y - r * .16); g.stroke();
-    g.beginPath(); g.arc(x + r * .02, y + r * .34, r * .15, Math.PI + .3, TAU - .3); g.stroke();
-    if (Math.sin(t * 3) > .72) {
-      g.fillStyle = "#ffe066";
-      g.beginPath();
-      g.moveTo(x + r * .55, y + r * .1);
-      g.lineTo(x + r * .34, y + r * .5);
-      g.lineTo(x + r * .55, y + r * .42);
-      g.lineTo(x + r * .3, y + r * .95);
-      g.lineTo(x + r * .66, y + r * .4);
-      g.lineTo(x + r * .46, y + r * .46);
-      g.closePath(); g.fill();
-    }
-    g.restore();
-  }
-  function drawBird(g, x, y, t) {
-    var flap = Math.sin(t * 10) * .7;
-    g.save();
-    g.translate(x, y);
-    g.fillStyle = "#c9a2ff";
-    g.beginPath(); g.ellipse(-2, -6 - flap * 8, 16, 7, -.4 + flap * .3, 0, TAU); g.fill();
-    g.beginPath(); g.ellipse(-2, 6 + flap * 8, 16, 7, .4 - flap * .3, 0, TAU); g.fill();
-    g.fillStyle = "#ff9fc4";
-    g.beginPath(); g.ellipse(0, 0, 16, 12, 0, 0, TAU); g.fill();
-    g.fillStyle = "#ffe1ef";
-    g.beginPath(); g.ellipse(2, 3, 8, 6, 0, 0, TAU); g.fill();
-    g.fillStyle = "#fff";
-    g.beginPath(); g.arc(7, -3, 4.5, 0, TAU); g.fill();
-    g.fillStyle = "#3a2a35";
-    g.beginPath(); g.arc(8, -3, 2.2, 0, TAU); g.fill();
-    g.fillStyle = "#ffb35a";
-    g.beginPath(); g.moveTo(15, 0); g.lineTo(25, 2); g.lineTo(15, 5); g.closePath(); g.fill();
-    g.restore();
+  function collectible(g,x,y,t) {
+    if (y < -35 || y > H+35) return;
+    const pulse=Math.sin(t*2.2);
+    const halo=g.createRadialGradient(x,y,9,x,y,28+pulse);
+    halo.addColorStop(0,"#fffedc");halo.addColorStop(1,"#fff7ba00");
+    Jelly.oval(g,x,y,30,30,halo);
+    if (!Worlds.item(g,"star",x,y,40)) drawSparkStar(g,x,y,16,0,"#ffbc26","#fff7ac");
+    Worlds.sparkle(g,x+15,y-13,5+3*pulse,"white");
+    Worlds.sparkle(g,x-16,y+12,4-2*pulse,"white");
   }
 
   /* ---------- 粒子 / 飘字 ---------- */
@@ -386,8 +275,8 @@
   function flightStars(f) {
     var starGoal = Math.ceil(f.L.target / 700);
     var stars = 1;
-    if (f.hearts >= 80) stars++;
-    if (f.starCount >= starGoal) stars++;
+    if (f.steered && f.starCount>0) stars++;
+    if (f.steered && f.starCount >= starGoal) stars++;
     return stars;
   }
 
@@ -398,7 +287,7 @@
       lane: 2, targetLane: 2,
       hist: [], obs: [], stars: [], parts: [], floats: [],
       hearts: 100, score: 0, starCount: 0, inv: 0, shake: 0, flash: 0,
-      waveAt: 1.1, freeLane: 2, lastLaneAt: -1, finishAt: -1, bodyLen: 10,
+      waveAt: 1.1, freeLane: 2, lastLaneAt: -1, finishAt: -1, steered: false,
       lockedScore: -1, lockedStars: 0,
       bump: 0, bumpDir: 0
     };
@@ -410,7 +299,7 @@
   }
 
   function moveFlight(dir) {
-    if (!active || resultShown || paused || mode !== "flight" || !flight) return;
+    if (!active || resultShown || paused || mode !== "flight" || !flight || flight.finishAt>=0) return;
     var next = clamp(flight.targetLane + dir, 0, FLIGHT_LANES - 1);
     if (next === flight.targetLane) {
       flight.bump = .18;
@@ -418,7 +307,7 @@
       tone(300, .04, "square", .035);
       return;
     }
-    flight.targetLane = next;
+    flight.targetLane = next; flight.steered=true;
     flight.lastLaneAt = flight.t;
   }
 
@@ -470,8 +359,8 @@
     if (f.finishAt >= 0) return;   // 冲线后的庆祝飞行不再判定伤害
     f.hearts--;
     f.inv = f.t + 1.4;
-    f.shake = 13;
-    f.flash = .45;
+    f.shake = 3;
+    f.flash = .08;
     asfx.hit();
     burst(o.x, o.y, 14, "#ffb35a", 220);
     if (f.hearts <= 0) { endFlight(false); return; }
@@ -486,7 +375,7 @@
     var racing = f.finishAt < 0;
     var prog = clamp(f.dist / f.L.target, 0, 1);
     f.speed = f.L.speed * (1 + .3 * prog);
-    if (racing) f.dist += f.speed * dt;
+    if (racing) f.dist = Math.min(f.L.target,f.dist + f.speed*dt);
 
     if (racing) {
       if (held.up && f.targetLane > 0 && f.t - f.lastLaneAt > .19) moveFlight(-1);
@@ -518,7 +407,12 @@
         ? Math.sin(f.t * 3.2 + o.phase) * o.bob
         : Math.sin(f.t * 2 + o.phase) * 3);
       if (o.x < -110) { f.obs.splice(i, 1); continue; }
-      if (racing && f.t >= f.inv && hitCircle(F_HEAD_X, headY, F_HEAD_R, o.x, o.y, o.r * .82)) {
+      if (racing && (o.kind==="bird"||f.t >= f.inv) && hitCircle(F_HEAD_X, headY, F_HEAD_R, o.x, o.y, o.r * .82)) {
+        if (o.kind==="bird") {
+          f.obs.splice(i,1); f.starCount++; f.score+=10; f.cheerAt=f.t;
+          asfx.star(); burst(o.x,o.y,10,"#ff91cc",145);
+          floatText(o.x,o.y-24,"+10","#b84974");continue;
+        }
         flightHit(o);
         if (!active || resultShown) return;
       }
@@ -531,7 +425,7 @@
       if (s.x < -60) { f.stars.splice(j, 1); continue; }
       if (racing && hitCircle(F_HEAD_X, headY, F_HEAD_R + 8, s.x, s.y, 16)) {
         f.stars.splice(j, 1);
-        f.starCount++;
+        f.starCount++;f.cheerAt=f.t;
         f.score += 10;
         asfx.star();
         burst(s.x, s.y, 8, "#ffd34e", 160);
@@ -542,11 +436,12 @@
     updateEffects(f, dt);
 
     if (f.dist >= f.L.target && f.finishAt < 0) {
-      f.finishAt = f.t;
+      f.finishAt = f.t; f.cheerAt=f.t;
       // 冲线瞬间就锁定并保存成绩：即使 1 秒庆祝期退出也不会丢最佳分
       f.lockedScore = flightScore(f);
       f.lockedStars = flightStars(f);
       setBest("flight", idx, f.lockedScore);
+      f.reward=awardCoins(5+5*f.lockedStars);
       for (var k = 0; k < 5; k++) {
         burst(F_HEAD_X + rand(0, 90), headY + rand(-60, 60), 14, "#ffd34e", 260);
       }
@@ -562,54 +457,57 @@
       Math.floor(f.dist / 10) + " / " + Math.floor(f.L.target / 10) + " m");
   }
 
-  function drawFlightSky(f, t) {
-    var g = ctx;
-    var grad = g.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, "#d8f2ff");
-    grad.addColorStop(.52, "#fff7e6");
-    grad.addColorStop(1, "#ffe7c4");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, W, H);
-    drawSun(g, W - 196, 128, 28, t);
-
-    for (var i = 0; i < 8; i++) {
-      var span = W + 360;
-      var x = (i * 173 + 40 - f.dist * .16 - t * 9) % span;
-      if (x < 0) x += span;
-      x -= 180;
-      var y = 66 + (i % 4) * 52 + Math.sin(t * .35 + i) * 5;
-      drawCloud(g, x, y, .5 + (i % 3) * .2, "#ffffff", .55);
-    }
-
-    for (var lane = 0; lane < FLIGHT_LANES; lane++) {
-      for (var k = 0; k < 5; k++) {
-        var span2 = W + 300;
-        var xx = (k * 247 + lane * 97 - f.dist * .42) % span2;
-        if (xx < 0) xx += span2;
-        drawCloud(g, xx - 150, laneY(lane) + 20, .32, "#ffffff", .26);
+  function sceneName(name) {
+    if (idx===2) return "night";
+    return name==="landing" && idx===0 ? "meadow" : name;
+  }
+  function sky(g,name,t,scroll) {
+    const night=idx===2;
+    Worlds.backdrop(g,sceneName(name));
+    if (night) {
+      for(let i=0;i<28;i++){
+        const x=(i*179+Math.cos(i)*87+1030)%1024,y=36+i*77%430;
+        Worlds.sparkle(g,x,y,3+2*Math.sin(t*1.6+i),"#fff8dcac");
       }
     }
-
-    g.save();
-    g.setLineDash([8, 20]);
-    g.strokeStyle = "rgba(110,150,110,.14)";
-    g.lineWidth = 2;
-    for (var l2 = 0; l2 < FLIGHT_LANES; l2++) {
-      g.beginPath(); g.moveTo(0, laneY(l2)); g.lineTo(W, laneY(l2)); g.stroke();
+    g.save();g.lineCap="round";
+    if (name==="flight") {
+      if (idx===1) {
+        const bands=["#ffa7b9","#ffd693","#fff0ac","#8de9b4","#95cfff","#d4b4ff"];
+        g.lineWidth=11;g.globalAlpha=.32;
+        bands.forEach((color,j)=>{
+          g.strokeStyle=color;g.beginPath();g.arc(540,739,578-j*10,Math.PI,Math.PI*2);g.stroke();
+        });
+        g.globalAlpha=1;
+      }
+      for(let i=0;i<19;i++){
+        const x=1100-(i*137+scroll*(.28+.11*(i%4)))%1180;
+        Worlds.box(g,x,92+i*81%383,17+i%4*13,3,1.5,"#ffffff55");
+      }
+      // Five faint dotted paths keep lane changes legible without a grid over the sky.
+      g.setLineDash([1,23]);g.lineDashOffset=scroll*.62;g.lineWidth=3.5;
+      for(let i=0;i<FLIGHT_LANES;i++){
+        g.strokeStyle= i===Math.round(flight.lane) ? "#ffffffc2" : "#ffffff59";
+        g.beginPath();g.moveTo(0,laneY(i));g.lineTo(W,laneY(i));g.stroke();
+      }
+    } else {
+      for(let i=0;i<28;i++){
+        const x=16+i*233%1000+Math.sin(t*.75+i)*39;
+        const y=((800+i*79+t*24-scroll*(.12+.06*(i%4)))%640+640)%640-30;
+        g.save();g.translate(x,y);g.rotate(i+t*.9);
+        Jelly.oval(g,0,0,4+i%5,2+i%3,night?"#c7dfff8c":i%2?"#fffdf3bc":"#ff90ac94");g.restore();
+      }
     }
     g.restore();
-
-    drawHills(g, H, t);
-    drawButterfly(g, 120 + Math.sin(t * .8) * 16, 330 + Math.cos(t * .9) * 10, t, .8, "#ffb7d5");
-    drawButterfly(g, 840 + Math.sin(t * .6 + 2) * 20, 200 + Math.cos(t * .8) * 12, t, .7, "#ffd9a8");
   }
+  function drawFlightSky(f,t) { sky(ctx,"flight",t,f.dist); }
 
   function drawFinishGate(f, t) {
     var g = ctx;
     var gx = F_HEAD_X + (f.L.target - f.dist);
     if (gx < -220 || gx > W + 220) return;
     var cy = laneY(2);
-    var R = 186;
+    var R = 178;
     var colors = ["#ff9fc4", "#ffd166", "#9be08a", "#8fd0ff", "#c9a2ff"];
     g.save();
     var glow = g.createRadialGradient(gx, cy, R * .3, gx, cy, R * 1.15);
@@ -620,8 +518,10 @@
     g.beginPath(); g.arc(gx, cy, R * 1.15, 0, TAU); g.fill();
     g.lineWidth = 16;
     for (var i = 0; i < colors.length; i++) {
-      g.strokeStyle = colors[i];
-      g.beginPath(); g.arc(gx, cy, R - i * 13, 0, TAU); g.stroke();
+      const rad=R-i*12;
+      const band=g.createRadialGradient(gx,cy,rad-8,gx,cy,rad+8);
+      band.addColorStop(0,colors[i]);band.addColorStop(.65,colors[i]);band.addColorStop(1,"#fff8ed");
+      g.strokeStyle=band;g.beginPath();g.arc(gx,cy,rad,0,TAU);g.stroke();
     }
     drawCloud(g, gx - R + 18, cy + R - 12, .9, "#fffdf6", .95);
     drawCloud(g, gx + R - 18, cy + R - 12, .9, "#fffdf6", .95);
@@ -633,6 +533,7 @@
     g.textAlign = "center";
     g.textBaseline = "middle";
     g.fillText("彩虹门", gx, cy - R - 21);
+    Worlds.item(g,"cup",gx,cy-78,63);
     for (var k = 0; k < 6; k++) {
       var a = t * 1.4 + k * TAU / 6;
       drawSparkStar(g, gx + Math.cos(a) * (R + 16), cy + Math.sin(a) * (R + 16), 5, a, "#fff3b0");
@@ -640,38 +541,35 @@
     g.restore();
   }
 
-  function drawFlightWings(g, x, y, t, tilt) {
-    var flap = Math.sin(t * 17) * .6;
-    g.save();
-    g.translate(x - 6, y);
-    g.rotate(tilt);
-    for (var sgn = -1; sgn <= 1; sgn += 2) {
-      g.save();
-      g.translate(0, sgn * 10);
-      g.rotate(-sgn * (.12 + flap * .12));
-      g.scale(1, -sgn);
-      g.beginPath();
-      g.moveTo(0, 0);
-      g.bezierCurveTo(-6, -16, -26, -27, -40, -18);
-      g.bezierCurveTo(-51, -10, -36, 1, -16, 2);
-      g.closePath();
-      g.fillStyle = "rgba(255,253,246,.98)";
-      g.fill();
-      g.strokeStyle = "rgba(160,205,182,.95)";
-      g.lineWidth = 2;
-      g.stroke();
-      g.beginPath();
-      g.moveTo(-3, 1);
-      g.bezierCurveTo(-9, -12, -25, -20, -35, -13);
-      g.bezierCurveTo(-42, -8, -30, -1, -14, 0);
-      g.closePath();
-      g.fillStyle = "rgba(190,240,216,.9)";
-      g.fill();
-      g.strokeStyle = "rgba(255,255,255,.8)";
-      g.lineWidth = 1.2;
-      g.beginPath(); g.moveTo(-5, -2); g.quadraticCurveTo(-19, -11, -33, -13); g.stroke();
-      g.beginPath(); g.moveTo(-5, 1); g.quadraticCurveTo(-18, -3, -29, -5); g.stroke();
+  function drawFlightWings(g,x,y,t,tilt) {
+    g.save(); g.translate(x-12,y);g.rotate(tilt);
+    // Red windblown scarf and layered feathers.
+    const wave=Math.sin(t*8)*5;
+    g.fillStyle="#ef4634";g.beginPath();g.moveTo(-2,4);
+    g.bezierCurveTo(-28,12,-46,-24+wave,-77,-16+wave);
+    g.lineTo(-66,-8+wave);g.lineTo(-79,-1+wave);
+    g.bezierCurveTo(-44,-12+wave,-35,26,-4,14);g.fill();
+    for(const side of [-1,1]){
+      g.save();g.translate(0,side*7);g.scale(1,side);
+      g.rotate(-.35-.26*Math.sin(t*11));
+      for(let j=0;j<3;j++){
+        g.rotate(-.23);
+        const r=26-j*4;
+        Jelly.oval(g,-r+1,1,r,8,"#96bfce");
+        Jelly.oval(g,-r,0,r,7,Worlds.fade(g,-7,14,"#cae6ff","#fffdf6","#fff"));
+      }
       g.restore();
+    }
+    g.restore();
+  }
+  function goggles(g,x,y,tilt) {
+    g.save();g.translate(x,y);g.rotate(tilt);
+    Worlds.box(g,-18,-20,36,7,3,"#88431d");
+    for(const dx of [-7,8]){
+      Jelly.oval(g,dx,-18,8.6,7.6,"#81401d");
+      Jelly.oval(g,dx,-19,7.7,6.9,"#ffce57");
+      Jelly.oval(g,dx,-19,5.8,5.4,Worlds.fade(g,-25,12,"#2e4972","#36b5e8","#bdf9ff"));
+      Jelly.oval(g,dx-2,-21,2,1.2,"white");
     }
     g.restore();
   }
@@ -683,30 +581,31 @@
     if (f.bump > 0) headY += Math.sin((1 - f.bump / .18) * Math.PI) * f.bumpDir * -5;
     var prevY = sampleFlightHist(f.t - .13);
     var tilt = clamp((headY - prevY) * .014, -.38, .38);
-    for (var i = f.bodyLen - 1; i >= 1; i--) {
-      var by = sampleFlightHist(f.t - i * .05);
-      var bx = F_HEAD_X - i * 18;
-      var r = Math.max(2, 15 - i * .62);
-      g.fillStyle = "rgba(40,100,60,.12)";
-      g.beginPath(); g.arc(bx + 2, by + 3, r, 0, TAU); g.fill();
-      var grad = g.createLinearGradient(bx, by - r, bx, by + r);
-      grad.addColorStop(0, i % 2 ? sk.light : sk.hi);
-      grad.addColorStop(1, sk.mid);
-      g.fillStyle = grad;
-      g.beginPath(); g.arc(bx, by, r, 0, TAU); g.fill();
-      g.strokeStyle = rgba(sk.edge, .18); g.lineWidth = 1.5; g.stroke();
-      g.fillStyle = "rgba(255,255,255,.35)";
-      g.beginPath(); g.arc(bx - r * .3, by - r * .35, r * .32, 0, TAU); g.fill();
+    // Sample a fixed length along the trail; steep dives never pull segments apart.
+    const trail=[{x:F_HEAD_X,y:headY}];
+    let remaining=161;
+    for(let j=1;j<=48 && remaining>0;j++){
+      const prev=trail[trail.length-1];
+      const wiggle=Math.sin(t*5-j*.23)*Math.min(1,j/25)*10;
+      const dy=sampleFlightHist(f.t-j/80)+wiggle-prev.y;
+      const length=Math.hypot(4,dy), scale=Math.min(1,remaining/length);
+      trail.push({x:prev.x-4*scale,y:prev.y+dy*scale});
+      remaining-=length;
     }
-    var tailY = sampleFlightHist(f.t - f.bodyLen * .05);
-    var tailX = F_HEAD_X - f.bodyLen * 18;
-    g.save();
-    g.translate(tailX, tailY);
-    g.rotate(-.4 + Math.sin(t * 5) * .15);
-    g.fillStyle = sk.mid;
-    g.beginPath(); g.ellipse(-10, 0, 13, 6, 0, 0, TAU); g.fill();
-    g.fillStyle = "rgba(255,255,255,.4)";
-    g.beginPath(); g.ellipse(-12, -1, 7, 2.5, 0, 0, TAU); g.fill();
+    // Paint the outline before the fill, so joints stay seamless.
+    g.save(); g.lineCap="round";
+    for(const pass of [[1,sk.edge],[.91,sk.deep],[.78,sk.mid],[.21,sk.light]]) {
+      for (let j=trail.length-1;j>=1;j--) {
+        const p=trail[j], q=trail[j-1], r=14-9*j/trail.length;
+        const shift=pass[0]<.3 ? -r*.44 : pass[0]<.8 ? -r*.1 : 0;
+        g.beginPath();g.moveTo(p.x,p.y+shift);g.lineTo(q.x,q.y+shift);
+        g.strokeStyle=pass[1];g.lineWidth=r*2*pass[0];g.stroke();
+      }
+    }
+    for(let j=9;j<trail.length-1;j+=5){
+      const p=trail[j],r=4.3-j/trail.length*2.5;
+      Jelly.oval(g,p.x,p.y+r*.32,r*1.27,r,sk.deep);
+    }
     g.restore();
     drawFlightWings(g, F_HEAD_X - 2, headY, t, tilt);
     var alpha = 1;
@@ -714,6 +613,7 @@
     g.save();
     g.globalAlpha = alpha;
     drawSnakeHead(g, F_HEAD_X, headY, 1.06, tilt, true, sk);
+    if (!sk.price) goggles(g,F_HEAD_X,headY,tilt);
     g.restore();
   }
 
@@ -729,7 +629,7 @@
     }
     for (var j = 0; j < f.stars.length; j++) {
       var s = f.stars[j];
-      drawSparkStar(g, s.x, s.y, 16, t * 2 + s.phase, "#ffd34e", "#ffeaa0");
+      collectible(g,s.x,s.y,t+s.phase);
     }
     drawFlightSnake(f, t);
     drawEffects(f);
@@ -749,12 +649,11 @@
     showArcResult({
       won: won,
       title: won ? "飞抵彩虹门！" : "撞晕啦…",
-      icon: won ? "🌈" : "💫",
       stars: stars,
       line: "得分 " + score + " · 星星 " + f.starCount + " · 生命 " + f.hearts + "/100",
       best: "最佳 " + prevBest,
       canNext: won && idx < FLIGHT_LEVELS.length - 1,
-      hint: won ? "多收集星星、保持生命 80 以上，可以拿到 3 颗星！" : "别灰心，再来一次！",
+      hint: won ? "换道并收集 " + Math.ceil(f.L.target/700) + " 颗星，就能点亮三星！" : "别灰心，再来一次！",
       nextMode: "flight",
       nextIdx: idx + 1
     });
@@ -850,8 +749,7 @@
       color = "#4f8a3f";
       l.finished = true;
       l.finishAt = l.t;
-      l.flash = .2;
-      l.shake = 8;
+      l.cheerAt=l.t;
       for (var i = 0; i < 4; i++) {
         burst(l.x + rand(-110, 110), p.y - l.cam - rand(0, 70), 12, "#ffd34e", 260);
       }
@@ -869,7 +767,7 @@
         bonus = 10; label = "着陆 +10";
         asfx.land();
       }
-      l.shake = 4;
+      l.cheerAt=l.t;
     }
     l.score += bonus;
     if (p.final) {
@@ -877,6 +775,7 @@
       l.lockedScore = l.score + l.hearts + 150;
       l.lockedStars = landingStars(l);
       setBest("landing", idx, l.lockedScore);
+      l.reward=awardCoins(5+5*l.lockedStars);
     }
     burst(l.x, p.y - l.cam - 6, 16, p.final ? "#ffd34e" : "#d8f7c0", 220);
     floatText(clamp(l.x + 100, 110, W - 110), p.y - l.cam - 40, label, color);
@@ -887,12 +786,12 @@
     if (l.finished) return;   // 已落进花园门，庆祝阶段不再判定伤害
     l.hearts--;
     l.inv = l.t + 1.5;
-    l.shake = 14;
-    l.flash = .45;
+    l.shake = 3;
+    l.flash = .08;
     asfx.hit();
     burst(h.cx, h.cy - l.cam, 14, "#ffb35a", 220);
     if (l.hearts <= 0) { endLanding(false, "生命耗尽了…"); return; }
-    showArcToast((h.kind === "bird" ? "小心小鸟！还剩 " : "小心乌云！还剩 ") + l.hearts + " 颗心");
+    showArcToast("小心乌云！还剩 " + l.hearts + " 颗心");
   }
 
   function updateLanding(dt) {
@@ -920,6 +819,7 @@
           }
         }
       }
+      if (Math.abs(steer)>.12) l.steered=true;
       l.vx += (steer * 1450 + windForce) * dt;
       l.vx *= Math.pow(.02, dt);
       l.vx = clamp(l.vx, -430, 430);
@@ -945,10 +845,16 @@
       hz.cy = hz.y + (hz.ampY ? Math.sin(l.t * 1.5 + hz.phase) * hz.ampY : 0);
     }
 
-    if (!l.finished && l.t >= l.inv) {
+    if (!l.finished) {
       for (var h2 = 0; h2 < l.hazards.length; h2++) {
         var hz2 = l.hazards[h2];
         if (hitCircle(l.x, l.y, 24, hz2.cx, hz2.cy, hz2.r * .78)) {
+          if (hz2.kind==="bird") {
+            l.hazards.splice(h2,1);l.score+=10;l.cheerAt=l.t;asfx.star();
+            burst(hz2.cx,hz2.cy-l.cam,10,"#ff91cc",140);
+            floatText(hz2.cx,hz2.cy-l.cam-22,"+10","#b84974");break;
+          }
+          if(l.t<l.inv) continue;
           landingHit(hz2);
           break;
         }
@@ -960,7 +866,7 @@
       var st = l.stars[s];
       if (!l.finished && hitCircle(l.x, l.y, 28, st.x, st.y, 24)) {
         l.stars.splice(s, 1);
-        l.starCount++;
+        l.starCount++;l.cheerAt=l.t;
         l.score += 10;
         asfx.star();
         burst(st.x, st.y - l.cam, 9, "#ffd34e", 160);
@@ -1003,82 +909,33 @@
       "下降 " + Math.round(prog * 100) + "%");
   }
 
-  function drawLandingSky(l, t) {
-    var g = ctx;
-    var depth = clamp(l.y / l.finalY, 0, 1);
-    var grad = g.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, depth > .72 ? "#dcd6ff" : "#d8f2ff");
-    grad.addColorStop(.5, "#fff5e6");
-    grad.addColorStop(1, "#ffe4c4");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, W, H);
+  function drawLandingSky(l,t) { sky(ctx,"landing",t,l.cam); }
 
-    drawSun(g, 128, 132, 26, t);
-
-    for (var i = 0; i < 10; i++) {
-      var span = H + 420;
-      var y = (i * 137 - l.cam * .22 - t * 10) % span;
-      if (y < 0) y += span;
-      y -= 210;
-      var x = 70 + ((i * 191) % (W - 140));
-      drawCloud(g, x + Math.sin(t * .3 + i) * 8, y, .55 + (i % 3) * .18, "#ffffff", .55);
+  function drawPad(l,p,t) {
+    const g=ctx,y=p.y-l.cam,w=p.w;
+    if (y<-65 || y>H+50) return;
+    g.save();g.translate(p.x,y);
+    // Keep the upper lip aligned exactly with the collision surface.
+    const cloud=Worlds.fade(g,8,39,"#ffd1e3","#fff9fe","#e1cdff");
+    for(let i=-3;i<=3;i++) Jelly.oval(g,w*.133*i,21,w*.098,25-Math.abs(i)*3,cloud);
+    Worlds.box(g,-w/2,0,w,29,14,"#447e44");
+    Worlds.box(g,-w/2,0,w,25,12,Worlds.fade(g,0,25,"#e9ff9c","#92d93c","#69b430"));
+    Worlds.box(g,-w/2+6,2,w-12,6,3,"#eaffb3");
+    Jelly.oval(g,0,5,w*.21,10,"#388c55");
+    Jelly.oval(g,0,3,w*.2,10,"#fffbe6");
+    Jelly.oval(g,0,3,w*.15,7,p.hit?"#95df38":"#ff8cac");
+    for(const sign of [-1,1]){
+      Jelly.flower(g,sign*(w/2-18),-2,13,"#ff88ae");
+      Jelly.flower(g,sign*(w/2-37),1,9);
     }
-
-    drawButterfly(g, 180 + Math.sin(t * .7) * 24, 160 + Math.cos(t * .9) * 12, t, .75, "#ffb7d5");
-    drawButterfly(g, W - 180 + Math.sin(t * .5 + 1) * 20, 320 + Math.cos(t * .8) * 10, t, .65, "#ffd9a8");
-
-    if (depth > .05) {
-      g.fillStyle = "rgba(255,240,215," + (depth * .08) + ")";
-      g.fillRect(0, 0, W, H);
+    if(p.hit) Worlds.sparkle(g,0,-9,11,"#fff37b");
+    else {
+      const y=-19+Math.sin(t*4)*3;
+      g.lineCap="round";g.lineJoin="round";g.beginPath();g.moveTo(-10,y-7);g.lineTo(0,y);g.lineTo(10,y-7);
+      g.lineWidth=10;g.strokeStyle="#fff";g.stroke();
+      g.lineWidth=6;g.strokeStyle="#ef5884";g.stroke();
     }
-  }
-
-  function drawPad(l, p, t) {
-    var g = ctx;
-    var sy = p.y - l.cam;
-    if (sy < -160 || sy > H + 160) return;
-    var w = p.w, x = p.x;
-
-    g.save();
-    g.globalAlpha = .18;
-    g.fillStyle = "#8a6a4a";
-    g.beginPath(); g.ellipse(x, sy + 28, w * .48, 12, 0, 0, TAU); g.fill();
     g.restore();
-
-    g.fillStyle = "#fffdf6";
-    for (var i = -2; i <= 2; i++) {
-      g.beginPath(); g.ellipse(x + i * w * .19, sy + 20, w * .15, 20, 0, 0, TAU); g.fill();
-    }
-
-    var grad = g.createLinearGradient(0, sy, 0, sy + 26);
-    if (p.hit) {
-      grad.addColorStop(0, "#b7eb96");
-      grad.addColorStop(1, "#6dbf5f");
-    } else {
-      grad.addColorStop(0, "#9adf7c");
-      grad.addColorStop(1, "#5aa64f");
-    }
-    g.fillStyle = grad;
-    rr(g, x - w / 2, sy, w, 26, 13);
-    g.fill();
-    g.strokeStyle = "rgba(40,100,40,.3)"; g.lineWidth = 2; g.stroke();
-
-    g.strokeStyle = "#3f8a45"; g.lineWidth = 2; g.lineCap = "round";
-    for (var k = 0; k < 5; k++) {
-      var gx = x - w * .36 + k * w * .18;
-      g.beginPath(); g.moveTo(gx, sy + 2); g.quadraticCurveTo(gx - 4, sy - 6, gx - 7, sy - 10); g.stroke();
-      g.beginPath(); g.moveTo(gx + 2, sy + 2); g.quadraticCurveTo(gx + 6, sy - 5, gx + 9, sy - 8); g.stroke();
-    }
-
-    g.save();
-    g.setLineDash([5, 7]);
-    g.strokeStyle = "rgba(255,255,255,.75)";
-    g.lineWidth = 2;
-    g.beginPath(); g.ellipse(x, sy + 2, w * .16, 9, 0, 0, TAU); g.stroke();
-    g.restore();
-
-    drawFlower(g, x, sy - 4, .85, p.hit ? "#fff3b0" : "#fffdf4", "#ffcf5c");
-    if (p.hit) drawSparkStar(g, x, sy + 2, 7, t * 2, "#fff3b0");
   }
 
   function drawGardenGate(g, x, sy, open, t) {
@@ -1147,8 +1004,9 @@
     g.beginPath(); g.ellipse(W * .5, sy + 340, W * .55, 300, 0, 0, TAU); g.fill();
 
     var grad = g.createLinearGradient(0, sy, 0, sy + 80);
-    grad.addColorStop(0, "#a9e087");
-    grad.addColorStop(1, "#7cc268");
+    grad.addColorStop(0, "#eeff9b");
+    grad.addColorStop(.38, "#9fe555");
+    grad.addColorStop(1, "#6cc159");
 
     g.beginPath();
     g.moveTo(0, sy + 4);
@@ -1181,7 +1039,12 @@
       var fx = 70 + i * 112 + Math.sin(i * 2.1) * 18;
       drawFlower(g, fx, sy + 34, .8 + (i % 3) * .12, i % 2 ? "#ffe4ef" : "#fffdf4", "#ffcf5c");
     }
-    drawGardenGate(g, 512, sy, true, t);
+    for(let i=0;i<62;i++){
+      const x=(i*177)%1024, y=sy+75+(i*119)%293;
+      if(i%4===0) Jelly.flower(g,x,y,7+i%6,i%3?"#fff7de":"#ff95ad");
+      else Jelly.oval(g,x,y,7,3,"#8cde54");
+    }
+    if (!Worlds.doorway(g,512,sy-62,148,true,t)) drawGardenGate(g,512,sy,true,t);
   }
 
   function drawWind(l, t) {
@@ -1195,7 +1058,7 @@
       g.fillStyle = "rgba(160,210,255,.10)";
       g.fillRect(0, top, W, bandH);
 
-      g.strokeStyle = "rgba(255,255,255,.38)";
+      g.strokeStyle = "rgba(255,255,255,.72)";
       g.lineWidth = 2;
       g.lineCap = "round";
       for (var i = 0; i < 9; i++) {
@@ -1204,6 +1067,9 @@
         g.beginPath();
         g.moveTo(xx, yy);
         g.lineTo(xx + 34 * w.dir, yy);
+        g.lineTo(xx + 27 * w.dir, yy-5);
+        g.moveTo(xx + 34 * w.dir, yy);
+        g.lineTo(xx + 27 * w.dir, yy+5);
         g.stroke();
       }
       for (var k = 0; k < 6; k++) {
@@ -1226,74 +1092,55 @@
     var tilt = clamp(l.vx / 700, -.32, .32) + Math.sin(t * 1.6) * .035;
     var sway = Math.sin(t * 2.2) * 5;
     var landed = l.state === "landed";
-    var cx = sx + sway * .5, cy = sy - 128;
-
+    const settle=landed ? Math.sin(Math.min(1,(l.t-l.landedAt)/.36)*Math.PI) : 0;
+    const cx=sx+sway-tilt*52,cy=sy-106+settle*19;
+    const angle=tilt*.46, inflate=1-.2*settle+Math.sin(t*3)*.016;
+    // Rigging is attached to the rotating scallop seams, then anchored to the sling.
     g.save();
-    g.strokeStyle = "rgba(150,110,80,.45)";
-    g.lineWidth = 1.6;
-    var stringX = [-54, -27, 0, 27, 54];
-    for (var i = 0; i < stringX.length; i++) {
-      var dx = stringX[i];
-      g.beginPath();
-      g.moveTo(cx + dx, cy + 6);
-      g.lineTo(sx + dx * .1, sy - 24);
-      g.stroke();
+    for(let j=-2;j<=2;j++){
+      const x=j*28;
+      g.beginPath();g.moveTo(cx+x*Math.cos(angle),cy+x*Math.sin(angle));
+      g.lineTo(sx+j*9,sy+5);g.lineWidth=3;g.strokeStyle="#ae5b4b";g.stroke();
+      g.lineWidth=1.4;g.strokeStyle="#ffeaa4";g.stroke();
     }
+    g.translate(cx,cy);g.rotate(angle);g.scale(1,inflate);
+    Jelly.oval(g,0,3,70,10,"#c85578");
+    for(let j=-2;j<=2;j++){
+      const x=j*28;
+      const color=j%2 ? ["#fff6ef","#ffbccc","#ff96b9"] : ["#ffc5d6","#ff709e","#db3973"];
+      g.beginPath();g.moveTo(0,-56);
+      g.quadraticCurveTo((x-14)*1.04,-54,x-14,0);
+      g.quadraticCurveTo(x,22,x+14,0);
+      g.quadraticCurveTo((x+14)*1.04,-54,0,-56);
+      g.fillStyle=Worlds.fade(g,-56,68,...color);g.fill();
+      g.strokeStyle="#ffe28e";g.lineWidth=2;g.stroke();
+      Jelly.oval(g,x,10,3,3,"#ffcd45");
+    }
+    Jelly.flower(g,0,-55,14,"#fff7ef");
+    Jelly.flower(g,0,-20,9);
     g.restore();
 
-    g.save();
-    g.translate(cx, cy);
-    g.rotate(tilt * .6);
-    g.scale(1, landed ? .82 : 1);
-
-    g.fillStyle = "rgba(120,80,100,.13)";
-    g.beginPath(); g.ellipse(0, 8, 64, 16, 0, 0, TAU); g.fill();
-
-    var grad = g.createLinearGradient(0, -64, 0, 10);
-    grad.addColorStop(0, "#ffe6f0");
-    grad.addColorStop(.55, "#ffb7d5");
-    grad.addColorStop(1, "#f28fb4");
-    g.fillStyle = grad;
-    g.beginPath();
-    g.moveTo(-64, 0);
-    g.bezierCurveTo(-64, -72, 64, -72, 64, 0);
-    for (var j = 0; j < 5; j++) {
-      var x1 = 64 - j * 25.6, x2 = 64 - (j + 1) * 25.6;
-      g.quadraticCurveTo((x1 + x2) / 2, 18, x2, 0);
-    }
-    g.closePath();
-    g.fill();
-    g.strokeStyle = "rgba(200,100,140,.4)";
-    g.lineWidth = 2;
-    g.stroke();
-
-    g.strokeStyle = "rgba(255,255,255,.55)";
-    g.lineWidth = 1.6;
-    var ribs = [-32, 0, 32];
-    for (var k = 0; k < ribs.length; k++) {
-      g.beginPath();
-      g.moveTo(0, -60);
-      g.quadraticCurveTo(ribs[k] * 1.1, -30, ribs[k], 0);
-      g.stroke();
-    }
-    drawFlower(g, 0, -66, .65, "#fffdf4", "#ffcf5c");
-    g.restore();
-
+    const tail=[{x:sx,y:sy}];
     for (var b = 1; b <= 5; b++) {
-      var bx = sx - 14 - b * 9 + Math.sin(t * 3 - b * .7) * 3;
-      var by = sy + 4 + b * 3 + Math.sin(t * 2.4 - b * .5) * 4;
-      var r = Math.max(3, 9 - b * .9);
-      g.fillStyle = b % 2 ? sk.light : sk.mid;
-      g.beginPath(); g.arc(bx, by, r, 0, TAU); g.fill();
-      g.strokeStyle = rgba(sk.edge, .15); g.lineWidth = 1; g.stroke();
+      var bx = sx - 12 - b * 7 + Math.sin(t * 3 - b * .7) * 3;
+      var by = sy + 11 + Math.sin(b * .88) * 5 + Math.sin(t * 2.4 - b * .5) * 3;
+      tail.push({x:bx,y:by});
     }
-
+    Jelly.ribbon(g,tail,16,sk);
+    for (const i of [2,4]) Jelly.oval(g,tail[i].x,tail[i].y,3,2.4,sk.deep);
+    Worlds.box(g,sx-22,sy+8,44,13,6,Worlds.fade(g,sy+8,13,"#ffb576","#d55735"));
+    Jelly.flower(g,sx+19,sy+11,6);
+    if (landed) {
+      const k=settle;
+      g.save(); g.translate(sx,sy+20);g.scale(1+.16*k,1-.19*k);g.translate(-sx,-sy-20);
+    }
     var alpha = 1;
     if (l.t < l.inv && Math.floor(l.t * 12) % 2 === 0) alpha = .45;
     g.save();
     g.globalAlpha = alpha;
-    drawSnakeHead(g, sx, sy, 1.12, tilt, false, sk);
-    g.restore();
+    drawSnakeHead(g, sx, sy, 1.15, tilt, false, sk);
+    if (!sk.price) Jelly.flower(g,sx-14,sy-16,8,"#ff9cbd");
+    g.restore(); if (landed) g.restore();
 
     if (landed) drawSparkStar(g, sx + 36, sy - 10, 7, t * 3, "#fff3b0");
   }
@@ -1309,12 +1156,18 @@
     }
     for (var s = 0; s < l.stars.length; s++) {
       var st = l.stars[s];
-      drawSparkStar(g, st.x, st.y - l.cam, 16, t * 2 + st.phase, "#ffd34e", "#ffeaa0");
+      collectible(g,st.x,st.y-l.cam,t+st.phase);
     }
     for (var h = 0; h < l.hazards.length; h++) {
       var hz = l.hazards[h];
       if (hz.kind === "bird") drawBird(g, hz.cx, hz.cy - l.cam, t + hz.phase);
       else drawStorm(g, hz.cx, hz.cy - l.cam, hz.r, t + hz.phase);
+    }
+    const below=l.pads.find(p=>!p.hit && p.y>l.y);
+    if(below && l.state==="falling" && below.y-l.y<360) {
+      const inside=Math.abs(l.x-below.x)<=below.w/2-6;
+      Jelly.oval(g,l.x,below.y-l.cam-4,23,6,inside?"rgba(41,127,64,.45)":"rgba(123,93,66,.23)");
+      if(inside) Jelly.flower(g,l.x,below.y-l.cam-12,8);
     }
     drawLandingSnake(l, t);
     drawEffects(l);
@@ -1326,8 +1179,8 @@
 
   function landingStars(l) {
     var stars = 1;
-    if (l.padsLanded >= Math.ceil(l.L.pads * .6)) stars++;
-    if (l.padsLanded >= l.L.pads) stars++;
+    if (l.steered && l.padsLanded >= Math.ceil(l.L.pads * .6)) stars++;
+    if (l.steered && l.padsLanded >= l.L.pads) stars++;
     return stars;
   }
 
@@ -1341,12 +1194,11 @@
     showArcResult({
       won: won,
       title: won ? "安全着陆！" : (reason || "掉进云海了…"),
-      icon: won ? "🌸" : "☁️",
       stars: stars,
       line: "得分 " + score + " · 着陆 " + l.padsLanded + "/" + l.L.pads + " · 完美 " + l.perfect,
       best: "最佳 " + prevBest,
       canNext: won && idx < LANDING_LEVELS.length - 1,
-      hint: won ? "尽量踩到沿途所有花台，可以拿到 3 颗星！" : "按住左右，对准花台再落下去～",
+      hint: won ? "左右移动，踩到所有花台就能点亮三星！" : "按住左右，对准花台再落下去～",
       nextMode: "landing",
       nextIdx: idx + 1
     });
@@ -1383,11 +1235,8 @@
       lv.textContent = (m === "flight" ? "飞行 · " : "降落 · ") + level.name;
       lv._jellyText = lv.textContent;
     }
-    var lvi = hudEl("arcLevelIco");
-    var src = "assets/svg/ui/mode-" + (m === "flight" ? "flight" : "landing") + ".svg";
-    if (lvi && lvi._jellySrc !== src) { lvi._jellySrc = src; lvi.src = src; }
     renderArcHearts(hearts);
-    setHudText("arcStat", statText);
+    setHudText("arcStat", statText.replace(/^★ /,""));
     setHudText("arcScore", score);
     var fill = hudEl("arcProgFill");
     var width = (clamp(progress, 0, 1) * 100).toFixed(1) + "%";
@@ -1405,15 +1254,13 @@
   }
 
   function showArcResult(o) {
-    resultShown = true;
-    var ico = document.getElementById("arcResIco");
+    resultShown = true; clearAllHeld(); hudEl("arcToast").classList.remove("show");
     var title = document.getElementById("arcResTitle");
     var stars = document.getElementById("arcResStars");
     var line = document.getElementById("arcResLine");
     var bestEl = document.getElementById("arcResBest");
     var hint = document.getElementById("arcResHint");
     var next = document.getElementById("arcResNext");
-    if (ico) ico.textContent = o.icon;
     if (title) {
       title.textContent = o.title;
       title.className = o.won ? "" : "lose";
@@ -1427,6 +1274,9 @@
     }
     if (line) line.textContent = o.line;
     if (bestEl) bestEl.textContent = o.best;
+    const payout=hudEl("arcReward");
+    payout.classList.toggle("hidden",!o.won);
+    payout.querySelector("strong").textContent="+"+(fxObj().reward || 0);
     if (hint) hint.textContent = o.hint || "";
     if (next) next.classList.toggle("hidden", !o.canNext);
     var box = document.getElementById("arcResult");
@@ -1438,8 +1288,11 @@
   function start(m, i) {
     var levels = m === "flight" ? FLIGHT_LEVELS : LANDING_LEVELS;
     i = clamp(i, 0, levels.length - 1);
+    ++sessionId; hudEl("arcToast").classList.remove("show");
     mode = m;
     idx = i;
+    Worlds.select(m,sceneName(m));
+    hudEl("arcStat").classList.toggle("stars", m==="flight");
     active = true;
     resultShown = false;
     paused = false;
@@ -1618,7 +1471,7 @@
     var k = e.key;
     if (k === "p" || k === "P" || k === "Escape") {
       e.preventDefault();
-      togglePause();
+      if(resultShown) showScreen("home"); else togglePause();
       return;
     }
     if (k === "r" || k === "R") {
@@ -1669,11 +1522,14 @@
   /* ---------- 首页模式切换 ---------- */
   function setHomeMode(m) {
     homeMode = m;
+    Worlds.select(m);
     var home = document.getElementById("homeScreen");
     if (home) home.classList.toggle("arcade-home", m !== "classic");
     var tabs = document.querySelectorAll("#modeTabs .mode-tab");
     for (var i = 0; i < tabs.length; i++) {
-      tabs[i].classList.toggle("sel", tabs[i].getAttribute("data-mode") === m);
+      const chosen=tabs[i].dataset.mode===m;
+      tabs[i].classList.toggle("sel", chosen);
+      tabs[i].setAttribute("aria-pressed", String(chosen));
     }
     var lg = document.getElementById("lvlGrid");
     var ag = document.getElementById("arcadeGrid");
@@ -1681,8 +1537,6 @@
     if (ag) ag.classList.toggle("hidden", m === "classic");
     var txt = document.getElementById("btnPlayText");
     if (txt) txt.textContent = m === "classic" ? "开始游戏" : (m === "flight" ? "开始飞行" : "开始降落");
-    var ico = document.getElementById("btnPlayIco");
-    if (ico) ico.src = "assets/svg/ui/mode-" + m + ".svg";
     buildArcGrid();
   }
 
@@ -1785,10 +1639,7 @@
       window.addEventListener("mouseup", pointerUp);
     }
     window.addEventListener("keyup", onKeyUp);
-    window.addEventListener("blur", clearAllHeld);
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden && active && !paused && !resultShown) togglePause();
-    });
+    // The shared window.pauseJelly handler pauses the active engine on blur.
 
     updateArcMute();
     setHomeMode("classic");

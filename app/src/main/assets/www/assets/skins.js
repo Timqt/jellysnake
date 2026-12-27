@@ -10,11 +10,21 @@
     { id: "sunset",    name: "落日",   hi: "#FFF0E2", light: "#FFC9A0", mid: "#FF9E64", deep: "#E8723C", edge: "#6E2A10" },
     { id: "violet",    name: "紫罗兰", hi: "#F1DFFF", light: "#D6B1FF", mid: "#AE7AF2", deep: "#7642CD", edge: "#321B5B" }
   ];
+  // The original six colours stay free. Costumes use the same palette and moving portrait.
+  const costumes = [
+    {id:"bunny", name:"桃桃兔", price:10, hi:"#fff2f7",light:"#ffe7fa",mid:"#ff9ec5",deep:"#ed599a",edge:"#91315c"},
+    {id:"bear", name:"蜂蜜熊", price:20, hi:"#fff8dc",light:"#ffde97",mid:"#eda353",deep:"#c47731",edge:"#753813"},
+    {id:"panda",name:"小熊猫", price:30, hi:"#ffffff",light:"#ffffff",mid:"#fff6de",deep:"#9ba3b2",edge:"#343345"},
+    {id:"royal",name:"糖果王子",price:40, hi:"#ecfeff",light:"#a1f9ff",mid:"#39c9ed",deep:"#1685cf",edge:"#13497c"},
+    {id:"wizard",name:"星星魔法师",price:50, hi:"#f8f3ff",light:"#e6cdff",mid:"#c090ff",deep:"#8058e0",edge:"#45317e"},
+    {id:"dragon",name:"小青龙",price:60, hi:"#f4ffdd",light:"#d1ff91",mid:"#8bd951",deep:"#3d9c4b",edge:"#166448"}
+  ];
+  list.push(...costumes);
   var byId = {};
   for (var i = 0; i < list.length; i++) byId[list[i].id] = list[i];
   function get(id) { return (Object.prototype.hasOwnProperty.call(byId, id) && byId[id]) ? byId[id] : byId.mint; }
   /* 双人模式：伙伴固定用另一套配色 */
-  function partnerOf(id) { return get(id).id === "violet" ? "mint" : "violet"; }
+  function partnerOf(id) { return ["violet","wizard"].includes(get(id).id) ? "mint" : "violet"; }
   function hexRgb(hex) {
     var n = parseInt(String(hex).replace("#", ""), 16);
     return [(n >> 16) & 255, (n >> 8) & 255, n & 255];

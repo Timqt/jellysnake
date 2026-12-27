@@ -1,0 +1,167 @@
+/* The game uses one logical landscape size, including the touch targets. */
+#homeScreen,#gameUI,#arcadeUI,#winScreen,#loseScreen,#pauseScreen,#helpScreen {
+  position:absolute;left:0;top:0;width:1024px;height:576px;transform-origin:0 0;overflow:hidden;
+}
+#wrap,[data-mode=classic] {
+  --scene:url(assets/worlds/classic.webp);--pose:0%;--light:#a6ed55;--mid:#62c92c;--dark:#318225;
+}
+#wrap[data-world=flight],[data-mode=flight] {
+  --scene:url(assets/worlds/flight.webp);--pose:50%;--light:#74e8ff;--mid:#26b1fa;--dark:#1468ba;
+}
+#wrap[data-world=landing],[data-mode=landing] {
+  --scene:url(assets/worlds/landing.webp);--pose:100%;--light:#ffb5cb;--mid:#ff7397;--dark:#c74466;
+}
+.cast {display:block;flex:none;background:url(assets/worlds/cast.webp) var(--pose) center/300% 100% no-repeat;pointer-events:none}
+#gardenMore .cast {--pose:50%;width:49px;height:49px;margin-right:6px}
+.toy,#arcResStars span,#arcStat.stars:before {display:inline-block;vertical-align:middle;width:30px;height:30px;flex:none;background:url(assets/worlds/items.webp) 0 0/300% 300% no-repeat}
+.toy.heart {background-position:100% 50%}
+/* The coin is centred near (618,1028) in the 1254px atlas. The nominal
+   bottom-middle cell also contains the left edge of the trophy handle. */
+.toy.coin {background-size:310% 310%;background-position:49% 97.25%;border-radius:50%}
+.toy.key {background-position:50% 50%}
+.toy.star,#arcResStars span,#arcStat.stars:before {background-position:50% 0}
+
+#homeScreen {background:#ffefbb var(--scene) center/cover;display:block}
+#homeScreen > * {margin:0;position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:center}
+#homeScreen button {cursor:pointer;border:0;font-family:inherit;font-weight:900;touch-action:manipulation;transition:transform .13s}
+#homeScreen button:active:not(:disabled) {transform:translateY(4px) scale(.975)}
+#homeScreen header {height:76px;top:0;padding:0 22px}
+#homeScreen header h1,#wrap .result h1 {
+  color:#a64a22;letter-spacing:3px;font-size:41px;font-weight:1000;paint-order:stroke fill;
+  -webkit-text-stroke:8px #fffee8;text-shadow:0 6px 0 #efb54e,0 8px 6px #7f502257;
+}
+#homeScreen header h1 {position:absolute;left:50%;transform:translateX(-50%)}
+#homeScreen header button,#homeCoins,#homeScreen footer button,#wrap .result .btn {
+  display:flex;align-items:center;justify-content:center;border-radius:40px;height:48px;padding:0 19px;
+  background:linear-gradient(#fffff6,#ffebaf);box-shadow:inset 0 0 0 4px #fff,0 5px #c78038,0 8px 9px #633e2533;
+  font-size:20px;color:#854921;font-weight:900;
+}
+#homeScreen .ico {width:27px;height:27px;margin-right:7px}
+#homeCoins {margin-left:14px;margin-right:auto;padding:0 15px}
+#homeCoins .toy {margin-right:6px;width:34px;height:34px}
+#btnHelp {margin-left:12px}
+#homeScreen #modeTabs {top:92px;height:225px}
+#modeTabs .mode-tab {
+  position:relative;width:258px;height:214px;margin:0 15px;padding:0;overflow:hidden;
+  border-radius:38px;background:var(--scene) center/cover;border:6px solid #fffdf3;
+  box-shadow:0 7px 0 var(--dark),0 12px 15px #5c321d54;
+}
+#modeTabs .mode-tab.sel {
+  transform:translateY(-5px) scale(1.05);
+  box-shadow:0 0 0 6px #ffca23,0 10px 0 #e88917,0 16px 16px #5c321d60;
+}
+#modeTabs .sel:after {
+  content:"";position:absolute;top:7px;right:8px;width:38px;height:38px;border-radius:50%;
+  background:#ffb311 url(assets/svg/ui/ic-check.svg) center/77% no-repeat;border:3px solid white;box-shadow:0 3px 0 #c66710;
+}
+#modeTabs b {
+  position:absolute;bottom:0;left:0;right:0;height:53px;line-height:52px;letter-spacing:3px;font-size:29px;
+  color:white;text-shadow:0 3px var(--dark);background:linear-gradient(var(--light),var(--mid) 50%,var(--dark) 150%);
+  border-top:3px solid #ffffffad;
+}
+#modeTabs .cast {position:absolute;width:171px;height:171px;left:50%;margin-left:-86px;top:-11px;filter:drop-shadow(0 5px 3px #773f2945)}
+#modeTabs [data-mode=flight] .cast {width:187px;height:187px;top:-15px;margin-left:-94px}
+#modeTabs [data-mode=landing] .cast {width:158px;height:158px;top:-2px;margin-left:-79px}
+#homeScreen .selection {top:325px;height:149px}
+#lvlGrid,#arcadeGrid {display:flex;justify-content:center;align-items:center;flex-wrap:wrap;width:826px}
+#lvlGrid .lvl,#arcadeGrid .arc-lvl {
+  margin:7px;position:relative;width:90px;height:56px;color:white;border-radius:21px;
+  box-shadow:0 5px 0 var(--dark),0 7px 7px #78462655; border:4px solid #fffdf2;
+  background:linear-gradient(var(--light),var(--mid));font-size:29px;text-shadow:0 2px 0 var(--dark);
+}
+#lvlGrid .locked {cursor:default;background:linear-gradient(#fffce9,#f3deb4);color:#935f38;box-shadow:0 5px 0 #b88453,0 7px 7px #78462644;text-shadow:0 1px white}
+#homeScreen header .ico,#homeScreen footer .ico,#lvlGrid .locked img {filter:brightness(.42) sepia(1) saturate(1.8)}
+.toy.storm {background-position:0 50%}
+.toy.house {background-position:0 100%}
+.toy.cup {background-position:100% 100%}
+#helpScreen {background:#32203775}
+#helpScreen .help-card {width:826px;background:linear-gradient(#fffdf5,#fff2cb);border:6px solid white;box-shadow:0 8px #d98342;border-radius:48px;padding:22px 32px}
+.guide {display:flex;align-items:center;color:#774427}
+.guide .cast {width:258px;height:258px;margin-right:26px}
+.instructions {display:none;width:448px}
+[data-world=classic] .instructions.classic,[data-world=flight] .instructions.flight,[data-world=landing] .instructions.landing {display:block}
+.instructions h1 {font-size:36px;color:var(--dark);letter-spacing:3px;text-shadow:0 3px #ffe1bc}
+.instructions p {display:flex;align-items:center;margin:9px 0;font-size:23px;font-weight:800}
+.instructions i,.instructions img,.instructions b {width:40px;height:40px;margin-right:12px}
+.instructions b {background:var(--dark);color:white;border-radius:13px;text-align:center;line-height:40px;font-size:19px}
+.instructions small {display:block;line-height:1.5;font-size:16px}
+#btnHelpBack {background:linear-gradient(var(--light),var(--mid));font-size:28px;text-shadow:0 2px var(--dark);box-shadow:0 5px var(--dark);padding:10px 58px}
+#lvlGrid .lvl {display:flex;align-items:center;justify-content:center}
+#lvlGrid img {width:22px;height:22px;margin-left:5px}
+#arcadeGrid .arc-lvl {display:flex;flex-direction:column;justify-content:center;align-items:flex-start;width:246px;height:102px;padding-left:78px;border-radius:29px;color:#754228;background:linear-gradient(#fffef7,#ffecba);text-shadow:none}
+#arcadeGrid b {position:absolute;left:11px;top:20px;width:52px;height:52px;line-height:52px;font-size:30px;background:linear-gradient(var(--light),var(--mid));border-radius:50%;color:white;box-shadow:0 4px 0 var(--dark);text-shadow:0 2px var(--dark)}
+#arcadeGrid span {font-size:24px;margin:0}
+#arcadeGrid i {font-size:17px;font-style:normal;color:#955935;margin-top:2px}
+#homeScreen footer {top:481px;height:78px}
+#homeScreen #btnEditor,#homeScreen #btnMyLevel {position:absolute;left:165px}
+#homeScreen #btnMyLevel {left:auto;right:165px}
+#homeScreen.arcade-home #btnEditor,#homeScreen.arcade-home #btnMyLevel {display:none}
+#homeScreen #btnPlay,#wrap .result .btn:not(.ghost) {
+  background:linear-gradient(var(--light),var(--mid) 60%,var(--mid));color:white;
+  box-shadow:inset 0 0 0 5px ivory,inset 0 9px #ffffff75,0 7px var(--dark),0 13px 12px #733d344a;
+  text-shadow:0 3px 0 var(--dark);
+}
+#homeScreen #btnPlay {width:301px;height:75px;font-size:36px;letter-spacing:3px}
+#btnPlay .playMark {border-width:16px 0 16px 26px;filter:drop-shadow(0 3px var(--dark))}
+
+/* In-game overlays */
+#gameUI {pointer-events:none}
+#gameUI button,#arcControls button {pointer-events:auto;touch-action:none}
+#hud,#arcHud {padding:0 15px;height:67px}
+#hud > * + * {margin-left:7px}
+#hud .pill,#arcHud .pill {
+  background:linear-gradient(#fffef4,#ffedc8);color:#77402a;font-size:18px;font-weight:900;
+  box-shadow:inset 0 0 0 3px #fff,0 4px #c78643,0 6px 8px #722d152e;
+  padding:4px 12px;min-height:42px;gap:4px;white-space:nowrap;
+}
+#hud #hudLevel,#arcHud #arcLevel {background:linear-gradient(var(--light),var(--mid));color:white;text-shadow:0 2px var(--dark);box-shadow:inset 0 0 0 3px white,0 4px var(--dark);padding:0 15px}
+#hud #hudLevel {max-width:215px;overflow:hidden}
+#hud .pill.danger {padding:0 8px}
+#hud .fuse-bar {width:29px}
+#hud .pill .ico {width:23px;height:23px}
+#arcLevel .cast {width:49px;height:49px;margin:-4px 0 -3px -12px}
+#arcStat.stars:before {content:""}
+#arcHud .arc-prog {height:30px;max-width:334px;background:#fff6da;border:3px solid white;box-shadow:0 3px #a3654991,inset 0 3px #b879411f}
+#arcHud .arc-prog i {background:linear-gradient(#ffdf75,#ffa431)}
+#arcHud .arc-prog span {font-size:16px;color:#713720}
+#arcToast {top:74px;font-size:19px;font-weight:bold}
+#arcControls {bottom:13px}
+#hud .icobtn,#arcHud .icobtn,#gameUI .dbtn,#arcControls .arc-dbtn {
+  background:linear-gradient(var(--light),var(--mid) 60%,var(--mid));border:4px solid ivory;
+  box-shadow:inset 0 4px #ffffff66,inset 0 -4px #0000000e,0 5px 0 var(--dark),0 9px 9px #784e3242;
+  display:flex;justify-content:center;align-items:center;
+}
+#hud .icobtn,#arcHud .icobtn {width:49px;height:49px;flex:none;border-radius:50%;border-width:3px}
+#hud .icobtn img,#arcHud .icobtn img {width:29px;height:29px}
+#gameUI.compact-pads #pad1 .dbtn,#gameUI.compact-pads #pad2 .dbtn {width:76px;height:76px;margin:5px;border-radius:24px}
+#gameUI.compact-pads #pad1 .dbtn .ico,#gameUI.compact-pads #pad2 .dbtn .ico {width:48px;height:48px}
+#gameUI.compact-pads #pad1,#gameUI.compact-pads #pad2 {bottom:7px}
+#arcFlightCtl {flex-direction:row;margin:0 auto}
+#gameUI .dbtn img {filter:brightness(1.3) drop-shadow(0 3px 1px #25203877)}
+#arcControls .arc-dbtn {width:124px;height:78px;margin:0 11px;border-radius:30px}
+#arcControls .ico {width:53px;height:53px}
+#arcControls img {filter:brightness(1.3) drop-shadow(0 3px 0 var(--dark))}
+#gameUI .dbtn.act,#arcControls .act,#gameUI .dbtn:active,#arcControls .arc-dbtn:active {filter:brightness(1.15);transform:translateY(4px)}
+#wrap .result {background:#30204474}
+#wrap .result .overlay-card {
+  background:linear-gradient(#fffef4,#ffefc1);border:7px solid white;border-radius:54px;
+  box-shadow:0 10px 0 #d18d47,0 18px 40px #3c1c305e;min-width:540px;padding:20px 36px 34px;
+}
+#wrap .result .overlay-card > * {margin-top:8px}
+#wrap .result .cast {width:202px;height:202px;margin:-77px auto -20px;filter:drop-shadow(0 7px 5px #77453441)}
+#wrap .result .btn {font-size:22px;height:61px;padding:0 24px}
+#wrap .result .btn.ghost img {filter:brightness(.55) sepia(.7)}
+#wrap .result .row {margin-top:23px}
+#wrap .result .sub {font-size:19px;font-weight:bold}
+#wrap .result .sub:empty {display:none}
+#arcResStars span {font-size:0;width:48px;height:48px;margin:0 4px}
+#arcResStars .off {filter:grayscale(1);opacity:.43}
+#winCoins {display:flex;align-items:center;font-size:30px;font-weight:bold;gap:8px}
+
+#wrap .result .btn .ico {width:26px;height:26px;margin-right:7px}
+#stage[data-scene]:before {opacity:.8}
+#stage[data-scene=classic]:before {background-image:url(assets/worlds/classic.webp)}
+#stage[data-scene=flight]:before {background-image:url(assets/worlds/flight.webp)}
+#stage[data-scene=night]:before {background-image:url(assets/worlds/night.webp);opacity:1}
+#stage[data-scene=landing]:before {background-image:url(assets/worlds/landing.webp)}
+#stage[data-scene=meadow]:before {background-image:url(assets/worlds/meadow.webp)}

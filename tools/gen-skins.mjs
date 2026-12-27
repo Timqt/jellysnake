@@ -1,7 +1,7 @@
 // 皮肤生成器：以薄荷（mint）14 件部件为模板，替换五色调色板生成新皮肤 SVG，
 // 并把新条目追加进 assets/snake-assets.js 的素材映射。
 // 用法：node tools/gen-skins.mjs
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -62,3 +62,31 @@ for (const pal of PALETTES) {
 }
 writeFileSync(loaderPath, loader);
 console.log(`生成 ${svgCount} 个 SVG，追加 ${added} 条素材映射`);
+
+// Keep both offline catalogs aligned with the files actually shipped.
+const dir = dirname(loaderPath);
+const manifestPath = join(dir, "asset-manifest.json");
+const catalog = JSON.parse(readFileSync(manifestPath, "utf8"));
+const palette = new Map(catalog.palettes.map(p => [p.id,p]));
+for (const {name, ...p} of PALETTES) palette.set(p.id,{...p,label:name});
+catalog.palettes = Array.from(palette.values());
+catalog.count = 0;
+for (const group of catalog.categories) {
+  const folder = join(dir, "svg", group.id);
+  const files = readdirSync(folder).filter(f => f.endsWith(".svg"));
+  const old = new Map(group.files.map(f => [f.name, f]));
+  group.files = files.sort().map(file => {
+    const name = file.slice(0,-4);
+    if (old.has(name)) return old.get(name);
+    const svg = readFileSync(join(folder,file),"utf8");
+    const [,w,h] = svg.match(/viewBox="0 0 (\d+) (\d+)"/);
+    const label = svg.match(/aria-label="([^"]+)"/)?.[1] || name;
+    return {name,label,file:"assets/svg/"+group.id+"/"+file,w:Number(w),h:Number(h)};
+  });
+  if (group.id === "snake") group.desc = "多套配色的蛇身部件，游戏中的动态角色由 jelly.js 绘制。";
+  if (group.id === "ui") group.desc = "操作、状态和模式图标。";
+  group.count = group.files.length;
+  catalog.count += group.count;
+}
+writeFileSync(manifestPath, JSON.stringify(catalog,null,2)+"\n");
+writeFileSync(join(dir,"manifest.js"),"window.JELLY_ASSET_MANIFEST = "+JSON.stringify(catalog)+";\n");

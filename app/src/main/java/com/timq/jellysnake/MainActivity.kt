@@ -100,8 +100,8 @@ class MainActivity : ComponentActivity() {
 
     override fun onPause() {
         if (::webView.isInitialized) {
+            webView.evaluateJavascript("if (window.pauseJelly) window.pauseJelly()", null)
             webView.onPause()
-            webView.evaluateJavascript("try { if (window.actx && actx.state === 'running') actx.suspend(); } catch (e) {}", null)
         }
         super.onPause()
     }

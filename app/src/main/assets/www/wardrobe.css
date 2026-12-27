@@ -1,0 +1,89 @@
+/* Wallet and rewards */
+.wallet,#gardenShell #welcomeCoins,.payout {
+  display:inline-flex;align-items:center;justify-content:center;
+  background:linear-gradient(#fffef5,#ffe6a2);border-radius:42px;
+  color:#864115;box-shadow:inset 0 0 0 4px #fff,0 5px #ca7a28,0 10px 11px #76370e38;
+  height:56px;min-width:122px;padding:0 18px;font-size:27px;font-weight:900;
+}
+#gardenShell #welcomeCoins {position:absolute;left:26px;top:24px;height:64px}
+#welcomeCoins b {font-size:33px;color:#b66014;margin-left:14px}
+.wallet .toy.coin,.payout .toy.coin {height:43px;width:43px;margin-right:8px}
+.longBalance {font-size:14px;letter-spacing:-.5px}
+#gardenMessage {margin-bottom:17px}
+#gardenReward {margin-bottom:22px}
+#gardenReward:not(.hidden),#winScreen:not(.hidden) #winCoins,#arcResult:not(.hidden) .payout {animation:coinPop .45s ease-out}
+@keyframes coinPop {0%{transform:scale(.55)}65%{transform:scale(1.13)}100%{transform:scale(1)}}
+.scoreRow {display:flex;align-items:center;font-size:19px;color:#804d28;font-weight:800}
+#arcReward {height:38px;margin-left:17px;padding:0 13px;min-width:96px;font-size:22px}
+#arcReward .toy {width:32px;height:32px}
+#arcResult .overlay-card .cast {width:187px;height:187px;margin-top:-65px}
+
+/* Wardrobe */
+#skinScreen {
+  display:block;width:1024px;height:576px;transform-origin:0 0;overflow:hidden;color:#713e20;
+  background:#caefe0 url(assets/worlds/wardrobe.webp) center/cover;
+}
+#skinScreen > * {margin:0;position:absolute}
+#skinScreen button {
+  cursor:pointer;border:0;font-family:inherit;font-weight:900;touch-action:manipulation;color:#763912;
+  background:linear-gradient(#fffef1,#ffeba9);border-radius:36px;
+  box-shadow:0 5px 0 #cd8034,0 9px 10px #733a2929,inset 0 0 0 4px white;font-size:23px;
+}
+#skinScreen button:active:not(:disabled) {transform:translateY(3px)}
+#skinScreen header {top:0;width:100%;height:88px;display:flex;align-items:center;justify-content:space-between;padding:0 30px}
+#skinScreen h1 {
+  position:absolute;left:50%;transform:translateX(-50%);letter-spacing:6px;font-size:45px;
+  font-weight:1000;color:#aa4b24;-webkit-text-stroke:9px ivory;paint-order:stroke fill;text-shadow:0 7px 0 #ffb53a,0 10px 8px #71361d55;
+}
+#btnSkinBack {height:56px;padding:0 23px}
+#fitting {left:48px;top:103px;width:352px;text-align:center}
+#skinName {font-size:32px;text-shadow:0 3px 0 ivory;color:#874025;letter-spacing:3px;line-height:48px}
+#skinScreen canvas {box-shadow:none;pointer-events:none}
+#skinMirror {width:352px;height:318px}
+#skinScreen #skinAction,#skinScreen #buyConfirm,#skinScreen nav [aria-pressed=true] {
+  color:white;text-shadow:0 2px #237d39;
+  background:linear-gradient(#a5ed4a,#54c229 65%,#3cab1b);
+  box-shadow:inset 0 0 0 4px ivory,inset 0 8px #ffffff69,0 6px #2e8b39,0 10px 10px #56382435;
+}
+#skinScreen #skinAction {width:280px;height:72px;font-size:29px;display:inline-flex;align-items:center;justify-content:center}
+#skinScreen #skinAction.locked {
+  background:linear-gradient(#ffdc53,#ff9323);box-shadow:inset 0 0 0 4px ivory,0 6px #ca631b,0 10px 10px #56382435;
+  text-shadow:0 2px #bc5515;
+}
+#skinScreen #skinAction:disabled {cursor:default;color:#80431f;text-shadow:none;background:linear-gradient(#fffeec,#ffebc3)}
+#skinAction .coin,#buyOverlay .coin {width:44px;height:44px;margin:0 6px}
+#closet {top:109px;left:421px;width:552px;padding:22px 18px 12px;border:7px solid white;
+  border-radius:44px;background:linear-gradient(#fffbee,#ffe6b4);box-shadow:0 8px #cc874e,0 16px 22px #85391545}
+#closet nav {display:flex;justify-content:center;align-items:center;margin:-39px 0 19px}
+#closet nav button {width:212px;height:58px;margin:0 8px}
+#closet nav .toy {width:35px;height:35px;margin-right:4px}
+#skinGrid {display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+#skinGrid button {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;height:151px;
+  background:linear-gradient(#fff,#fff8e6);font-size:21px;line-height:26px;
+  border-radius:25px;box-shadow:0 4px 0 #deac69,inset 0 0 0 3px #edcc97;
+}
+#skinGrid button[aria-pressed=true] {background:#fff0a9;box-shadow:0 4px 0 #e78013,inset 0 0 0 5px #ffa623}
+#skinGrid .wearing {background:#e5ffd1;box-shadow:0 4px 0 #70ac32,inset 0 0 0 4px #92d657}
+#skinGrid .wearing[aria-pressed=true] {box-shadow:0 4px 0 #429729,inset 0 0 0 5px #68c436}
+#skinGrid canvas {width:84px;height:84px}
+#skinGrid small {font-size:16px;color:#617046}
+#skinGrid .locked small {color:#a95010;font-size:19px}
+#skinGrid .coin {height:25px;width:25px;margin-right:4px}
+#skinHint {margin-top:15px;text-align:center;font-size:18px;font-weight:bold;line-height:26px}
+#buyOverlay {top:0;bottom:0;left:0;right:0;background:#38223682;display:flex;align-items:center;justify-content:center}
+#buyOverlay > div {background:linear-gradient(#fffdf6,#ffefc4);border:7px solid white;border-radius:46px;text-align:center;padding:20px 40px 35px;box-shadow:0 8px #d98e46,0 18px 40px #45222866}
+#buyFace {width:148px;height:148px;margin:-30px auto 5px}
+#buyQuestion {font-size:35px}
+#buyOverlay p {margin:15px 0 23px;font-size:24px;font-weight:800}
+#buyOverlay button {height:65px;padding:0 32px;margin:0 10px}
+@media(prefers-reduced-motion:reduce) {
+  #gardenReward:not(.hidden),#winScreen:not(.hidden) #winCoins,#arcResult:not(.hidden) .payout {animation:none}
+}
+
+.cast.dressed {background:none}
+.cast.dressed canvas {width:100%;height:100%;box-shadow:none}
+#skinScreen #toast {left:697px;top:500px;width:477px;text-align:center;font-size:19px;font-weight:900}
+#skinScreen .wallet {max-width:250px}
+#skinScreen button:focus-visible {outline:4px solid #00699d;outline-offset:3px}
+#wrap .result .cast.dressed canvas {transform:translateY(-6px) scale(.89)}

@@ -26,12 +26,6 @@
   .btn.ghost { background: linear-gradient(180deg, #7cae6a, #649656); color: #fffdf4; box-shadow: 0 5px 0 #4d7442; }
   .btn .ico { width: 24px; height: 24px; }
   .btn.small .ico { width: 19px; height: 19px; }
-  .lvlgrid { display: flex; flex-wrap: wrap; justify-content: center; width: 448px; }
-  .lvl { width: 56px; height: 56px; margin: 4px; border-radius: 14px; border: none; font-family: inherit; font-size: 22px; font-weight: bold; color: #6b5136; background: #fffaf0; box-shadow: 0 4px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-  .lvl .ico { width: 26px; height: 26px; }
-  .lvl.locked { background: #b3a087; color: #f7eddd; box-shadow: 0 4px 0 #8c7a61; }
-  .lvl.done { background: #5f8f52; color: #eaffdd; box-shadow: 0 4px 0 #3f6b38; }
-  .lvl:active { transform: translateY(2px); }
   #hud { position: absolute; top: 0; left: 0; right: 0; height: 52px; display: flex; align-items: center; padding: 0 12px; z-index: 5; pointer-events: none; }
   #hud > * + * { margin-left: 10px; }
   #hud .pill { pointer-events: none; background: rgba(255, 250, 240, .93); color: #6b5136; font-size: 15px; padding: 5px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 3px 0 rgba(150, 110, 60, .16), inset 0 0 0 1.5px #ead7b6; }
@@ -89,67 +83,6 @@
   #edOps > * { margin: 4px; }
   #ioModal { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 30; display: flex; align-items: center; justify-content: center; background: rgba(70, 50, 30, .42); }
   #ioModal textarea { width: 540px; height: 160px; background: #fffdf4; color: #6b5136; border: 1px solid #d8c3a0; border-radius: 10px; font-family: monospace; font-size: 11px; padding: 8px; user-select: text; -webkit-user-select: text; touch-action: auto; }
-  .brand { display: flex; align-items: center; margin-bottom: 2px; padding: 6px 12px; border-radius: 32px; background: rgba(255, 250, 240, .58); box-shadow: 0 8px 24px rgba(150, 110, 60, .1); }
-  .brand .emblem { margin-right: 12px; }
-  .brand .emblem { width: 78px; height: 78px; filter: drop-shadow(0 8px 20px rgba(120, 90, 50, .22)); }
-  .brand .wordmark { width: 236px; height: 89px; }
-  #homeScreen { background: linear-gradient(180deg, #fffaec 0%, #ffeed3 52%, #f6e0c2 100%); overflow: hidden; }
-  #homeScreen > :not(.home-garden) { position: relative; z-index: 2; }
-  #homeScreen::before { content: ""; position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 1; pointer-events: none; background: radial-gradient(60% 45% at 50% 0%, rgba(255,255,255,.8), transparent 70%); }
-  .home-garden { position: absolute; top: 0; right: 0; bottom: 0; left: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-  .hg-sun { position: absolute; width: 86px; height: 86px; right: 6%; top: 5%; border-radius: 50%; background: radial-gradient(circle at 38% 34%, #fff9cf, #ffe17d 58%, #ffc94f); box-shadow: 0 0 0 12px rgba(255,224,122,.16), 0 0 56px rgba(255,210,90,.38); }
-  .hg-cloud { position: absolute; background: #fffdf6; border-radius: 999px; opacity: .9; }
-  .hg-cloud::before, .hg-cloud::after { content: ""; position: absolute; background: #fffdf6; border-radius: 50%; }
-  .hg-cloud::before { width: 52%; height: 130%; left: 10%; top: -62%; }
-  .hg-cloud::after { width: 42%; height: 108%; right: 10%; top: -42%; }
-  .hc1 { width: 140px; height: 38px; left: 7%; top: 8%; }
-  .hc2 { width: 110px; height: 30px; right: 18%; top: 16%; opacity: .7; }
-  .hg-hill { position: absolute; bottom: -13%; width: 80%; height: 34%; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, #d3eba9, #a8d489); }
-  .hh1 { left: -18%; }
-  .hh2 { right: -22%; bottom: -17%; height: 28%; background: linear-gradient(180deg, #c3e49b, #91c97a); opacity: .9; }
-  .hg-flower { position: absolute; width: 48px; height: 48px; }
-  .hg-flower::before { content: ""; position: absolute; left: 14px; top: 14px; width: 20px; height: 20px; border-radius: 50%; background: #fffdf4; box-shadow: 0 -21px 0 0 #fffdf4, 20px -6px 0 0 #fffdf4, 12px 17px 0 0 #fffdf4, -12px 17px 0 0 #fffdf4, -20px -6px 0 0 #fffdf4; }
-  .hg-flower::after { content: ""; position: absolute; left: 21px; top: 21px; width: 14px; height: 14px; border-radius: 50%; background: #ffcf5c; }
-  .hf1 { left: 4%; bottom: 10%; }
-  .hf2 { left: 11%; bottom: 5%; transform: scale(.75); }
-  .hf3 { right: 5%; bottom: 9%; }
-  .hf4 { right: 12%; bottom: 4%; transform: scale(.7); }
-  .hg-butterfly { position: absolute; width: 34px; height: 27px; }
-  .hg-butterfly::before, .hg-butterfly::after { content: ""; position: absolute; width: 19px; height: 24px; top: 0; border-radius: 50% 50% 42% 42%; background: linear-gradient(135deg, #ffd6e8, #ff9fc4); }
-  .hg-butterfly::before { left: 0; transform: rotate(-18deg); }
-  .hg-butterfly::after { right: 0; transform: rotate(18deg); }
-  .hb1 { right: 9%; top: 38%; }
-  .hb2 { left: 7%; top: 52%; transform: scale(.8); }
-  .help-card { align-items: stretch; max-width: 590px; padding: 24px 34px; max-height: 540px; overflow-y: auto; touch-action: pan-y; -webkit-overflow-scrolling: touch; }
-  /* 矮屏上关闭按钮可能落在首屏之外，滚动时保持可见 */
-  .help-card .row { position: sticky; bottom: -1px; background: #fffaf0; padding-top: 8px; }
-  .help-card > * + * { margin-top: 11px; }
-  .help-card h1 { text-align: center; font-size: 30px; margin-bottom: 2px; }
-  .help-row { display: flex; align-items: center; color: #6b5136; font-size: 14px; line-height: 1.35; }
-  .help-row .ico { width: 26px; height: 26px; flex: none; margin-right: 11px; }
-  .help-row b { color: #4f8a3f; }
-
-  /* ---------- 模式切换 / 新玩法首页 ---------- */
-  .mode-tabs { display: flex; align-items: center; justify-content: center; margin: 2px 0 4px; }
-  .mode-tab { position: relative; border: none; cursor: pointer; font-family: inherit; font-size: 14px; font-weight: bold; color: #7a6248; background: #fffaf0; padding: 8px 18px; margin: 0 5px; border-radius: 999px; box-shadow: 0 3px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; display: flex; align-items: center; }
-  .mode-tab span { font-size: 10px; font-weight: normal; margin-left: 6px; color: #a08868; }
-  .mode-tab .tab-ico { width: 36px; height: 36px; margin-right: 8px; flex: none; filter: drop-shadow(0 2px 3px rgba(90, 70, 40, .16)); }
-  #btnPlayIco { width: 30px; height: 30px; }
-  .mode-tab.sel { color: #fffdf4; background: linear-gradient(180deg, #86c96f, #5aa64f); box-shadow: 0 3px 0 #3f7a3a; }
-  .mode-tab.sel span { color: #eaffdd; }
-  .mode-tab[data-mode="landing"].sel { background: linear-gradient(180deg, #e79bc0, #c06a8e); box-shadow: 0 3px 0 #8f4d6a; }
-  .arcade-grid { display: flex; flex-wrap: wrap; justify-content: center; width: 448px; margin-top: 2px; }
-  .arc-lvl { width: 136px; height: 86px; margin: 5px; border: none; cursor: pointer; font-family: inherit; border-radius: 16px; background: #fffdf4; box-shadow: 0 4px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; color: #6b5136; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-  .arc-lvl:hover { background: #f2fbe4; }
-  .arc-lvl.landing:hover { background: #fff0f6; }
-  .arc-lvl:active { transform: translateY(2px); box-shadow: 0 2px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; }
-  .arc-lvl b { font-size: 22px; color: #4f8a3f; line-height: 1; }
-  .arc-lvl.landing b { color: #c06a8e; }
-  .arc-lvl span { font-size: 13px; margin-top: 4px; }
-  .arc-lvl i { font-style: normal; font-size: 10px; color: #a08868; margin-top: 3px; }
-  #homeScreen.arcade-home #btnEditor, #homeScreen.arcade-home #btnMyLevel { display: none !important; }
-  .home-row { flex-wrap: wrap; }
-
   /* ---------- 街机 HUD ---------- */
   #arcadeUI { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 6; pointer-events: none; }
   #arcHud { position: absolute; top: 0; left: 0; width: 100%; height: 52px; display: flex; align-items: center; padding: 0 12px; }
@@ -186,16 +119,7 @@
   .arc-stars { font-size: 38px; color: #ffcc4d; letter-spacing: 4px; line-height: 1; text-shadow: 0 3px 0 rgba(180, 130, 30, .18); }
   .arc-stars .off { color: #ded3c1; text-shadow: none; }
 
-  /* ---------- 皮肤选择 ---------- */
-  #skinGrid { display: flex; flex-wrap: wrap; justify-content: center; width: 468px; }
-  .skin-opt { width: 142px; margin: 5px; border: 2px solid transparent; border-radius: 16px; background: #fffdf4; box-shadow: 0 4px 0 #d8c3a0, inset 0 0 0 2px #ead7b6; cursor: pointer; font-family: inherit; padding: 8px 6px 6px; display: flex; flex-direction: column; align-items: center; }
-  .skin-opt:active { transform: translateY(2px); }
-  .skin-opt.sel { border-color: #5f8f52; background: #eef7df; }
-  .skin-opt canvas { width: 126px; height: 40px; border-radius: 8px; }
-  .skin-opt span { font-size: 13px; font-weight: bold; color: #6b5136; margin-top: 4px; }
-  .skin-opt i { font-style: normal; font-size: 10px; color: #a08868; }
-
-  /* 中等高度窗口（平板/桌面）：两行方向键会压到棋盘底边，自动压成单行 */
+  /* 方向键固定在棋盘下方 */
   #gameUI.compact-pads #pad1, #gameUI.compact-pads #pad2 { width: auto; bottom: 2px; flex-wrap: nowrap; }
   #gameUI.compact-pads #pad1 > div, #gameUI.compact-pads #pad2 > div { display: none; }
   #gameUI.compact-pads #pad1 .dbtn, #gameUI.compact-pads #pad2 .dbtn { width: 48px; height: 48px; margin: 3px; border-radius: 13px; }
@@ -206,58 +130,13 @@
   #gameUI.compact-pads #pad1 .dbtn[data-dir="right"], #gameUI.compact-pads #pad2 .dbtn[data-dir="right"] { order: 4; }
 
   @media (max-width: 860px) {
-    #hud { padding: 0 6px; height: 48px; }
-    #hud > * + * { margin-left: 4px; }
-    #hud .pill { font-size: 11px; padding: 4px 6px; gap: 3px; }
-    #hud .pill .ico { width: 13px; height: 13px; }
-    #hud .fuse-bar { width: 24px; }
-    #hud .hpbar .hpip { width: 9px; height: 9px; margin-left: 1px; }
-    #hudLevel { max-width: 92px; overflow: hidden; text-overflow: ellipsis; }
-    .icobtn { width: 34px; height: 34px; border-radius: 10px; }
-    .icobtn .ico { width: 20px; height: 20px; }
     #toast { font-size: 13px; padding: 6px 14px; }
-    #arcHud { padding: 0 8px; }
-    #arcHud .pill { font-size: 12px; padding: 4px 8px; }
-    #arcHud .pill .ico { width: 14px; height: 14px; }
-    #arcHud #arcLevelIco { width: 19px; height: 19px; }
-    .arc-prog { max-width: 180px; }
-    .arc-dbtn { width: 64px; height: 64px; font-size: 28px; }
-    .mode-tab { font-size: 12px; padding: 7px 12px; }
-    .mode-tab span { display: none; }
-    .mode-tab .tab-ico { width: 30px; height: 30px; margin-right: 6px; }
-    #btnPlayIco { width: 26px; height: 26px; }
-    .arc-lvl { width: 120px; height: 78px; }
   }
-
-  /* 矮屏（如 640x360dp 的模拟器/横屏手机，800x450 这类宽而矮的窗口同理）：首页整体缩小，避免上下被裁切 */
   @media (max-height: 500px) {
-    #homeScreen > * + * { margin-top: 4px; }
-    .brand { padding: 4px 10px; margin-bottom: 0; }
-    .brand .emblem { width: 50px; height: 50px; margin-right: 8px; }
-    .brand .wordmark { width: 150px; height: 57px; }
     .sub { font-size: 10px; }
-    .mode-tabs { margin: 0; }
-    .mode-tab { font-size: 11px; padding: 4px 9px; margin: 0 3px; }
-    .mode-tab span { display: none; }
-    .mode-tab .tab-ico { width: 26px; height: 26px; margin-right: 5px; }
-    .home-row > * + * { margin-left: 6px; }
     .btn { font-size: 14px; padding: 6px 16px; }
     .btn .ico { width: 18px; height: 18px; margin-right: 6px; }
     .btn .ico:last-child { margin-left: 6px; }
-    #btnPlayIco { width: 22px; height: 22px; }
-    .lvlgrid { width: 100%; max-width: 400px; }
-    .lvl { width: 40px; height: 40px; margin: 3px; font-size: 16px; border-radius: 10px; }
-    .lvl .ico { width: 20px; height: 20px; }
-    .arcade-grid { width: 100%; max-width: 400px; }
-    .arc-lvl { width: 104px; height: 62px; margin: 3px; border-radius: 12px; }
-    .arc-lvl b { font-size: 17px; }
-    .arc-lvl span { font-size: 11px; margin-top: 2px; }
-    .arc-lvl i { font-size: 9px; margin-top: 1px; }
-    #skinGrid { width: 100%; max-width: 400px; }
-    #skinScreen .overlay-card { padding: 16px 32px; }
-    #skinScreen .overlay-card > * + * { margin-top: 8px; }
-    .skin-opt { width: 120px; }
-    .skin-opt canvas { width: 106px; height: 34px; }
     .coins { font-size: 14px; }
     .coins .ico { width: 16px; height: 16px; margin-right: 5px; }
     .help-card { padding: 14px 18px; }
@@ -273,6 +152,9 @@
     #pad1 .dbtn[data-dir="right"], #pad2 .dbtn[data-dir="right"] { order: 4; }
   }
 </style>
+<link rel="stylesheet" href="garden.css">
+<link rel="stylesheet" href="worlds.css">
+<link rel="stylesheet" href="wardrobe.css">
 </head>
 <body>
 <div id="bootError" style="display:none;position:fixed;left:0;right:0;bottom:0;z-index:9999;background:#fff3d6;color:#8a2b1d;font:12px/1.5 monospace;padding:8px 12px;white-space:pre-wrap;max-height:40%;overflow:auto;border-top:2px solid #c9584d">页面脚本启动失败：<span id="bootErrorMsg"></span></div>
@@ -298,14 +180,14 @@
   <div id="gameUI" class="hidden">
     <div id="hud">
       <div class="pill" id="hudLevel">第 1 关</div>
-      <div class="pill" id="hudHearts" title="生命 100/100"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span id="hudHeartNum">100</span></div>
-      <div class="pill" id="hudApple"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt="">× <span id="hudAppleNum">0</span></div>
-      <div class="pill" id="hudKey" style="display:none"><img class="ico" src="assets/svg/ui/ic-key.svg" alt="">钥匙</div>
+      <div class="pill" id="hudHearts" title="生命 100/100"><i class="toy heart"></i><span id="hudHeartNum">100</span></div>
+      <div class="pill" id="hudApple"><i class="toy apple"></i>× <span id="hudAppleNum">0</span></div>
+      <div class="pill" id="hudKey" style="display:none"><i class="toy key"></i>钥匙</div>
       <div class="pill warn" id="hudDouble" style="display:none"><img class="ico" src="assets/svg/items/dual.svg" alt="">双人</div>
       <div class="pill warn" id="hudGravity" style="display:none"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt="">重力</div>
       <div class="pill danger" id="hudFuse" style="display:none"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span id="hudFuseNum">5.0s</span><span class="fuse-bar"><i id="hudFuseBar"></i></span></div>
       <div class="sp"></div>
-      <div class="pill coins" id="hudCoins"><img class="ico" src="assets/svg/ui/ic-coin.svg" alt=""><span id="hudCoinsNum">0</span></div>
+      <div class="pill coins" id="hudCoins"><i class="toy coin"></i><span id="hudCoinsNum" data-balance>0</span></div>
       <button class="icobtn" id="btnPause" title="暂停"><img class="ico" src="assets/svg/ui/ic-pause.svg" alt="暂停"></button>
       <button class="icobtn" id="btnMute" title="声音"><img class="ico" id="btnMuteIco" src="assets/svg/ui/ic-sound-on.svg" alt="声音"></button>
       <button class="icobtn" id="btnRetry" title="重玩"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="重玩"></button>
@@ -326,8 +208,8 @@
     <div id="arcHud">
       <div class="arc-left">
         <button class="icobtn ghost" id="arcBack" title="主页"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="主页"></button>
-        <div class="pill" id="arcLevel"><img class="ico" id="arcLevelIco" src="assets/svg/ui/mode-flight.svg" alt=""><span id="arcLevelText">飞行 · 云端练习</span></div>
-        <div class="pill" id="arcHearts" title="生命 100/100"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span id="arcHeartNum">100</span></div>
+        <div class="pill" id="arcLevel"><i class="cast"></i><span id="arcLevelText">飞行 · 云端练习</span></div>
+        <div class="pill" id="arcHearts" title="生命 100/100"><i class="toy heart"></i><span id="arcHeartNum">100</span></div>
       </div>
       <div class="arc-mid">
         <div class="arc-prog"><i id="arcProgFill"></i><span id="arcProgText">0%</span></div>
@@ -342,23 +224,25 @@
     <div id="arcToast"></div>
     <div id="arcControls">
       <div class="hidden" id="arcLandingLeft">
-        <button class="arc-dbtn pink" id="arcLeft">‹</button>
+        <button class="arc-dbtn pink" id="arcLeft"><img class="ico" src="assets/svg/ui/ic-arrow-left.svg" alt="左"></button>
       </div>
       <div class="hidden" id="arcFlightCtl">
-        <button class="arc-dbtn" id="arcUp">▲</button>
-        <button class="arc-dbtn" id="arcDown">▼</button>
+        <button class="arc-dbtn" id="arcUp"><img class="ico" src="assets/svg/ui/ic-arrow-up.svg" alt="上"></button>
+        <button class="arc-dbtn" id="arcDown"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt="下"></button>
       </div>
       <div class="hidden" id="arcLandingRight">
-        <button class="arc-dbtn pink" id="arcRight">›</button>
+        <button class="arc-dbtn pink" id="arcRight"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="右"></button>
       </div>
     </div>
-    <div id="arcResult" class="hidden">
+    <div id="arcResult" class="result hidden">
       <div class="overlay-card arc-result-card">
-        <div class="arc-res-ico" id="arcResIco">🌈</div>
+        <i class="cast" id="arcResIco"></i>
         <h1 id="arcResTitle">飞抵彩虹门！</h1>
         <div class="arc-stars" id="arcResStars">★★★</div>
         <div class="sub" id="arcResLine">得分 0</div>
-        <div class="sub" id="arcResBest">最佳 0</div>
+        <div class="scoreRow"><span id="arcResBest">最佳 0</span>
+          <span id="arcReward" class="payout"><i class="toy coin"></i><strong></strong></span>
+        </div>
         <div class="sub" id="arcResHint"></div>
         <div class="row">
           <button class="btn ghost" id="arcResHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
@@ -369,34 +253,61 @@
     </div>
   </div>
 
-  <div id="homeScreen" class="screen">
-    <div class="home-garden" aria-hidden="true">
-      <i class="hg-sun"></i>
-      <i class="hg-cloud hc1"></i><i class="hg-cloud hc2"></i>
-      <i class="hg-hill hh1"></i><i class="hg-hill hh2"></i>
-      <i class="hg-flower hf1"></i><i class="hg-flower hf2"></i><i class="hg-flower hf3"></i><i class="hg-flower hf4"></i>
-      <i class="hg-butterfly hb1"></i><i class="hg-butterfly hb2"></i>
+  <div id="gardenShell">
+    <div id="welcome" class="cover">
+      <button id="welcomeCoins" class="wallet" aria-label="查看金币，打开装扮"><i class="toy coin"></i><span data-balance>0</span><b>›</b></button>
+      <img id="gardenTitle" src="assets/garden/title.webp" alt="果冻蛇">
+      <button id="gardenPlay" class="goGarden"><i class="playMark"></i>开始游戏</button>
+      <div id="gardenLinks">
+        <button id="gardenAlbum" class="pillBtn" aria-label="花园选关"><canvas id="albumFlower" width="92" height="92"></canvas><span></span></button>
+        <button id="gardenWardrobe" class="roundBtn" aria-label="给小蛇换装"><img src="assets/svg/ui/ic-palette.svg" alt=""></button>
+        <button id="gardenMore" class="pillBtn"><i class="cast"></i>更多玩法</button>
+      </div>
+      <b class="glint" style="top:322px;left:384px">✦</b>
+      <b class="glint" style="top:113px;left:712px;animation-delay:1.4s">✦</b>
     </div>
-    <div class="brand">
-      <img class="emblem" src="assets/svg/brand/emblem.svg" alt="">
-      <img class="wordmark" src="assets/svg/brand/wordmark.svg" alt="果冻蛇">
+    <button id="gardenSound" class="roundBtn" aria-label="声音"><img src="assets/svg/ui/ic-sound-on.svg" alt=""></button>
+    <div id="gardenControls" class="hidden">
+      <button id="gardenPause" class="roundBtn orange" aria-label="暂停"><img src="assets/svg/ui/ic-pause.svg" alt=""></button>
+      <div id="gardenPad">
+        <button data-go="up" aria-label="上"><img src="assets/svg/ui/ic-arrow-up.svg" alt=""></button>
+        <button data-go="left" aria-label="左"><img src="assets/svg/ui/ic-arrow-left.svg" alt=""></button>
+        <button data-go="right" aria-label="右"><img src="assets/svg/ui/ic-arrow-right.svg" alt=""></button>
+        <button data-go="down" aria-label="下"><img src="assets/svg/ui/ic-arrow-down.svg" alt=""></button>
+        <button id="gardenUndo" class="roundBtn" aria-label="退一步"><img src="assets/svg/ui/ic-restart.svg" alt=""></button>
+      </div>
     </div>
-    <div class="sub">经典 14 关 · 飞行 3 关 · 降落 3 关 —— 独立关卡，互不影响</div>
-    <div class="mode-tabs" id="modeTabs">
-      <button class="mode-tab sel" data-mode="classic"><img class="ico tab-ico" src="assets/svg/ui/mode-classic.svg" alt="">经典模式<span>14 关</span></button>
-      <button class="mode-tab" data-mode="flight"><img class="ico tab-ico" src="assets/svg/ui/mode-flight.svg" alt="">飞行模式<span>3 关</span></button>
-      <button class="mode-tab" data-mode="landing"><img class="ico tab-ico" src="assets/svg/ui/mode-landing.svg" alt="">降落模式<span>3 关</span></button>
+    <div class="cover hidden" id="gardenModal">
+      <div class="gardenCard">
+        <canvas id="gardenAward" width="300" height="220"></canvas>
+        <h2 id="gardenMessage"></h2>
+        <div id="gardenReward" class="payout hidden"><i class="toy coin"></i><strong></strong></div><div id="gardenLevels"></div>
+        <div id="gardenActions"></div>
+      </div>
     </div>
-    <div class="row home-row">
-      <button class="btn" id="btnPlay"><img class="ico" id="btnPlayIco" src="assets/svg/ui/mode-classic.svg" alt=""><span id="btnPlayText">开始游戏</span><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="" style="opacity:.85"></button>
-      <button class="btn ghost" id="btnEditor"><img class="ico" src="assets/svg/ui/ic-grid.svg" alt="">关卡编辑器</button>
-      <button class="btn ghost hidden" id="btnMyLevel"><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="">我的关卡</button>
-      <button class="btn ghost" id="btnSkin"><img class="ico" src="assets/svg/ui/ic-palette.svg" alt="">皮肤</button>
-      <button class="btn ghost" id="btnHelp"><img class="ico" src="assets/svg/ui/ic-info.svg" alt="">玩法</button>
+  </div>
+  <div id="homeScreen" class="screen hidden">
+    <header>
+      <button id="moreBack">‹　回花园</button>
+      <button class="coins" id="homeCoins" aria-label="用金币解锁装扮"><i class="toy coin"></i><span id="homeCoinsNum" data-balance>0</span></button>
+      <h1>一起去冒险</h1>
+      <button id="btnSkin"><img class="ico" src="assets/svg/ui/ic-palette.svg" alt="">皮肤</button>
+      <button id="btnHelp"><img class="ico" src="assets/svg/ui/ic-info.svg" alt="">玩法</button>
+    </header>
+    <div id="modeTabs">
+      <button class="mode-tab sel" data-mode="classic"><i class="cast"></i><b>经典模式</b></button>
+      <button class="mode-tab" data-mode="flight"><i class="cast"></i><b>飞行模式</b></button>
+      <button class="mode-tab" data-mode="landing"><i class="cast"></i><b>降落模式</b></button>
     </div>
-    <div class="lvlgrid" id="lvlGrid"></div>
-    <div class="arcade-grid hidden" id="arcadeGrid"></div>
-    <div class="coins" id="homeCoins"><img class="ico" src="assets/svg/ui/ic-coin.svg" alt=""><span id="homeCoinsNum">0</span></div>
+    <div class="selection">
+      <div id="lvlGrid"></div>
+      <div class="hidden" id="arcadeGrid"></div>
+    </div>
+    <footer>
+      <button id="btnEditor"><img class="ico" src="assets/svg/ui/ic-grid.svg" alt="">关卡编辑器</button>
+      <button id="btnPlay"><i class="playMark"></i><span id="btnPlayText">开始游戏</span></button>
+      <button class="hidden" id="btnMyLevel"><img class="ico" src="assets/svg/ui/ic-sparkle.svg" alt="">我的关卡</button>
+    </footer>
   </div>
 
   <div id="editorUI" class="screen hidden">
@@ -419,21 +330,36 @@
   </div>
 
   <div id="skinScreen" class="screen hidden">
-    <div class="overlay-card">
-      <h1 style="font-size:30px"><img class="ico" src="assets/svg/ui/ic-palette.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 皮肤</h1>
-      <div class="sub">给玩家 1 挑一套小蛇；双人模式伙伴自动用另一套配色</div>
+    <header>
+      <button id="btnSkinBack">‹　返回</button>
+      <h1>小蛇衣橱</h1>
+      <div class="wallet"><i class="toy coin"></i><span data-balance>0</span></div>
+    </header>
+    <div id="fitting">
+      <h2 id="skinName"></h2>
+      <canvas id="skinMirror" width="704" height="636"></canvas>
+      <button id="skinAction"></button>
+    </div>
+    <div id="closet">
+      <nav><button id="baseSkins">缤纷颜色</button><button id="fancySkins"><i class="toy coin"></i>奇妙装扮</button></nav>
       <div id="skinGrid"></div>
-      <div class="row">
-        <button class="btn ghost" id="btnSkinBack"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">返回</button>
+      <p id="skinHint"></p>
+    </div>
+    <div id="buyOverlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="buyQuestion">
+      <div>
+        <canvas id="buyFace" width="296" height="296"></canvas>
+        <h2 id="buyQuestion"></h2>
+        <p><i class="toy coin"></i><span id="buyCost"></span></p>
+        <button id="buyCancel">再看看</button><button id="buyConfirm">解锁并穿上</button>
       </div>
     </div>
   </div>
 
-  <div id="winScreen" class="screen hidden">
+  <div id="winScreen" class="result screen hidden">
     <div class="overlay-card">
-      <img class="bigico" src="assets/svg/ui/ic-trophy.svg" alt="">
+      <i class="cast"></i>
       <h1 style="font-size:44px">过关！</h1>
-      <div class="coins" id="winCoins"><img class="ico" src="assets/svg/ui/ic-coin.svg" alt=""><span id="winCoinsNum">+0</span><img class="ico" src="assets/svg/ui/ic-star.svg" alt=""></div>
+      <div class="coins" id="winCoins"><i class="toy coin"></i><span id="winCoinsNum">+0</span><i class="toy star"></i></div>
       <div class="row">
         <button class="btn ghost" id="btnWinHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
         <button class="btn ghost" id="btnWinReplay"><img class="ico" src="assets/svg/ui/ic-restart.svg" alt="">重玩</button>
@@ -442,9 +368,10 @@
     </div>
   </div>
 
-  <div id="loseScreen" class="screen hidden">
+  <div id="loseScreen" class="result screen hidden">
     <div class="overlay-card">
-      <h1 style="font-size:44px;color:#c9584d">失败</h1>
+      <i class="cast"></i>
+      <h1 style="font-size:44px;color:#c9584d">再试试</h1>
       <div class="sub" id="loseReason">生命耗尽了！</div>
       <div class="row">
         <button class="btn ghost" id="btnLoseHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
@@ -453,9 +380,9 @@
     </div>
   </div>
 
-  <div id="pauseScreen" class="screen hidden">
+  <div id="pauseScreen" class="result screen hidden">
     <div class="overlay-card">
-      <img class="bigico" src="assets/svg/ui/ic-pause.svg" alt="">
+      <i class="cast"></i>
       <h1 style="font-size:34px">暂停</h1>
       <div class="row">
         <button class="btn ghost" id="btnPauseHome"><img class="ico" src="assets/svg/ui/ic-home.svg" alt="">主页</button>
@@ -467,19 +394,33 @@
 
   <div id="helpScreen" class="screen hidden">
     <div class="overlay-card help-card">
-      <h1><img class="ico" src="assets/svg/ui/ic-info.svg" alt="" style="display:inline-block;vertical-align:-4px;width:30px;height:30px;background:#5f8f52;border-radius:50%;padding:4px"> 玩法</h1>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-right.svg" alt="" style="background:#5f8f52;border-radius:50%;padding:3px;box-sizing:content-box"><span>滑动屏幕、点方向键或按 <b>WASD / 方向键</b>：点一下走一格，长按也只走一格，不输入就不动。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-heart.svg" alt=""><span>共有 <b>100 颗心</b>：撞墙、撞到边界或碰尖刺各扣 1 颗；撞到伙伴、站在炸弹爆点或坠出场地各扣 <b>10 颗</b>（坠出场地会回到起点），心用完才失败（双人共用）。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-apple.svg" alt=""><span>吃光所有苹果，出口才会打开。180° 回头和走进自己的身体（含尾巴）都是不允许的，转向会被忽略。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/items/bomb.svg" alt=""><span>炸弹被碰到的连通簇会一起点燃，5 秒倒计时后爆炸；炸开的墙会消失，站在爆点上会扣 10 颗心。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-key.svg" alt=""><span>有钥匙的关卡要先拿钥匙，才能从出口离开。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/items/spike.svg" alt=""><span>尖刺不能通过，撞上会扣 1 颗心。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-star.svg" alt=""><span><b>飞行模式</b>：小蛇自动前进，上下换道躲开乌云和小鸟，吃星星，飞进终点彩虹门。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/ui/ic-arrow-down.svg" alt=""><span><b>降落模式</b>：撑着蒲公英伞下降，左右微调落点；踩中花心是完美着陆，最后落进花园门。</span></div>
-      <div class="help-row"><img class="ico" src="assets/svg/items/dual.svg" alt=""><span>双头果会召来伙伴：玩家1 用 <b>WASD/左摇杆</b>，玩家2 用 <b>方向键/右摇杆</b>。</span></div>
-      <div class="row" style="justify-content:center;margin-top:4px">
-        <button class="btn ghost" id="btnHelpBack"><img class="ico" src="assets/svg/ui/ic-close.svg" alt="">关闭</button>
+      <div class="guide">
+        <i class="cast"></i>
+        <div class="instructions classic">
+          <h1>经典模式</h1>
+          <p><i class="toy apple"></i>点方向走一格，吃完苹果回家</p>
+          <p><i class="toy key"></i>有钥匙时，先拿钥匙再进门</p>
+          <p><img src="assets/svg/items/spike.svg" alt="">避开尖刺，不能掉头或撞自己</p>
+          <p><img src="assets/svg/items/bomb.svg" alt="">炸弹点燃后，5 秒内快离开</p>
+          <p><img src="assets/svg/items/dual.svg" alt="">双头果会叫来小伙伴</p>
+          <small>可以滑动或点箭头。双人用两组按钮，或 WASD 和方向键。两人共用 100 颗心，碰撞会扣心。心用完或无路可走时，本局结束。</small>
+        </div>
+        <div class="instructions flight">
+          <h1>飞行模式</h1>
+          <p><b>↑↓</b>点上、下箭头换一条云道</p>
+          <p><i class="toy star"></i>收集星星，接住小鸟</p>
+          <p><i class="toy storm"></i>躲开打雷的乌云</p>
+          <p><i class="toy cup"></i>穿过彩虹门就到终点啦</p>
+        </div>
+        <div class="instructions landing">
+          <h1>降落模式</h1>
+          <p><b>←→</b>按住左右箭头，松手停下</p>
+          <p><i class="toy star"></i>收集星星，接住小鸟</p>
+          <p><i class="toy storm"></i>避开乌云，留意风向</p>
+          <p><i class="toy house"></i>对准花台，慢慢落回花园</p>
+        </div>
       </div>
+      <button class="btn" id="btnHelpBack">知道啦</button>
     </div>
   </div>
 
@@ -498,6 +439,8 @@
 
 <script src="assets/snake-assets.js"></script>
 <script src="assets/skins.js"></script>
+<script src="jelly.js"></script>
+<script src="worlds.js"></script>
 <script>
 "use strict";
 /* ============ 果冻蛇 v2 · 步进制网格解谜（规格对齐原版经典模式） ============
@@ -692,11 +635,35 @@ const SAVE_KEY = "jelly_v2", CUSTOM_KEY = "jelly_custom_v2";
 let save = { unlocked: 1, coins: 0, muted: false, skin: "mint", complete: false };
 try { const s = localStorage.getItem(SAVE_KEY); if (s) save = Object.assign(save, JSON.parse(s)); } catch (e) {}
 save.unlocked = Math.max(1, Math.min(LEVELS.length, Math.floor(Number(save.unlocked)) || 1));
-save.coins = Math.max(0, Math.floor(Number(save.coins)) || 0);
+const registry = JELLY_SNAKE_SKINS;
+const balance = Number(save.coins);
+save.coins = Number.isFinite(balance) ? Math.min(Number.MAX_SAFE_INTEGER,Math.max(0,Math.floor(balance))) : 0;
 save.muted = !!save.muted;
-save.skin = (window.JELLY_SNAKE_SKINS && Object.prototype.hasOwnProperty.call(JELLY_SNAKE_SKINS.byId, save.skin)) ? save.skin : "mint";
 save.complete = !!save.complete;
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
+// Saves before 1.5 have no purchase list. All original colours remain available.
+save.owned = registry.list.filter(sk=>sk.price && Array.isArray(save.owned) && save.owned.includes(sk.id)).map(sk=>sk.id);
+function owns(sk) { return !sk.price || save.owned.includes(sk.id); }
+const equipped = registry.list.find(sk=>sk.id===save.skin);
+save.skin = equipped && owns(equipped) ? equipped.id : "mint";
+function persist() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); return true; }
+  catch (_) { return false; }
+}
+function refreshWallet() {
+  for (const el of document.querySelectorAll("[data-balance]")) {
+    el.textContent = save.coins;
+    el.classList.toggle("longBalance", save.coins >= 1000000);
+  }
+}
+function awardCoins(amount) {
+  const before = save.coins;
+  save.coins = Math.min(Number.MAX_SAFE_INTEGER,before+amount);
+  const saved = persist();
+  refreshWallet();
+  if (!saved) toast("存储空间不足，金币仅本次有效");
+  return save.coins-before;
+}
+refreshWallet();
 const VALID_TILES = ".#^akEBDS2";
 function sanitizeMap(map) {
   const rows = new Array(ROWS);
@@ -728,11 +695,19 @@ function saveCustom(lv) { try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(
 
 /* ---------- 音频 ---------- */
 let actx = null;
-function beep(freq, dur, type, vol) {
-  if (save.muted) return;
+function unlockSound() {
+  if (save.muted || document.hidden) return;
   try {
     if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)();
     if (actx.state === "suspended") actx.resume();
+  } catch (_) {}
+}
+document.addEventListener("click", unlockSound, true);
+document.addEventListener("keydown", unlockSound, true);
+function beep(freq, dur, type, vol) {
+  if (save.muted || document.hidden || paused) return;
+  try {
+    unlockSound();
     const o = actx.createOscillator(), g = actx.createGain();
     o.type = type || "square"; o.frequency.value = freq;
     g.gain.setValueAtTime(vol || 0.12, actx.currentTime);
@@ -743,11 +718,11 @@ function beep(freq, dur, type, vol) {
 }
 const sfx = {
   step: () => beep(240, .04, "triangle", .05),
-  eat: () => beep(660, .12), key: () => { beep(880, .1); setTimeout(() => beep(1174, .14), 90); },
-  die: () => { beep(220, .25, "sawtooth", .15); setTimeout(() => beep(110, .35, "sawtooth", .15), 120); },
-  hurt: () => { beep(180, .1, "square", .14); setTimeout(() => beep(140, .12, "square", .1), 70); },
-  win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .16, "square", .12), i * 110)),
-  boom: () => beep(80, .4, "sawtooth", .2),
+  eat: () => beep(660, .16,"sine",.11), key: () => { beep(880, .1); setTimeout(() => beep(1174, .14), 90); },
+  die: () => { beep(330, .19, "triangle", .07); setTimeout(() => beep(294, .24, "sine", .06), 120); },
+  hurt: () => { beep(240, .13, "sine", .085); },
+  win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .19, "triangle", .09), i * 110)),
+  boom: () => beep(100, .31, "triangle", .085),
   pair: () => { beep(523, .1); setTimeout(() => beep(392, .18), 100); },
 };
 
@@ -757,7 +732,7 @@ const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
 const DPR = Math.min(window.devicePixelRatio || 1, 2);
 cv.width = W * DPR; cv.height = H * DPR;
 ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-let screen = "home";                  // home | game | editor
+let screen = "welcome";                  // home | game | editor
 let grid = null, level = null, levelIdx = -1;
 let snakes = [];                      // [{cells:[{x,y}], prev:[], dir, lastStepAt, pending}]
 let apples = 0, hasKey = false, levelHasKey = false;
@@ -783,201 +758,17 @@ function blit(g, name, x, y, w, h, alpha) {
 }
 function preloadAssets() {
   if (!window.JellySnakeAssets) return;
-  Object.keys(JellySnakeAssets.assets).forEach(n => {
+  Object.keys(JellySnakeAssets.assets).filter(n => /^svg\/(items|fx)\//.test(JellySnakeAssets.assets[n])).forEach(n => {
     JellySnakeAssets.load(n).then(im => { IMG[n] = im; }).catch(() => {});
   });
 }
 /* ---------- 花园童话场景 ---------- */
 const GARDEN = {
-  floorA: "#fdfcf3", floorB: "#e9f2d7",
-  frameLight: "#e6cba1", frame: "#d8b98b", frameDark: "#bd9364",
-  green: "#5f8f52", ink: "#6b5136"
+  floorA: "#f0f8c6", floorB: "#daefab"
 };
-function sceneCloud(g, x, y, s) {
-  g.save(); g.translate(x, y); g.scale(s, s);
-  g.fillStyle = "rgba(255,253,246,.94)";
-  [[0, 0, 27, 12], [23, -7, 20, 11], [-23, -4, 18, 10], [6, 5, 24, 10]].forEach(function (p) {
-    g.beginPath(); g.ellipse(p[0], p[1], p[2], p[3], 0, 0, 7); g.fill();
-  });
-  g.restore();
-}
-function sceneSun(g, x, y, r) {
-  g.save();
-  g.fillStyle = "rgba(255,224,122,.16)";
-  g.beginPath(); g.arc(x, y, r * 2.4, 0, 7); g.fill();
-  g.strokeStyle = "rgba(240,180,60,.7)"; g.lineWidth = 2; g.lineCap = "round";
-  for (let i = 0; i < 10; i++) {
-    const a = i / 10 * Math.PI * 2;
-    g.beginPath();
-    g.moveTo(x + Math.cos(a) * (r + 5), y + Math.sin(a) * (r + 5));
-    g.lineTo(x + Math.cos(a) * (r + 13), y + Math.sin(a) * (r + 13));
-    g.stroke();
-  }
-  const grad = g.createRadialGradient(x - r * .3, y - r * .35, r * .15, x, y, r);
-  grad.addColorStop(0, "#fff9d2"); grad.addColorStop(.72, "#ffe17d"); grad.addColorStop(1, "#ffc94f");
-  g.fillStyle = grad; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-  g.fillStyle = "#c98a1f";
-  g.beginPath(); g.arc(x - r * .32, y - r * .12, r * .09, 0, 7); g.fill();
-  g.beginPath(); g.arc(x + r * .32, y - r * .12, r * .09, 0, 7); g.fill();
-  g.strokeStyle = "#c98a1f"; g.lineWidth = 2;
-  g.beginPath(); g.arc(x, y + r * .08, r * .4, .25, Math.PI - .25); g.stroke();
-  g.restore();
-}
-function sceneHill(g, cx, cy, rx, ry, color) {
-  g.fillStyle = color; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, 7); g.fill();
-}
-function sceneFlower(g, x, y, s, petal, center) {
-  g.save(); g.translate(x, y); g.scale(s, s);
-  g.strokeStyle = "#6fbf73"; g.lineWidth = 2; g.lineCap = "round";
-  g.beginPath(); g.moveTo(0, 4); g.quadraticCurveTo(-3, 20, 2, 38); g.stroke();
-  g.fillStyle = "#7ecb7a";
-  g.beginPath(); g.ellipse(-6, 23, 5, 2.4, -.6, 0, 7); g.fill();
-  for (let i = 0; i < 5; i++) {
-    const a = i / 5 * Math.PI * 2 - Math.PI / 2;
-    g.fillStyle = petal;
-    g.beginPath(); g.ellipse(Math.cos(a) * 7, Math.sin(a) * 7, 5.2, 7.2, a, 0, 7); g.fill();
-  }
-  g.fillStyle = center; g.beginPath(); g.arc(0, 0, 3.6, 0, 7); g.fill();
-  g.restore();
-}
-function sceneGrass(g, x, y, s) {
-  g.save(); g.translate(x, y); g.scale(s, s);
-  g.strokeStyle = "#78bf6d"; g.lineWidth = 2; g.lineCap = "round";
-  g.beginPath(); g.moveTo(0, 0); g.quadraticCurveTo(-3, -10, -7, -17); g.stroke();
-  g.beginPath(); g.moveTo(2, 0); g.quadraticCurveTo(3, -12, 7, -21); g.stroke();
-  g.beginPath(); g.moveTo(-2, 0); g.quadraticCurveTo(-7, -8, -11, -12); g.stroke();
-  g.restore();
-}
-function sceneMushroom(g, x, y, s) {
-  g.save(); g.translate(x, y); g.scale(s, s);
-  g.fillStyle = "#f4e4c8"; rr(g, -4, -3, 8, 19, 3); g.fill();
-  g.strokeStyle = "rgba(120,90,50,.25)"; g.lineWidth = 1; g.stroke();
-  g.fillStyle = "#e36b62";
-  g.beginPath(); g.ellipse(0, 0, 14, 10, 0, Math.PI, Math.PI * 2); g.fill();
-  g.fillStyle = "#fff8e9";
-  [[-7, -4, 2.2], [3, -7, 1.8], [8, -2, 1.5]].forEach(function (d) {
-    g.beginPath(); g.arc(d[0], d[1], d[2], 0, 7); g.fill();
-  });
-  g.restore();
-}
-function cornerFlower(g, x, y, s) {
-  g.save(); g.translate(x, y); g.scale(s, s);
-  g.fillStyle = "rgba(120,180,90,.65)";
-  g.beginPath(); g.ellipse(-7, 4, 5, 2.5, -.5, 0, 7); g.fill();
-  g.beginPath(); g.ellipse(7, 4, 5, 2.5, .5, 0, 7); g.fill();
-  for (let i = 0; i < 5; i++) {
-    const a = i / 5 * Math.PI * 2 - Math.PI / 2;
-    g.fillStyle = i % 2 ? "#fffdf4" : "#ffe4ef";
-    g.beginPath(); g.ellipse(Math.cos(a) * 6, Math.sin(a) * 6, 4.4, 6.2, a, 0, 7); g.fill();
-  }
-  g.fillStyle = "#ffcf5c"; g.beginPath(); g.arc(0, 0, 3.2, 0, 7); g.fill();
-  g.restore();
-}
-function makeWallSprite(variant) {
-  const SCALE = 3;
-  const c = document.createElement("canvas");
-  c.width = CELL * SCALE; c.height = CELL * SCALE;
-  const g = c.getContext("2d");
-  g.scale(SCALE, SCALE);
-  const r = 7;
-  g.fillStyle = "rgba(60,100,50,.16)";
-  rr(g, 2, 3, CELL - 4, CELL - 4, r); g.fill();
-  const grad = g.createLinearGradient(0, 1, 0, CELL - 1);
-  grad.addColorStop(0, variant ? "#b7e598" : "#a8de89");
-  grad.addColorStop(.55, variant ? "#7fc067" : "#6cb45c");
-  grad.addColorStop(1, variant ? "#4f9749" : "#5da54f");
-  g.fillStyle = grad; rr(g, 1, 1, CELL - 2, CELL - 2, r); g.fill();
-  g.strokeStyle = "rgba(35,85,35,.36)"; g.lineWidth = 1.4; g.stroke();
-  g.fillStyle = "rgba(255,255,255,.3)";
-  rr(g, 4, 4, CELL - 8, CELL * .16, 4); g.fill();
-  const dots = variant
-    ? [[.68, .42, "#ffd9ea"], [.34, .7, "#fff6c9"]]
-    : [[.3, .36, "#fffdf4"], [.68, .68, "#ffd166"]];
-  dots.forEach(function (d) {
-    g.fillStyle = d[2]; g.beginPath(); g.arc(CELL * d[0], CELL * d[1], 1.7, 0, 7); g.fill();
-    g.fillStyle = "rgba(55,120,50,.5)"; g.beginPath(); g.arc(CELL * d[0], CELL * d[1], .65, 0, 7); g.fill();
-  });
-  return c;
-}
 function buildGardenScene() {
-  const c = document.createElement("canvas");
-  c.width = W; c.height = H;
-  const g = c.getContext("2d");
-
-  const sky = g.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, "#fffdf4");
-  sky.addColorStop(.55, "#fff1d8");
-  sky.addColorStop(1, "#f8e5c9");
-  g.fillStyle = sky; g.fillRect(0, 0, W, H);
-
-  sceneSun(g, W - OX / 2, TOP + 52, 22);
-  sceneCloud(g, 200, 28, 1.05);
-  sceneCloud(g, 800, 18, .82);
-  sceneCloud(g, 500, 6, .68);
-
-  sceneHill(g, 160, H + 28, 430, 150, "#d3eba9");
-  sceneHill(g, 800, H + 48, 480, 170, "#c3e49b");
-  sceneHill(g, 490, H + 70, 360, 120, "#b4d98c");
-
-  [258, 296, 340, 392, 620, 664, 708, 752, 796].forEach(function (x) {
-    sceneGrass(g, x, H - 8, 1);
-  });
-  sceneFlower(g, 28, 168, 1.0, "#fffdf4", "#ffcf5c");
-  sceneFlower(g, 46, 300, .82, "#ffe4ef", "#ffd166");
-  sceneFlower(g, 24, 402, .9, "#fffdf4", "#ffb3c7");
-  sceneFlower(g, W - 28, 214, .92, "#fffdf4", "#ffcf5c");
-  sceneFlower(g, W - 46, 334, .8, "#ffe4ef", "#ffd166");
-  sceneFlower(g, W - 24, 420, .96, "#fffdf4", "#ffb3c7");
-  sceneMushroom(g, 300, H - 26, 1);
-  sceneMushroom(g, 712, H - 20, .82);
-
-  const bw = COLS * CELL, bh = ROWS * CELL;
-  g.save();
-  g.shadowColor = "rgba(90,60,30,.24)"; g.shadowBlur = 24; g.shadowOffsetY = 10;
-  g.fillStyle = GARDEN.frame;
-  rr(g, OX - 13, TOP - 13, bw + 26, bh + 26, 22); g.fill();
-  g.restore();
-
-  const frame = g.createLinearGradient(0, TOP - 13, 0, TOP + bh + 13);
-  frame.addColorStop(0, GARDEN.frameLight);
-  frame.addColorStop(.52, GARDEN.frame);
-  frame.addColorStop(1, GARDEN.frameDark);
-  g.fillStyle = frame;
-  rr(g, OX - 13, TOP - 13, bw + 26, bh + 26, 22); g.fill();
-  g.strokeStyle = "rgba(110,75,40,.32)"; g.lineWidth = 2;
-  rr(g, OX - 13, TOP - 13, bw + 26, bh + 26, 22); g.stroke();
-
-  g.fillStyle = "#fff8e9";
-  rr(g, OX - 5, TOP - 5, bw + 10, bh + 10, 14); g.fill();
-
-  g.save();
-  rr(g, OX, TOP, bw, bh, 10); g.clip();
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    g.fillStyle = (x + y) % 2 ? GARDEN.floorB : GARDEN.floorA;
-    g.fillRect(OX + x * CELL, TOP + y * CELL, CELL, CELL);
-  }
-  g.strokeStyle = "rgba(120,150,90,.11)"; g.lineWidth = 1;
-  for (let x = 0; x <= COLS; x++) {
-    g.beginPath(); g.moveTo(OX + x * CELL, TOP); g.lineTo(OX + x * CELL, TOP + bh); g.stroke();
-  }
-  for (let y = 0; y <= ROWS; y++) {
-    g.beginPath(); g.moveTo(OX, TOP + y * CELL); g.lineTo(OX + bw, TOP + y * CELL); g.stroke();
-  }
-  for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
-    if ((x * 13 + y * 7) % 19 === 0) {
-      g.fillStyle = "rgba(120,160,95,.2)";
-      g.beginPath(); g.arc(OX + x * CELL + CELL * .72, TOP + y * CELL + CELL * .28, 1.2, 0, 7); g.fill();
-    }
-  }
-  g.restore();
-
-  cornerFlower(g, OX - 13, TOP - 13, 1.05);
-  cornerFlower(g, OX + bw + 13, TOP - 13, .95);
-  cornerFlower(g, OX - 13, TOP + bh + 13, .95);
-  cornerFlower(g, OX + bw + 13, TOP + bh + 13, 1.05);
-
-  gardenBg = c;
-  wallSprites = [makeWallSprite(0), makeWallSprite(1)];
+  gardenBg = Worlds.board();
+  wallSprites = [Worlds.wall(0), Worlds.wall(1)];
 }
 
 const DIRS = { up: { dx: 0, dy: -1 }, down: { dx: 0, dy: 1 }, left: { dx: -1, dy: 0 }, right: { dx: 1, dy: 0 } };
@@ -1010,11 +801,13 @@ function respawnSnake(s) {
   updateHUD();
 }
 
+let resultAt = -Infinity, winner = null, celebrated = false;
 function startLevel(lv, i) {
+  Worlds.select("classic");
   const clean = sanitizeLevel(lv, "自定义");
   if (!clean) return;
   level = { name: clean.name, reward: clean.reward, map: clean.map, gravity: clean.gravity };
-  levelIdx = i;
+  levelIdx = i; resultAt = -Infinity; winner = null; celebrated = false;
   sessionId++;
   if (window.Arcade && Arcade.isActive()) Arcade.stop();
   grid = new Array(COLS * ROWS).fill(".");
@@ -1051,9 +844,20 @@ function startLevel(lv, i) {
 }
 function loadLevel(i) { if (i >= 0 && i < LEVELS.length) startLevel(LEVELS[i], i); }
 
+let skinReturn = "home";
 function showScreen(name) {
+  if (name === "skin") skinReturn = screen === "welcome" ? "welcome" : "home";
+  if (window.Garden) Garden.screenChanged(name);
+  const toastParent=document.getElementById(name==="skin" ? "skinScreen" : "wrap");
+  const notice=document.getElementById("toast");
+  if (notice.parentElement!==toastParent) toastParent.appendChild(notice);
+  swipe = null;
+  clearTimeout(document.getElementById("toast")._tm);
+  document.getElementById("toast").style.opacity = 0;
   if (name !== "game") { sessionId++; paused = false; }
+  Object.keys(confirmArmed).forEach(k=>delete confirmArmed[k]);
   screen = name;
+  if (name !== "game" && name !== "home") delete document.getElementById("stage").dataset.scene;
   if (name !== "game") paused = false;
   if (window.Arcade) Arcade.onScreenChange(name);
   document.getElementById("homeScreen").classList.toggle("hidden", name !== "home");
@@ -1067,22 +871,29 @@ function showScreen(name) {
   document.getElementById("ioModal").classList.add("hidden");
   if (name === "home") buildHome();
   if (name === "editor") { edRender(); fitEditor(); }
-  if (name === "skin") buildSkinScreen();
+  if (name === "skin") Wardrobe.open();
+  if (name === "game") Wardrobe.syncPortraits();
 }
 
 function updateHUD() {
-  document.getElementById("hudAppleNum").textContent = apples;
+  for (let i=0;i<2;i++) {
+    const sk=JELLY_SNAKE_SKINS.get(snakePal(i));
+    const style = document.getElementById("pad"+(i+1)).style;
+    style.setProperty("--light",sk.light);
+    style.setProperty("--mid",sk.mid);
+    style.setProperty("--dark",sk.deep);
+  }
+  document.getElementById("hudAppleNum").textContent = apples + snakes.filter(s => s.bite).length;
   const heartNum = document.getElementById("hudHeartNum");
   if (heartNum) heartNum.textContent = hearts;
   document.getElementById("hudHearts").title = "生命 " + hearts + "/" + MAX_HEARTS;
   document.getElementById("hudKey").style.display = hasKey ? "" : "none";
   document.getElementById("hudDouble").style.display = snakes.length > 1 ? "" : "none";
   document.getElementById("hudGravity").style.display = level && level.gravity ? "" : "none";
-  document.getElementById("hudCoinsNum").textContent = save.coins;
+
   document.getElementById("btnMuteIco").src =
     "assets/svg/ui/" + (save.muted ? "ic-sound-off.svg" : "ic-sound-on.svg");
-  const hc = document.getElementById("homeCoinsNum");
-  if (hc) hc.textContent = save.coins;
+  refreshWallet();
   updateFuseHUD();
 }
 function nextFuse(now) {
@@ -1118,7 +929,7 @@ function hurt(reason, gx, gy, amount) {
   hurtAt = gameNow;
   hearts = Math.max(0, hearts - dmg);
   updateHUD();
-  sfx.hurt(); shake = Math.max(shake, 8); flash = Math.max(flash, .32);
+  sfx.hurt(); shake = Math.max(shake, 3); flash = Math.max(flash, .08);
   if (gx !== undefined && gy !== undefined) burst(gx, gy, 7, "burst");
   if (hearts <= 0) { die("生命耗尽了！"); return true; }
   toast((reason || "受伤了！") + " 剩 " + hearts + " 颗心");
@@ -1126,7 +937,8 @@ function hurt(reason, gx, gy, amount) {
 }
 function die(reason) {
   if (!alive || won) return;
-  alive = false; sfx.die(); shake = 12; flash = .6;
+  alive = false; resultAt = gameNow; sfx.die(); shake = 4; flash = .11;
+  document.getElementById("toast").style.opacity = 0;
   bombFuses = []; updateFuseHUD();
   const token = sessionId;
   setTimeout(() => {
@@ -1135,26 +947,25 @@ function die(reason) {
     document.getElementById("loseScreen").classList.remove("hidden");
   }, 550);
 }
-function win() {
+function win(entrant) {
   if (won || !alive) return;
-  won = true; sfx.win();
+  won = true; resultAt = gameNow; winner = entrant || snakes[0];
+  winner.homeAt = gameNow + winner.animDur;
+  document.getElementById("toast").style.opacity = 0;
   bombFuses = []; updateFuseHUD();
-  save.coins += level.reward;
   if (levelIdx >= 0 && levelIdx + 2 > save.unlocked)
     save.unlocked = Math.min(LEVELS.length, levelIdx + 2);
   if (levelIdx === LEVELS.length - 1) save.complete = true;
-  persist();
-  const h = snakes[0].cells[0];
+  // Imported maps cannot set their own unlimited payout.
+  const reward = awardCoins(levelIdx < 0 ? Math.min(5,level.reward) : level.reward);
   const token = sessionId;
-  burst(h.x, h.y, 26, "confetti", 1.15);
-  burst(h.x, h.y, 14, "spark", 1.1);
   setTimeout(() => {
     if (token !== sessionId || screen !== "game" || !won || !alive) return;
-    document.getElementById("winCoinsNum").textContent = "+" + level.reward;
+    document.getElementById("winCoinsNum").textContent = "+" + reward;
     document.getElementById("btnWinNext").style.display =
       (levelIdx >= 0 && levelIdx + 1 < LEVELS.length) ? "" : "none";
     document.getElementById("winScreen").classList.remove("hidden");
-  }, 650);
+  }, 940);
 }
 
 /* ---------- 炸弹 ---------- */
@@ -1214,7 +1025,7 @@ function explodeCluster(cells) {
       else if (grid[k] === "B" && !exploded.has(k)) { exploded.add(k); cells.push({ x: nx, y: ny }); }
     }
   }
-  sfx.boom(); shake = 14;
+  sfx.boom(); shake = 5;
   // 站在爆点上（蛇身任意一节）都扣心，一次爆炸结算只扣一次
   if (alive && !won && caughtCell) hurt("被炸弹炸飞了！", caughtCell.x, caughtCell.y, HEARTS_BOMB);
   if (level.gravity && alive && !won) applyGravity();   // 炸开的洞可能让蛇继续下坠
@@ -1275,7 +1086,10 @@ function applyGravity() {
     else if (d > 0) beginFall(s, d);
   }
 }
-function beginFall(s, d) { s.dropRemaining = d; s.dropLast = gameNow; }
+function beginFall(s, d) {
+  s.dropRemaining = d;
+  s.dropLast = gameNow + Math.max(0, s.animAt + s.animDur - gameNow - FALL_MS);
+}
 function copyCell(c) { return { x: c.x, y: c.y }; }
 function snakeGrow(s) { s.cells.push(copyCell(s.cells[s.cells.length - 1])); }
 function hitsOtherSnake(s) {
@@ -1289,7 +1103,7 @@ function fallStep(s) {
   if (s.dropRemaining <= 0) return;
   const prevPos = s.cells.map(copyCell);
   s.prev = prevPos.map(copyCell);
-  s.animAt = gameNow; s.animDur = FALL_MS;
+  s.animAt = gameNow; s.animDur = FALL_MS; s.falling = true; s.prevDir = s.dir;
   for (const c of s.cells) c.y += 1;
   const h = s.cells[0];
   const t = grid[idx(h.x, h.y)];
@@ -1301,16 +1115,16 @@ function fallStep(s) {
     return;
   }
   s.dropRemaining--;
-  if (s.dropRemaining <= 0 && inGrid(h.x, h.y + 1) && grid[idx(h.x, h.y + 1)] === "^") {
+  if (t === "." && s.dropRemaining <= 0 && inGrid(h.x, h.y + 1) && grid[idx(h.x, h.y + 1)] === "^") {
     s.fallOut = false;
     hurt("摔在尖刺上了！", h.x, h.y + 1);
     return;
   }
-  if (t === "a") { grid[idx(h.x, h.y)] = "."; apples--; snakeGrow(s); sfx.eat(); burst(h.x, h.y, 7, "spark"); updateHUD(); }
+  if (t === "a") { grid[idx(h.x, h.y)] = "."; apples--; snakeGrow(s); s.ateAt=gameNow; sfx.eat(); burst(h.x, h.y, 7, "spark"); updateHUD(); }
   else if (t === "k") { grid[idx(h.x, h.y)] = "."; hasKey = true; sfx.key(); updateHUD(); }
   else if (t === "B") { triggerBomb(h.x, h.y); }
   else if (t === "E") {
-    if (apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; s.fallOut = false; win(); return; }
+    if (apples === 0 && (!levelHasKey || hasKey)) { s.dropRemaining = 0; s.fallOut = false; win(s); return; }
     toast(apples > 0 ? "出口还没打开——先吃光所有苹果" : "门锁着——先找到钥匙！");
   }
   if (s.dropRemaining <= 0 && s.fallOut) {
@@ -1366,7 +1180,7 @@ function checkStuck() {
   if (!alive || won || paused || !snakes.length || bombFuses.length) return;
   if (snakes.some(s => s.dropRemaining > 0)) return;
   for (const s of snakes) if (snakeHasMove(s)) return;
-  die("被堵死了！点「再来一次」重新开始");
+  die("绕成一团啦，换条路试试吧！");
 }
 
 /* ---------- 步进（规格：TryMove 一步/输入，节流+缓冲） ---------- */
@@ -1388,10 +1202,8 @@ function enterTile(p, snake) {
   if (t === "#") { hurt("撞墙了！", p.x, p.y); return "hurt"; }
   if (t === "B") { triggerBomb(p.x, p.y); return null; }
   if (t === "a") {
-    grid[idx(p.x, p.y)] = "."; apples--; sfx.eat();
-    burst(p.x, p.y, 7, "spark");
-    updateHUD();
-    if (apples === 0) toast(levelHasKey && !hasKey ? "去找钥匙！" : "门开了！去出口");
+    grid[idx(p.x, p.y)] = "."; apples--;
+    snake.bite = {x:p.x, y:p.y, at:gameNow};
     return null;
   }
   if (t === "k") {
@@ -1446,32 +1258,33 @@ function tryStep(si, dirName) {
 function doStep(si, d) {
   const snake = snakes[si];
   if (!snake || !alive || won) return;
-  if (isReverseOf(snake, d)) return;  // 禁止 180° 回头（按真实脖子格判定）
+  if (isReverseOf(snake, d)) { bumpSnake(snake,d); return; }  // 禁止 180° 回头（按真实脖子格判定）
   const head = snake.cells[0];
   const nx = head.x + d.dx, ny = head.y + d.dy;
   if (!inGrid(nx, ny)) { snake.pending = null; hurt("撞到边上了！"); return; }
   // 自己的身体不允许进入（含尾巴让位前的那格）：转向被忽略，不转头、不移动、不扣心
-  for (const c of snake.cells) if (c.x === nx && c.y === ny) return;
+  for (const c of snake.cells) if (c.x === nx && c.y === ny) { bumpSnake(snake,d); return; }
   const t = grid[idx(nx, ny)];
   const grow = t === "a";
   const willPop = !grow;
   if (occupied(nx, ny, snake, willPop)) { hurt("撞到伙伴了！", nx, ny, HEARTS_BITE); return; }
   const prevDir = snake.dir;
+  finishBite(snake); snake.bumpAt = -Infinity;
   snake.dir = d;
   const pre = enterTile({ x: nx, y: ny }, snake);
   if (pre) {
     // 移动未发生（撞墙/尖刺/门关/无空位双头果）：朝向保持原样，避免撞墙后反方向被当成回头禁掉
-    snake.dir = prevDir;
+    snake.dir = prevDir; bumpSnake(snake,d);
     if (pre === "hurt") snake.pending = null;
     return;
   }
-  snake.prev = snake.cells.map(copyCell);
+  snake.prev = snake.cells.map(copyCell); snake.prevDir = prevDir; snake.falling = false;
   snake.cells.unshift({ x: nx, y: ny });
   if (willPop) snake.cells.pop();
   snake.lastStepAt = gameNow;
   snake.animAt = gameNow; snake.animDur = STEP_MS;
   sfx.step();
-  if (snake.pendingEnter) { snake.pendingEnter = false; win(); return; }
+  if (snake.pendingEnter) { snake.pendingEnter = false; win(snake); return; }
   if (level.gravity && alive && !won) applyGravity();
 }
 
@@ -1585,6 +1398,7 @@ function drawTile(g, c, px, py, now, gx, gy) {
     g.fillStyle = "#6cb45c"; rr(g, px + 1, py + 1, CELL - 2, CELL - 2, 7); g.fill();
     g.strokeStyle = "rgba(35,85,35,.4)"; g.lineWidth = 2; g.stroke();
   } else if (c === "^") {
+    if (g === ctx) { Worlds.thorns(g,px,py); return; }
     if (blit(g, "spike", px, py, CELL, CELL)) return;
     g.fillStyle = "#ff6b57";
     for (let k = 0; k < 3; k++) {
@@ -1597,6 +1411,10 @@ function drawTile(g, c, px, py, now, gx, gy) {
     }
   } else if (c === "a") {
     const bob = now ? Math.sin(now / 420 + (gx || 0) * .7) * 1.6 : 0;
+    if (g === ctx) {
+      Jelly.oval(g,px+17,py+31,11,2.5,"#5f662734");
+      if (Worlds.item(g,"apple",px+17,py+15+bob,32)) return;
+    }
     if (blit(g, "apple", px, py + bob, CELL, CELL)) return;
     g.fillStyle = "#ff5a5a";
     g.beginPath(); g.arc(px + CELL / 2, py + CELL / 2 + 2, 12, 0, 7); g.fill();
@@ -1604,13 +1422,18 @@ function drawTile(g, c, px, py, now, gx, gy) {
     g.beginPath(); g.ellipse(px + CELL / 2 + 4, py + CELL / 2 - 11, 6, 3, -.6, 0, 7); g.fill();
   } else if (c === "k") {
     const bob = now ? Math.sin(now / 360 + (gx || 0) * .9) * 2 : 0;
+    if (g === ctx) {
+      Jelly.oval(g,px+17,py+31,11,2.5,"#5f662734");
+      Worlds.sparkle(g,px+6,py+8+bob,4+Math.sin(now/190)*2,"#e58f08");
+      if (Worlds.item(g,"key",px+17,py+15+bob,32)) return;
+    }
     if (blit(g, "key", px, py + bob, CELL, CELL)) return;
     g.fillStyle = "#ffd27a"; g.font = "bold 24px sans-serif";
     g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText("🔑", px + CELL / 2, py + CELL / 2 + 1);
   } else if (c === "E") {
-    const open = apples === 0 && (!levelHasKey || hasKey);
-    drawGardenDoor(g, px, py, open, now);
+    const open = apples === 0 && (!levelHasKey || hasKey) && (g !== ctx || !snakes.some(s=>s.bite));
+    if (g !== ctx || !Worlds.doorway(g,px+17,py+16,36,open,now/1000)) drawGardenDoor(g, px, py, open, now);
   } else if (c === "B") {
     let bf = null;
     for (const f of bombFuses) if (f.cells.some(b => b.x === gx && b.y === gy)) { bf = f; break; }
@@ -1622,6 +1445,7 @@ function drawTile(g, c, px, py, now, gx, gy) {
       g.fillStyle = `rgba(255,107,87,${.10 + .13 * glow})`;
       g.beginPath(); g.arc(px + CELL / 2, py + CELL / 2, CELL * (.58 + .08 * glow), 0, 7); g.fill();
     }
+    if (g === ctx) { Worlds.bomb(g,px,py,fused,now); return; }
     const speed = rem > 0 && rem < 1500 ? 55 : rem > 0 && rem < 3000 ? 90 : 140;
     const name = fused ? "bomb-lit-" + "abc"[Math.floor(now / speed) % 3] : "bomb";
     const sc = fused ? CELL * (1 + .035 * Math.sin(now / 90)) : CELL;
@@ -1633,61 +1457,20 @@ function drawTile(g, c, px, py, now, gx, gy) {
     g.fillStyle = flashOn ? "#fff" : "#ffb35a";
     g.beginPath(); g.arc(px + CELL / 2 + 4, py + 6, 3, 0, 7); g.fill();
   } else if (c === "D") {
+    if (g === ctx) {
+      for (const i of [1,0]) Jelly.head(g,px+10+i*14,py+18-i*4,21,JELLY_SNAKE_SKINS.get(snakePal(i)),i?-.5:.5,0,now,0,i?.2:-.2,i);
+      return;
+    }
     if (blit(g, "dual", px, py, CELL, CELL)) return;
     g.fillStyle = "#c98af5"; g.font = "bold 22px sans-serif";
     g.textAlign = "center"; g.textBaseline = "middle";
     g.fillText("双", px + CELL / 2, py + CELL / 2 + 1);
   }
 }
-const SNAKE_COLORS = [
-  { a: "#8df5bd", b: "#2fc47e", ba: "#5fe8a5", bb: "#22a867" },
-  { a: "#d9b3ff", b: "#8a4fd6", ba: "#c99bf5", bb: "#7a3fc4" },
-];
 function snakePal(si) {
   if (!window.JELLY_SNAKE_SKINS) return si === 0 ? "mint" : "violet";
   const id = JELLY_SNAKE_SKINS.get(save.skin).id;
   return si === 0 ? id : JELLY_SNAKE_SKINS.partnerOf(id);
-}
-function snakeFallback(palId) {
-  const sk = window.JELLY_SNAKE_SKINS ? JELLY_SNAKE_SKINS.get(palId) : null;
-  if (!sk) return SNAKE_COLORS[0];
-  return { a: sk.light, b: sk.mid, ba: sk.light, bb: sk.deep };
-}
-function drawHead(g, px, py, d, palId) {
-  const fb = snakeFallback(palId);
-  const sz = CELL - 8, off = (CELL - sz) / 2;
-  const grad = g.createLinearGradient(px, py, px, py + CELL);
-  grad.addColorStop(0, fb.a); grad.addColorStop(1, fb.b);
-  g.fillStyle = grad;
-  rr(g, px + off, py + off, sz, sz, 12); g.fill();
-  const ex = px + CELL / 2, ey = py + CELL / 2;
-  const ox = d.dy !== 0 ? 8 : d.dx * 5, oy = d.dx !== 0 ? 8 : d.dy * 5;
-  g.fillStyle = "#fff";
-  g.beginPath(); g.arc(ex - 7 + ox * .4, ey - 5 + oy * .4, 6, 0, 7); g.fill();
-  g.beginPath(); g.arc(ex + 7 + ox * .4, ey - 5 + oy * .4, 6, 0, 7); g.fill();
-  g.fillStyle = "#0b2518";
-  g.beginPath(); g.arc(ex - 7 + ox * .6, ey - 5 + oy * .6, 2.8, 0, 7); g.fill();
-  g.beginPath(); g.arc(ex + 7 + ox * .6, ey - 5 + oy * .6, 2.8, 0, 7); g.fill();
-}
-const OPP = { left: "right", right: "left", up: "down", down: "up" };
-const CORNER = {
-  "left,down": "lb", "down,left": "lb", "left,up": "tl", "up,left": "tl",
-  "right,up": "tr", "up,right": "tr", "right,down": "br", "down,right": "br",
-};
-function dirTo(a, b) {
-  if (b.x > a.x) return "right";
-  if (b.x < a.x) return "left";
-  if (b.y > a.y) return "down";
-  return "up";
-}
-function dirName(d) { return d.dx > 0 ? "right" : d.dx < 0 ? "left" : d.dy > 0 ? "down" : "up"; }
-function segName(pal, cells, i) {
-  const cur = cells[i], toHead = cells[i - 1], toTail = cells[i + 1];
-  const d1 = dirTo(cur, toHead);
-  if (!toTail) return pal + "-tail-" + OPP[d1];
-  const d2 = dirTo(cur, toTail);
-  if (d1 === OPP[d2]) return pal + "-body-" + (d1 === "left" || d1 === "right" ? "h" : "v");
-  return pal + "-corner-" + CORNER[d1 + "," + d2];
 }
 function drawButterfly(g, x, y, t, scale, color) {
   const flap = .55 + .45 * Math.abs(Math.sin(t * 6));
@@ -1709,31 +1492,24 @@ function drawGardenLife(g, now) {
   drawButterfly(g, W - OX * .5 + Math.sin(t * .6 + 2) * 9, TOP + 282 + Math.cos(t * .8) * 14, t, .82, "#ffd9a8");
   drawButterfly(g, 545 + Math.sin(t * .5 + 1.4) * 22, H - 34 + Math.cos(t * .9) * 6, t, .68, "#ffe4ef");
 }
+function bumpSnake(s,d) {
+  s.bumpAt=gameNow; s.bump=d;
+}
+function finishBite(s) {
+  const b=s.bite;
+  if (!b || gameNow-b.at < STEP_MS*.74) return;
+  s.bite=null; s.ateAt=gameNow;
+  sfx.eat(); burst(b.x,b.y,5,"spark"); updateHUD();
+  if (!won && alive && !apples && !snakes.some(other=>other.bite))
+    toast(levelHasKey && !hasKey ? "去找钥匙！" : "门开了！去出口");
+}
 function drawSnake(g, s, si, now) {
-  const pal = snakePal(si);
-  const t = Math.min(1, Math.max(0, (now - s.animAt) / (s.animDur || STEP_MS)));
-  const cells = s.cells, prev = s.prev;
-  const pos = i => {
-    const a = prev[Math.min(i, prev.length - 1)] || cells[i];
-    const b = cells[i];
-    return { x: (a.x + (b.x - a.x) * t) * CELL, y: (a.y + (b.y - a.y) * t) * CELL };
-  };
-  for (let i = cells.length - 1; i >= 1; i--) {
-    const p = pos(i);
-    if (!blit(g, segName(pal, cells, i), OX + p.x, TOP + p.y, CELL, CELL)) {
-      const sz = CELL - 8 - i * .6, off = (CELL - sz) / 2;
-      const fb = snakeFallback(pal);
-      const grad = g.createLinearGradient(OX + p.x, TOP + p.y, OX + p.x, TOP + p.y + CELL);
-      grad.addColorStop(0, fb.ba); grad.addColorStop(1, fb.bb);
-      g.fillStyle = grad;
-      rr(g, OX + p.x + off, TOP + p.y + off, sz, sz, 12); g.fill();
-    }
+  const b=s.bite;
+  if (b) {
+    const w=CELL*Math.min(1,Math.max(0,1-(now-b.at-40)/80));
+    if (!Worlds.item(g,"apple",OX+(b.x+.5)*CELL,TOP+(b.y+.5)*CELL,w)) blit(g,"apple",OX+(b.x+.5)*CELL-w/2,TOP+(b.y+.5)*CELL-w/2,w,w);
   }
-  const hp = pos(0);
-  const headName = pal + "-head-" + dirName(s.dir);
-  if (!blit(g, headName, OX + hp.x, TOP + hp.y, CELL, CELL)) {
-    drawHead(g, OX + hp.x, TOP + hp.y, s.dir, pal);
-  }
+  Jelly.snake(g,s,JELLY_SNAKE_SKINS.get(snakePal(si)),CELL,OX,TOP,now,si,true);
 }
 function drawFuseCountdown(g, now) {
   if (!bombFuses.length) return;
@@ -1774,7 +1550,8 @@ function draw(now, dt) {
   ctx.clearRect(0, 0, W, H);
   if (shake > 0) { ctx.translate((Math.random() - .5) * shake, (Math.random() - .5) * shake); shake *= Math.pow(.85, fScale); if (shake < .4) shake = 0; }
   ctx.fillStyle = "#fff8e9"; ctx.fillRect(0, 0, W, H);
-  if (gardenBg) ctx.drawImage(gardenBg, 0, 0);
+  Worlds.backdrop(ctx,"classic");
+  if (gardenBg) ctx.drawImage(gardenBg, 0, 0, W, H);
   else for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++) {
     ctx.fillStyle = (x + y) % 2 ? GARDEN.floorB : GARDEN.floorA;
     ctx.fillRect(OX + x * CELL, TOP + y * CELL, CELL, CELL);
@@ -1783,7 +1560,7 @@ function draw(now, dt) {
   for (let y = 0; y < ROWS; y++) for (let x = 0; x < COLS; x++)
     drawTile(ctx, grid[idx(x, y)], OX + x * CELL, TOP + y * CELL, now, x, y);
 
-  // 蛇（贴图按头/身/弯/尾自动拼接，保留插值步进动画）
+  // 身体沿连续路径移动，转角在尾巴离开后消失。
   for (let si = snakes.length - 1; si >= 0; si--) drawSnake(ctx, snakes[si], si, now);
 
   for (let i = particles.length - 1; i >= 0; i--) {
@@ -1838,12 +1615,15 @@ function draw(now, dt) {
 let lastT = performance.now();
 let lastPaint = -Infinity;
 function frame(now) {
-  try { frameBody(now); } catch (err) { try { console.error(err); } catch (_) {} }
+  try { frameBody(now); } catch (err) { try { console.error(err); ctx.restore(); } catch (_) {} }
   requestAnimationFrame(frame);   // 任何单次绘制异常都不允许杀死 rAF 主循环
 }
 function frameBody(now) {
   const dt = Math.min(Math.max(0, now - lastT), 100); lastT = now;
-  if (screen !== "game" || document.hidden) return;  // 非对局/后台不重绘画布，省电
+  if (document.hidden) return;
+  if (screen === "garden") { Garden.frame(dt); return; }
+  if (screen === "skin") { Wardrobe.frame(now); return; }
+  if (screen !== "game") return;  // 非对局/后台不重绘画布，省电
   if (!paused) gameNow += dt;              // 暂停时冻结游戏时间（引信/坠落/动画一并暂停）
   if (window.Arcade && Arcade.isActive()) {
     Arcade.step(dt / 1000);
@@ -1874,7 +1654,15 @@ function frameBody(now) {
       }
       if (snakes.every(s => !s.pending) && !snakes.some(s => s.dropRemaining > 0)) checkStuck();
     }
-    if (!paused && !(alive === false || won) || now - lastPaint >= 250) {
+    if (!paused) {
+      for (const s of snakes) finishBite(s);
+      if (won && !celebrated && winner && gameNow >= winner.homeAt) {
+        celebrated = true; sfx.win();
+        const h = winner.cells[0];
+        burst(h.x,h.y,26,"confetti",1.15); burst(h.x,h.y,14,"spark",1.1);
+      }
+    }
+    if ((!paused && ((alive && !won) || gameNow-resultAt<1100)) || now - lastPaint >= 250) {
       updateFuseHUD(); draw(gameNow, paused ? 0 : dt); lastPaint = now;
     }
   }
@@ -1930,12 +1718,14 @@ document.querySelectorAll(".dbtn").forEach(b => {
 let swipe = null;
 onDown(cv, e => {
   if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.pointerDown(e); return; }
-  if (swipe) return;   // 只跟踪第一根手指
+  if (screen !== "game" || swipe || paused || won || !alive) return;   // 只跟踪第一根手指
+  if (e.pointerId != null && cv.setPointerCapture) try {cv.setPointerCapture(e.pointerId);} catch (_) {}
   const p = pointOf(e);
   swipe = { x: p.x, y: p.y, pid: p.pid };
 });
 onUp(cv, e => {
   if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.pointerUp(e); return; }
+  if (e.type.indexOf("cancel") >= 0) {swipe = null; return;}
   if (!swipe) return;
   const p = pointOf(e, swipe.pid);
   // 非跟踪手指抬起时忽略；触屏 touchend 未匹配到本指则不清除
@@ -1954,6 +1744,7 @@ window.addEventListener("keydown", e => {
     return;
   }
   if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.onKey(e); return; }
+  if (screen === "game" && (won || !alive) && e.key==="Escape") { showScreen("home"); return; }
   if (screen === "game" && (e.key === "p" || e.key === "P" || e.key === "Escape")) { e.preventDefault(); togglePause(); return; }
   if (screen !== "game" || paused) return;
   const wasd = { w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right" };
@@ -1968,6 +1759,8 @@ window.addEventListener("keydown", e => {
 });
 
 window.onBackKey = () => {
+  if (screen === "welcome" || screen === "garden") return Garden.back();
+  if (screen === "skin") { Wardrobe.back(); return "handled"; }
   if (!document.getElementById("ioModal").classList.contains("hidden")) { document.getElementById("ioModal").classList.add("hidden"); return "handled"; }
   if (!document.getElementById("helpScreen").classList.contains("hidden")) { hideHelp(); return "handled"; }
   if (window.Arcade && Arcade.isActive()) {
@@ -1976,7 +1769,8 @@ window.onBackKey = () => {
     togglePause(true); return "handled";
   }
   if (paused) { togglePause(false); return "handled"; }
-  if (screen === "game" && (alive || won)) { togglePause(true); return "handled"; }
+  if (screen === "home") { showScreen("welcome"); return "handled"; }
+  if (screen === "game" && alive && !won) { togglePause(true); return "handled"; }
   if (screen === "game" || screen === "editor" || screen === "skin") { showScreen("home"); return "handled"; }
   return "";
 };
@@ -1988,6 +1782,7 @@ function togglePause(force) {
   if (screen === "game" && window.Arcade && Arcade.isActive()) { Arcade.togglePause(force); return; }
   if (screen !== "game" || !alive || won) return;
   paused = typeof force === "boolean" ? force : !paused;
+  if (paused) {swipe = null; snakes.forEach(s=>{s.pending=null;});}
   document.getElementById("pauseScreen").classList.toggle("hidden", !paused);
 }
 function showHelp() { document.getElementById("helpScreen").classList.remove("hidden"); }
@@ -2003,11 +1798,14 @@ function buildHome() {
     // 末关单独用奖杯：unlocked 的上限就是关卡数，无法用它区分“已解锁末关”和“已通过末关”，故末关看 complete 标记
     const done = !locked && (i === LEVELS.length - 1 ? save.complete : i + 1 < save.unlocked);
     b.className = "lvl" + (locked ? " locked" : done ? " done" : "");
-    if (locked) b.innerHTML = '<img class="ico" src="assets/svg/ui/ic-lock.svg" alt="锁">';
-    else if (done) b.innerHTML = i === LEVELS.length - 1
-      ? '<img class="ico" src="assets/svg/ui/ic-trophy.svg" alt="完成">'
-      : '<img class="ico" src="assets/svg/ui/ic-check.svg" alt="完成">';
-    else b.textContent = i + 1;
+    b.textContent = i + 1;
+    b.disabled = locked;
+    if (locked || done) {
+      const badge = document.createElement("img");
+      badge.src = "assets/svg/ui/ic-" + (locked ? "lock" : i === LEVELS.length-1 ? "trophy" : "check") + ".svg";
+      badge.alt = locked ? "锁" : "完成";
+      b.appendChild(badge);
+    }
     b.title = lv.name;
     b.addEventListener("click", () => { if (!locked) loadLevel(i); });
     g.appendChild(b);
@@ -2328,50 +2126,6 @@ buildGardenScene();
 preloadAssets();
 buildHome();
 
-/* ---------- 皮肤选择 ---------- */
-function drawSkinPreview(cv, palId) {
-  const g = cv.getContext("2d");
-  const sk = JELLY_SNAKE_SKINS.get(palId);
-  const names = [palId + "-head-right", palId + "-body-h", palId + "-body-h", palId + "-tail-left"];
-  function paint() {
-    g.clearRect(0, 0, cv.width, cv.height);
-    names.forEach((n, i) => {
-      const x = 4 + i * 42, y = 8;
-      const im = IMG[n];
-      if (im) { g.drawImage(im, x, y, 40, 40); return; }
-      g.fillStyle = i === 0 ? sk.mid : i === 3 ? sk.deep : sk.light;
-      g.fillRect(x + 4, y + 4, 32, 32);
-    });
-  }
-  paint();
-  Promise.all(names.map(n => JellySnakeAssets.load(n).catch(() => null))).then(paint).catch(() => {});
-}
-function buildSkinScreen() {
-  const grid = document.getElementById("skinGrid");
-  if (!grid || !window.JELLY_SNAKE_SKINS) return;
-  grid.innerHTML = "";
-  JELLY_SNAKE_SKINS.list.forEach(sk => {
-    const b = document.createElement("button");
-    b.className = "skin-opt" + (save.skin === sk.id ? " sel" : "");
-    const cv = document.createElement("canvas");
-    cv.width = 176; cv.height = 56;
-    const label = document.createElement("span");
-    label.textContent = sk.name;
-    const tag = document.createElement("i");
-    tag.textContent = save.skin === sk.id ? "使用中" : "点击换上";
-    b.appendChild(cv); b.appendChild(label); b.appendChild(tag);
-    b.addEventListener("click", () => {
-      if (save.skin !== sk.id) { save.skin = sk.id; persist(); sfx.key(); }
-      buildSkinScreen();
-      toast("已换上「" + sk.name + "」皮肤");
-    });
-    drawSkinPreview(cv, sk.id);
-    grid.appendChild(b);
-  });
-}
-document.getElementById("btnSkin").addEventListener("click", () => showScreen("skin"));
-document.getElementById("btnSkinBack").addEventListener("click", () => showScreen("home"));
-
 /* ---------- 自适应缩放 ---------- */
 let curScale = 1;
 function fit() {
@@ -2380,6 +2134,7 @@ function fit() {
   const vh = st.clientHeight || window.innerHeight || H;
   const s = Math.min(vw / W, vh / H) || 1;
   curScale = s;
+  document.getElementById("gardenShell").style.transform = "scale(" + s + ")";
   const wrap = document.getElementById("wrap");
   wrap.style.width = W * s + "px"; wrap.style.height = H * s + "px";
   cv.style.width = W * s + "px"; cv.style.height = H * s + "px";
@@ -2388,16 +2143,10 @@ function fit() {
   const bw = Math.min(2560, Math.round(W * s * dpr)), bh = Math.round(bw * H / W);
   if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
   ctx.setTransform(bw / W, 0, 0, bh / H, 0, 0);
-  // 大屏时画布放大了 HTML 界面用 zoom 跟随（上限 2.4 倍）；窄窗口时首页靠矮屏 media query 适配，HUD 单独跟随 s 防横向溢出
-  const u = Math.min(2.4, Math.max(1, s));
-  const uHud = s < 1 ? Math.max(0.6, s) : u;
-  // 两行方向键（约 152px，zoom 后更高）会压到棋盘底边时，自动压成单行
-  const boardBottom = (TOP + ROWS * CELL) * s;
-  const padTop = H * s - 154 * uHud;
-  document.getElementById("gameUI").classList.toggle("compact-pads", padTop < boardBottom + 4);
-  for (const id of ["homeScreen", "winScreen", "loseScreen", "helpScreen", "skinScreen", "gameUI", "arcadeUI"]) {
-    const el = document.getElementById(id);
-    if (el) el.style.zoom = id === "gameUI" ? uHud : u;
+  // Shared logical bounds keep the controls clear of the board at every scale.
+  document.getElementById("gameUI").classList.add("compact-pads");
+  for (const id of ["homeScreen","gameUI","arcadeUI","pauseScreen","winScreen","loseScreen","helpScreen","skinScreen"]) {
+    document.getElementById(id).style.transform = "scale(" + s + ")";
   }
 }
 function fitEditor() {
@@ -2413,21 +2162,22 @@ function fitEditor() {
   inner.style.transform = "scale(" + k + ")";
 }
 window.addEventListener("resize", () => { fit(); fitEditor(); }); fit();
+window.pauseJelly = function() {
+  if (screen === "garden" && window.Garden) Garden.pause();
+  if (screen === "game" && !paused) togglePause(true);
+  swipe = null;
+  try { if (actx && actx.state === "running") actx.suspend(); } catch (e) {}
+};
 document.addEventListener("visibilitychange", () => {
   lastT = performance.now();
-  if (document.hidden) {
-    // 切后台自动暂停并挂起音频，回前台不会白白掉引信/撞墙
-    if (screen === "game" && alive && !won && !paused) togglePause(true);
-    try { if (actx && actx.state === "running") actx.suspend(); } catch (e) {}
-  }
+  if (document.hidden) window.pauseJelly();
 });
-window.addEventListener("blur", () => {
-  if (screen === "game" && !(window.Arcade && Arcade.isActive()) && alive && !won && !paused) togglePause(true);
-  swipe = null;
-});
-window.addEventListener("pointerup", () => { swipe = null; });
+window.addEventListener("blur", window.pauseJelly);
+window.addEventListener("pointerup", e => { if(swipe && e.pointerId===swipe.pid) swipe = null; });
 window.addEventListener("mouseup", () => { swipe = null; });
 </script>
+<script src="wardrobe.js"></script>
 <script src="arcade.js"></script>
+<script src="garden.js"></script>
 </body>
 </html>

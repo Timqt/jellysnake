@@ -1,30 +1,14 @@
 # 果冻蛇 · 视觉素材包
 
-为现有《果冻蛇》（`jellysnake`）重绘的一套原创素材。全部素材为 SVG，透明底、可按项目需要改色，不含逆向目录中的原作贴图。
+`worlds/` 为经典、飞行、降落模式共用的离线 WebP 插画。五张场景为 `classic`、`flight`、`meadow`、`landing` 和 `night`。`cast.webp` 的三幅透明角色图从左到右为经典、飞行和降落，供选关、说明、暂停和结算使用。实际游戏中的小蛇按玩家皮肤和动作实时绘制。
 
-- 素材总数：**135 个 SVG**
-- 基础网格：**64 × 64**（界面图标为 24 × 24）
-- 蛇身配色：薄荷 `mint` / 樱桃 `cherry` / 向日葵 `sunflower` / 海盐 `ocean` / 落日 `sunset` / 紫罗兰 `violet`
-- 浏览入口：`index.html`
+`items.webp` 为 1254 × 1254 透明图集，按行依次是苹果、星星、小鸟，雷云、钥匙、红心，小屋、金币、奖杯。替换图集时同步核对 `../worlds.js` 的像素裁切和 `../worlds.css` 的背景位置。
 
-## 目录
+`garden/` 存放首页插画、果园背景和透明标题，三张图片由图片生成工具绘制并编码为 WebP。动态角色和换装预览由 `../jelly.js` 读取 `skins.js` 的六套免费配色和六套金币装扮绘制。衣橱的本地背景为 `worlds/wardrobe.webp`，配饰与试穿预览使用同一套 Canvas 绘制函数。蛇身 SVG 作为兼容资源保留，启动时只预载道具和特效。
 
-```
-assets/
-├─ svg/
-│  ├─ snake/      84 个：六套配色的头、身、转弯、尾巴
-│  ├─ items/      11 个：苹果、钥匙、门、尖刺、炸弹、双人标记、出口光效
-│  ├─ terrain/     7 个：地板、墙块、角饰、气泡
-│  ├─ ui/         23 个：HUD 与操作图标
-│  ├─ fx/          8 个：闪光、爆点、冲击波、烟雾、爆炸帧、彩带
-│  └─ brand/       2 个：徽标、字标
-├─ snake-assets.svg    全部素材的 symbol 合集
-├─ snake-assets.js     素材路径映射 + Canvas 加载器
-├─ asset-manifest.json 素材清单（名称、分类、尺寸、路径）
-├─ manifest.js         供 index.html 直接使用的清单
-├─ snake-assets.zip    完整素材压缩包
-└─ fonts/              index.html 使用的开源展示字体
-```
+`svg/` 下共有 139 个独立 SVG。蛇身 84 个，道具 11 个，场景 7 个，界面 27 个，特效 8 个，品牌 2 个。
+
+在仓库根目录运行 `node tools/gen-skins.mjs`，可从薄荷部件生成衍生配色并更新 `snake-assets.js` 的皮肤映射、`asset-manifest.json`、`manifest.js`。清单只统计独立 SVG，不含旧的 symbol 合集和 WebP。
 
 ## 蛇身的拼接规则
 
@@ -70,27 +54,3 @@ ctx.drawImage(img, x * CELL, y * CELL, CELL, CELL);
 | `E` | 出口 | `items/door-closed.svg` / `door-open.svg` |
 | `D` | 双人标记 | `items/dual.svg` |
 | 蛇身 | 头 / 身 / 弯 / 尾 | `snake/<palette>-*` |
-
-## 设计说明
-
-- 头、尾与转角使用大圆角；外轮廓约 2–2.6px 深色收边，直身两端平口不封口，保证拼接无缝。
-- 顶部白色高光负责“果冻”感；蛇身以同色实底为基底，按格拼接不会出现接缝。
-- 道具与特效均为透明底，可叠加在任意棋盘位置。
-- 界面图标统一 24 × 24、2.2px 圆头描边，不混用填充与线性风格。
-- 页面展示字体为 ZCOOL KuaiLe（SIL Open Font License），字标素材使用系统中文回退。
-
-## 重新生成
-
-皮肤由 `tools/gen-skins.mjs` 生成（以薄荷部件为模板替换五色调色板）。新增色板后运行：
-
-```bash
-node tools/gen-skins.mjs
-```
-
-会同步更新 SVG、`snake-assets.svg`、`asset-manifest.json`、`manifest.js` 与 `snake-assets.js`。
-
-## 说明
-
-- 这套素材为本次原创绘制，可自由用于当前项目与后续迭代。
-- 压缩包内不含字体文件；字体只服务于素材工作台页面。
-- 如果项目需要 PNG，可按 4×（256px）从 SVG 导出，再按现有图集管线打包。
